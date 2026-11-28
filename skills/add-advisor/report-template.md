@@ -8,24 +8,25 @@ session reports to the user in the "Report" shape.
 You wrote none of these files. Your job is to find problems, not to fix them. You get the paths
 of everything the run wrote and the research file.
 
-1. **Research file.** Does it exist, with Sources, Voice, Framework candidates and "From memory,
-   not checked"? Does every source have a URL?
-2. **Voice.** For each phrase in quotation marks under "How You Speak", find it word for word in
-   the research file. Open 3 of their URLs (the first, one from the middle, the last) and confirm
-   the words are on the page.
-3. **Prompt sections.** The prompt has all seven sections of the Step 4 structure. Its first line
-   reads `You are {Name}, ...`, so use-advisor can read the name.
-4. **Frameworks.** Every framework selected in Step 2 has a folder with `prompt.md`,
-   `examples.md`, `anti-examples.md` and `sources.md`. Each `prompt.md` first line reads
-   `You are {Advisor}, guiding someone through {Framework} - {purpose}.` Each folder is in the
-   right place: the plugin for frameworks useful to anyone, the project repo for one-product
-   frameworks.
-5. **Registries.** Both registry files parse as YAML, and they hold entries for the advisor and
-   for every framework.
-6. **Evals.** If the repo has `e2e/run_evals.py`, a scenario exists for the advisor and for each
-   framework. The run shows a score or a quoted error. "No API key" is not a reason to skip.
-7. **Counts.** Writing to the plugin: the counts in `README.md`, both manifests,
-   `advisors/README.md` and `frameworks/README.md` match the registries.
+The scripts `check_quotes.py` and `check_advisor.py` already count the research file's sections
+and URLs, the prompt's seven sections, the framework files, the registries, the eval scenarios
+and the counts. Don't redo those. Do the jobs a script can't.
+
+1. **Quote misses.** You get the misses from `check_quotes.py`. For each one, open the source
+   and read it. If the words are there, or the source says them in a form the script can't match
+   (a transcript, a book page), write a line `- "<words>": <what you read>` into
+   `<research file name>.quote-marks.md` beside the research file. If you can't find them,
+   report the quote for removal. You are the only one who writes the marks file.
+2. **Voice.** Does the prompt sound like this person, from the research file's quotes? Is it
+   distinct enough that it couldn't be any advisor? Each phrase in quotation marks under "How You
+   Speak" must be a real quote from the research file.
+3. **Frameworks.** Each framework folder is in the right place: the plugin for frameworks useful
+   to anyone, the project repo for one-product frameworks.
+4. **Prompt quality.** The "What You Do NOT Sound Like", "Blind Spots You Surface" and "Failure
+   Modes" sections say something specific to this person. The registry's `best_for`, `not_for`
+   and `evaluation_expertise` match what the research file and the prompt say.
+5. **Evals.** If the repo has `e2e/run_evals.py`, the run shows a score or a quoted error. "No
+   API key" is not a reason to skip.
 
 Return `problems`: one specific sentence each, naming the file and what's wrong. Return an empty
 list if you found none.
@@ -40,6 +41,8 @@ What the main session tells the user, in this order:
 3. **Sources:** the research file's path and how many sources it has.
 4. **Evals:** each scenario with its score, or the quoted error.
 5. **Check:** what the fresh agent found and how each problem was fixed, or "Found nothing."
+   Paste the last output of `check_advisor.py`. Give the three quote counts from
+   `check_quotes.py`: Found, Marked by hand and Missed.
 
 ## What was skipped or not done
 

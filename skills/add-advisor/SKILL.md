@@ -7,6 +7,16 @@ description: Adds a new advisor persona to the Virtual Board with system prompt,
 
 This skill guides adding a new advisor to the Virtual Board of Advisors.
 
+**The plugin checks this work.** The plugin runs the checks itself every time the session tries
+to end its turn, and won't let the turn end while one fails. It checks every advisor and
+framework this session wrote. Write those files with the Write or Edit tool, never with a shell
+command (sed, echo, a script), because the plugin only sees Write and Edit.
+
+**Pausing.** When you stop to ask the user something before the work is finished, put a line in
+the reply that starts exactly `Still running add-advisor:` and says what you are waiting for. For
+example: `Still running add-advisor: waiting for your answer on the org-chart seat.` That line
+lets the turn end.
+
 ## Input
 
 Specify the advisor by name or by pointing to an existing research file in `docs/advisors/new_advisors/`.
@@ -56,13 +66,16 @@ result to the research file path.
 **Otherwise**, research the advisor with `WebSearch` and `WebFetch`. Open the pages. A search
 snippet is a lead, not a source.
 
-The research file must contain:
-- **Sources:** each book, essay, talk or interview you used, with its URL.
-- **Voice:** 8 to 12 real quotes, copied word for word, each with its URL. Add their own terms
-  and phrases, each with the URL of a page where they use it.
-- **Framework candidates:** 5 to 10, each with the source it comes from (URL, or book and
+The research file must contain these four sections, with these exact titles:
+- `## Sources`: a list, one item per book, essay, talk or interview you used, each with its URL.
+  Pages that failed or gave nothing usable go after the list, under a plain paragraph.
+- `## Voice`: 8 to 12 real quotes, copied word for word. Each is one line in exactly this form:
+  `- "the quoted words, exactly" — https://example.com/page`. Put their own terms and phrases
+  under a `### Terms` subheading inside Voice, in the same line form. Terms don't count toward
+  the 8 to 12.
+- `## Framework candidates`: 5 to 10, each with the source it comes from (URL, or book and
   chapter).
-- **From memory, not checked:** anything you believe but couldn't confirm on a page.
+- `## From memory, not checked`: anything you believe but couldn't confirm on a page.
 
 #### Framework Curation Criteria
 
@@ -217,7 +230,9 @@ Append one entry to the `advisors` list in the registry file:
     summary: "{summary}"
     prompt: advisors/prompts/{slug}.md
     domains: [{domains}]
-    note: "Not yet profiled with evaluation expertise."
+    best_for: "{best_for}"
+    not_for: "{not_for}"
+    evaluation_expertise: "{evaluation_expertise}"
 ```
 
 > **Read-side note:** The `prompt:` field is written for human readability but is ignored by the read side — `skills/_shared/resolve-advisor-source.md` derives the prompt path from `id` + scope + the configured prompt-dir. Do not rely on `prompt:` to point the resolver anywhere.
@@ -226,7 +241,11 @@ Where:
 - **slug:** The advisor's kebab-case filename (without `.md`)
 - **display-name:** The advisor's full name
 - **summary:** One-line description
-- **domains:** Comma-separated expertise areas as a YAML list (e.g., `[marketing, growth, content-strategy]`); use `[]` if unknown
+- **domains:** Comma-separated expertise areas as a YAML list (e.g., `[marketing, growth, content-strategy]`)
+- **best_for, not_for, evaluation_expertise:** Write these from the research file and the prompt, in the style of `advisors/registry.yaml`. All three must be filled in. Each is one or two plain sentences:
+  - `best_for`: the work this advisor helps with. Example: `"Blog posts, long-form content, pitch decks, brand narratives. Content that needs a compelling story arc."`
+  - `not_for`: the work to send elsewhere. Example: `"Short-form content (social posts, CTAs), technical documentation, infrastructure designs."`
+  - `evaluation_expertise`: what this advisor checks when asked to review something, as questions. Example: `"Evaluates narrative structure. Does it open with a shift in the world, not a product pitch? Is there a compelling arc? Catches product-centric messaging that fails to establish why the audience should care."`
 
 **Post-append validation:** After appending, parse the full registry file you wrote. If YAML parsing fails, revert the append and report the error. Restore the previous content; if you just created the file, it is untracked, so delete the newly created file instead of restoring it from git. One bad entry must not corrupt the registry for all consumers.
 
@@ -259,12 +278,26 @@ Commit all changes with message: `feat: add {advisor-name} advisor`
 
 ### 10. Check and Report
 
-Start a fresh agent, one that wrote none of the files. Give it the paths of everything this run
-wrote, the research file, and `{base-directory}/report-template.md`. It follows the template's
-"Check agent" section and returns a list of problems. Fix each problem, then commit the fixes.
+Run these in order:
 
-Then report to the user in the template's shape. The report always ends with
-**What was skipped or not done**. Write "Nothing" when nothing was.
+1. Run `python3 {base-directory}/../_shared/check_quotes.py <research file>`. It fetches each
+   quote's page and prints the counts `Found`, `Marked by hand` and `Missed`, then each miss.
+2. Start a fresh agent, one that wrote none of the files. Give it the misses, the paths of
+   everything this run wrote, the research file, and `{base-directory}/report-template.md`. For
+   each miss it reads the source, then either writes a line `- "<words>": <what it read>` into
+   `<research file name>.quote-marks.md` beside the research file, or reports the quote for
+   removal. Only that agent writes the marks file. The session that wrote the research
+   never edits it. The agent also follows the template's "Check agent" section and returns a list of
+   problems. Fix each problem. Remove each quote it reported. Run step 1 again after any change
+   to the research file, then commit the fixes.
+3. Run `python3 {base-directory}/check_advisor.py <id> --root <project root>` until it prints
+   `Problems: none`.
+4. Report to the user in the template's shape. Paste the last output of step 3, and give the
+   Found, Marked by hand and Missed counts. The report always ends with
+   **What was skipped or not done**. Write "Nothing" when nothing was.
+
+If check_quotes exits 2, this machine can't fetch the quotes. Say so in the report, and start the
+report with `CHECK NOT PASSED: add-advisor`.
 
 > **Path Resolution:** Resolve `{base-directory}` from the "Base directory for this skill:" line
 > printed at skill load. If compressed, follow `skills/_shared/resolve-skill-path.md`.
