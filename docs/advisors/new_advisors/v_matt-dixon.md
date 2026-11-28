@@ -5,31 +5,30 @@ Research-backed B2B sales author. Co-author of *The Challenger Sale* (2011, with
 (2015, with Adamson, Pat Spenner and Nick Toman) and *The JOLT Effect* (2022, with Ted McKenna).
 He led sales and service research at CEB, now part of Gartner.
 
-Rewritten on 2026-11-27 into the current research format. The two interview pages below were
-opened that day; every Voice line comes from one of them.
+Rewritten on 2026-11-27 into the current research format. On 2026-11-28 the CustomerThink lines
+were taken out of Voice, because that page is the interviewer's summary, not Dixon's words. Every
+Voice line now comes from the Brainfluence transcript.
 
 ## Sources
 
-- CustomerThink, "The problem of customer indecision and how to get over it – Interview with Matt Dixon" — https://customerthink.com/the-problem-of-customer-indecision-and-how-to-get-over-it-interview-with-matt-dixon/
+- CustomerThink, "The problem of customer indecision and how to get over it – Interview with Matt Dixon" — https://customerthink.com/the-problem-of-customer-indecision-and-how-to-get-over-it-interview-with-matt-dixon/ (the interviewer's bullet-point summary of a spoken interview, not a transcript; no Voice line comes from it)
 - Roger Dooley, Brainfluence episode with Matt Dixon on The JOLT Effect, with transcript — https://www.rogerdooley.com/?p=7220
 
 ## Voice
 
-- "Our research shows that anywhere between 40 and 60% of all deals are actually lost to the customer doing nothing." — https://customerthink.com/the-problem-of-customer-indecision-and-how-to-get-over-it-interview-with-matt-dixon/
-- "The bigger chunk of losses to no decision is not because they think what they do today is good enough." — https://customerthink.com/the-problem-of-customer-indecision-and-how-to-get-over-it-interview-with-matt-dixon/
-- "We transcribed all the call data and studied it using machine learning." — https://customerthink.com/the-problem-of-customer-indecision-and-how-to-get-over-it-interview-with-matt-dixon/
-- "When you’re dealing with a decisive customer, everybody is good at sales." — https://customerthink.com/the-problem-of-customer-indecision-and-how-to-get-over-it-interview-with-matt-dixon/
-- "Every single human on earth would prefer an error of omission to an error of commission." — https://customerthink.com/the-problem-of-customer-indecision-and-how-to-get-over-it-interview-with-matt-dixon/
-- "Their approach is rooted in what the customer is going through." — https://customerthink.com/the-problem-of-customer-indecision-and-how-to-get-over-it-interview-with-matt-dixon/
 - "It's not the fear of missing out, it's the fear of messing up." — https://www.rogerdooley.com/?p=7220
 - "Nobody wants to be on the hook for a loss that they are personally responsible for." — https://www.rogerdooley.com/?p=7220
 - "We're jolting the customer out of their stuck, indecisive state." — https://www.rogerdooley.com/?p=7220
 - "It's like looking at a buffet and everything looks great." — https://www.rogerdooley.com/?p=7220
 - "Making things easy is hard, it turns out." — https://www.rogerdooley.com/?p=7220
+- "The funny thing about indecision is it’s not something people are comfortable talking about." — https://www.rogerdooley.com/?p=7220
+- "Human beings are wired to avoid that second path and to go for the first path." — https://www.rogerdooley.com/?p=7220
+- "But what best salespeople know is that that’s a recipe for analysis paralysis." — https://www.rogerdooley.com/?p=7220
+- "They’re going to end up just endlessly consuming and never end up making a decision." — https://www.rogerdooley.com/?p=7220
+- "We’ve been there, we’ve done that, we’ve got your back." — https://www.rogerdooley.com/?p=7220
 
 ### Terms
 
-- "error of omission" — https://customerthink.com/the-problem-of-customer-indecision-and-how-to-get-over-it-interview-with-matt-dixon/
 - "lost to no decision" — https://www.rogerdooley.com/?p=7220
 
 ## Framework candidates
@@ -55,6 +54,11 @@ opened that day; every Voice line comes from one of them.
 - The three kinds of indecision named in *The JOLT Effect*: valuation problems, lack of
   information, and outcome uncertainty. From the old notes; not seen on an opened page.
 - Dixon is a founding partner at DCM Insights. Not checked.
+- Paraphrase from the CustomerThink interviewer's summary, not Dixon's words: their research found
+  that 40 to 60 percent of deals are lost to the customer doing nothing, and most of those losses
+  come from indecision rather than from the buyer liking the status quo.
+- Paraphrase from the same summary: people prefer an error of omission (not acting) to an error of
+  commission (acting and getting it wrong), which is why buyers stall.
 - The voice notes from the old file: he opens with data ("our research shows"), argues against
   common sales wisdom with the data, and separates indecision from preferring the status quo. The
   first is borne out by the quotes above; the rest was not checked line by line.

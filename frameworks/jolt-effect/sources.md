@@ -5,12 +5,13 @@ Matt Dixon and Ted McKenna, *The JOLT Effect* (Portfolio, 2022). Dixon describes
 JOLT moves in two interviews:
 - Roger Dooley, "The JOLT Effect with Matt Dixon", Brainfluence, 17 Jul 2023:
   https://www.rogerdooley.com/matt-dixon-jolt/
-- CustomerThink interview: https://customerthink.com/the-problem-of-customer-indecision-and-how-to-get-over-it-interview-with-matt-dixon/
+- CustomerThink interview (the interviewer's summary, not a transcript): https://customerthink.com/the-problem-of-customer-indecision-and-how-to-get-over-it-interview-with-matt-dixon/
 
 ## Phases
 
-- PHASE 1: Frame the Practice — status quo versus indecision, and "anywhere between 40 and 60% of
-  all deals are actually lost to the customer doing nothing" (CustomerThink, above).
+- PHASE 1: Frame the Practice — status quo versus indecision, and the finding that 40 to 60% of
+  deals are lost to the customer doing nothing. That wording is the CustomerThink interviewer's
+  bullet-point summary of Dixon's point, not his own words (CustomerThink, above).
 - PHASE 2: Judge the Indecision — the three sources: valuation problem, lack of information,
   outcome uncertainty (Brainfluence, above).
 - PHASE 3: Offer Your Recommendation — the O move (both interviews above).
