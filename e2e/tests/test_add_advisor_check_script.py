@@ -330,7 +330,7 @@ def test_source_line_without_url_fails(tmp_path):
 def test_wrong_number_of_quotes_fails(tmp_path, count):
     quotes = [f"Quote number {i} said plainly" for i in range(count - 2)] + PHRASES
     root = build_advisor(tmp_path, quotes=quotes)
-    assert mentions(problems_for(root), f"{count} quotes")
+    assert mentions(problems_for(root), f"Voice has {count} quote lines")
 
 
 @pytest.mark.parametrize("count", [8, 12])
@@ -538,7 +538,8 @@ def write_plugin_files(root, advisors=1, frameworks=1, readme_advisors=None):
     ra = advisors if readme_advisors is None else readme_advisors
     (root / "README.md").write_text(
         f"# X\n\n{ra} expert personas and {frameworks} structured frameworks.\n\n"
-        f"{ra} advisor prompts ship here.\n", encoding="utf-8")
+        f"{ra} advisor prompts ship here.\n\n{frameworks} frameworks live in `frameworks/<id>/`.\n",
+        encoding="utf-8")
     (root / "advisors" / "README.md").write_text(f"# Advisor Registry\n\n{advisors} advisors | x\n", encoding="utf-8")
     (root / "frameworks" / "README.md").write_text(
         f"# Framework Registry\n\n{frameworks} frameworks across 3 layers\n", encoding="utf-8")
@@ -609,3 +610,94 @@ def test_failing_advisor_cli_exits_1(tmp_path):
     result = run_cli(root, "--offline")
     assert result.returncode == 1
     assert "Failure Modes" in result.stdout
+
+
+# --- fix round 1 --------------------------------------------------------------
+
+
+def rewrite_research(root, tmp_path, old, new):
+    """Edit the research file, then save a fresh quote result for the new content."""
+    path = root / "docs" / "advisors" / "new_advisors" / f"v_{ID}.md"
+    text = path.read_text(encoding="utf-8")
+    assert old in text
+    path.write_text(text.replace(old, new), encoding="utf-8")
+    check_quotes.check_file(path, fetch=fetch_for(QUOTES), state_dir=state_for(tmp_path))
+
+
+def test_source_url_on_a_continuation_line_passes(tmp_path):
+    root = build_advisor(tmp_path)
+    rewrite_research(root, tmp_path, "- A book — https://example.com/book\n",
+                     "- A book, with a long title that wraps\n  https://example.com/book\n")
+    assert problems_for(root) == []
+
+
+def test_source_with_no_url_after_a_continuation_still_fails(tmp_path):
+    root = build_advisor(tmp_path)
+    rewrite_research(root, tmp_path, "- A book — https://example.com/book\n",
+                     "- A book, with a long title\n  that wraps and has no link\n")
+    assert mentions(problems_for(root), "that wraps and has no link")
+
+
+def test_list_after_a_plain_paragraph_in_sources_is_not_checked(tmp_path):
+    root = build_advisor(tmp_path)
+    rewrite_research(root, tmp_path, "- An essay — https://example.com/essay\n",
+                     "- An essay — https://example.com/essay\n\n"
+                     "Pages that failed or gave nothing usable:\n\n- A dead page\n- Another dead page\n")
+    assert problems_for(root) == []
+
+
+def test_terms_subsection_quotes_do_not_count(tmp_path):
+    quotes = ["Quote number 1 said plainly", "Quote number 2 said plainly"] + PHRASES
+    root = build_advisor(tmp_path, quotes=quotes)
+    terms = "".join(f'- "Term number {i}" — https://host0.example.com/term{i}\n' for i in range(6))
+    path = root / "docs" / "advisors" / "new_advisors" / f"v_{ID}.md"
+    text = path.read_text(encoding="utf-8")
+    path.write_text(text.replace("## Framework candidates", f"### Terms\n\n{terms}\n## Framework candidates"),
+                    encoding="utf-8")
+    check_quotes.check_file(path, fetch=fetch_for(quotes + [f"Term number {i}" for i in range(6)]),
+                            state_dir=state_for(tmp_path))
+    problems = problems_for(root)
+    assert mentions(problems, 'Voice has 4 quote lines in the form - "words" — URL; it needs 8 to 12.')
+
+
+def test_framework_count_in_the_live_in_sentence_is_checked(tmp_path):
+    root = build_advisor(tmp_path)
+    write_plugin_files(root)
+    readme = root / "README.md"
+    readme.write_text(readme.read_text(encoding="utf-8") + "\n7 frameworks live in `frameworks/<id>/`.\n",
+                      encoding="utf-8")
+    problems = problems_for(root)
+    assert mentions(problems, "README.md says 7 frameworks")
+    assert len(problems) == 1
+
+
+def test_a_longer_heading_does_not_stand_in_for_a_missing_section(tmp_path):
+    root = build_advisor(tmp_path)
+    rewrite_research(root, tmp_path, "## Voice\n", "## Voice mimicry rating\n")
+    assert mentions(problems_for(root), "has no 'Voice' section")
+
+
+def test_heading_match_ignores_case_and_trailing_colon(tmp_path):
+    root = build_advisor(tmp_path)
+    rewrite_research(root, tmp_path, "## Voice\n", "## voice:\n")
+    assert problems_for(root) == []
+
+
+def test_trigger_path_with_leading_dot_slash_matches(tmp_path):
+    root = build_advisor(tmp_path)
+    (root / "e2e" / "scenarios").mkdir(parents=True)
+    (root / "e2e" / "scenarios" / "a.yaml").write_text("x: 1\n", encoding="utf-8")
+    write_trigger_map(root, "triggers:\n- paths:\n  - ./advisors/prompts/test-advisor.md\n"
+                            "  - ./frameworks/test-method/prompt.md\n"
+                            "  scenarios:\n  - scenarios/a.yaml\n")
+    assert problems_for(root) == []
+
+
+def test_trigger_path_with_a_leading_slash_does_not_match(tmp_path):
+    root = build_advisor(tmp_path)
+    (root / "e2e" / "scenarios").mkdir(parents=True)
+    (root / "e2e" / "scenarios" / "a.yaml").write_text("x: 1\n", encoding="utf-8")
+    write_trigger_map(root, "triggers:\n- paths:\n  - /advisors/prompts/test-advisor.md\n"
+                            "  - frameworks/test-method/prompt.md\n"
+                            "  scenarios:\n  - scenarios/a.yaml\n")
+    assert mentions(problems_for(root), "advisors/prompts/test-advisor.md")

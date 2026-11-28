@@ -45,7 +45,7 @@ RESEARCH_SECTIONS = [
     ("Sources", "sources"),
     ("Voice", "voice"),
     ("Framework candidates", "framework candidates"),
-    ("From memory, not checked", "from memory"),
+    ("From memory, not checked", "from memory, not checked"),
 ]
 MIN_QUOTES = 8
 MAX_QUOTES = 12
@@ -74,9 +74,48 @@ def sections(text: str) -> List[Tuple[int, str, str]]:
 
 def find_section(text: str, prefix: str, level: Optional[int] = None) -> Optional[str]:
     for lvl, title, body in sections(text):
-        if title.lower().startswith(prefix.lower()) and (level is None or lvl == level):
+        if _title_key(title) == _title_key(prefix) and (level is None or lvl == level):
             return body
     return None
+
+
+def _title_key(title: str) -> str:
+    return " ".join(title.lower().split()).rstrip(" .:;,!?")
+
+
+def without_subsection(body: str, title: str) -> str:
+    """Remove the subsections of `body` whose heading is `title` (up to the next heading of
+    the same or a higher level)."""
+    out = []
+    skip_level = None
+    for line in body.splitlines():
+        m = HEADING.match(line)
+        if m:
+            level = len(m.group(1))
+            if skip_level is not None and level <= skip_level:
+                skip_level = None
+            if skip_level is None and _title_key(m.group(2)) == _title_key(title):
+                skip_level = level
+        if skip_level is None:
+            out.append(line)
+    return "\n".join(out)
+
+
+def source_items(body: str) -> List[str]:
+    """The source list: list items before the first line that is neither a list item, blank,
+    nor an indented continuation. Continuation lines are joined onto their item."""
+    items: List[str] = []
+    for line in body.splitlines():
+        if not line.strip():
+            continue
+        m = LIST_ITEM.match(line)
+        if m:
+            items.append(m.group(1))
+        elif items and line[0] in " \t":
+            items[-1] += " " + line.strip()
+        else:
+            break
+    return items
 
 
 def as_list(value) -> list:
@@ -113,18 +152,18 @@ def check_research(path: Path, display: str, lines: List[str], problems: List[st
         elif not body.strip():
             problems.append(f"{display}: the '{title}' section is empty.")
 
-    for line in (bodies["Sources"] or "").splitlines():
-        item = LIST_ITEM.match(line)
-        if item and not URL.search(item.group(1)):
-            problems.append(f'{display}: Sources line has no URL: "{item.group(1)}"')
+    for item in source_items(bodies["Sources"] or ""):
+        if not URL.search(item):
+            problems.append(f'{display}: Sources line has no URL: "{item}"')
 
     voice = bodies["Voice"]
     if voice is not None:
-        count = len(check_quotes.parse_quotes(voice))
+        count = len(check_quotes.parse_quotes(without_subsection(voice, "Terms")))
         lines.append(f"Voice quotes: {count}")
         if not MIN_QUOTES <= count <= MAX_QUOTES:
             problems.append(
-                f"{display}: the Voice section has {count} quotes. It needs {MIN_QUOTES} to {MAX_QUOTES}."
+                f'{display}: Voice has {count} quote lines in the form - "words" — URL; '
+                f"it needs {MIN_QUOTES} to {MAX_QUOTES}."
             )
     return voice
 
@@ -276,7 +315,7 @@ def check_scenario(root: Path, prompt_file: Path, advisor_id: str, problems: Lis
         rel = prompt_file.resolve().relative_to(root.resolve()).as_posix()
     except ValueError:
         rel = f"advisors/prompts/{advisor_id}.md"
-    found = [e for e in entries if rel in [str(p).lstrip("./") for p in as_list(e.get("paths"))]]
+    found = [e for e in entries if rel in [check_framework.strip_dot_slash(str(p)) for p in as_list(e.get("paths"))]]
     if not found:
         problems.append(f"{trigger_map} has no entry whose paths include {rel}.")
         return
@@ -338,7 +377,8 @@ def check_counts(root: Path, problems: List[str]) -> None:
             r"(\d+) (?:expert personas|advisor personas|advisor prompts|expert advisors)\b", text), advisors)
         compare("README.md", "frameworks",
                 re.findall(r"(\d+) structured (?:decision )?frameworks\b", text)
-                + re.findall(r"advisor personas, (\d+) frameworks\b", text), frameworks)
+                + re.findall(r"advisor personas, (\d+) frameworks\b", text)
+                + re.findall(r"(\d+) frameworks live in\b", text), frameworks)
 
     text = read("advisors/README.md")
     if text is not None:

@@ -150,6 +150,11 @@ def as_list(value):
     return value if isinstance(value, list) else []
 
 
+def strip_dot_slash(path):
+    """Drop one leading './' (not every '.' and '/' character)."""
+    return path[2:] if path.startswith("./") else path
+
+
 def check_scenario(folder):
     root = folder.parent.parent
     trigger_map = root / "e2e" / "trigger-map.yaml"
@@ -160,7 +165,7 @@ def check_scenario(folder):
     except RegistryError as exc:
         return [f"The trigger map can't be read: {exc}"]
     prompt = f"frameworks/{folder.name}/prompt.md"
-    found = [e for e in entries if prompt in [str(p).lstrip("./") for p in as_list(e.get("paths"))]]
+    found = [e for e in entries if prompt in [strip_dot_slash(str(p)) for p in as_list(e.get("paths"))]]
     if not found:
         return [f"{trigger_map} has no entry whose paths include {prompt}."]
     problems = []
