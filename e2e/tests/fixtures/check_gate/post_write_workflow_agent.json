@@ -1,0 +1,26 @@
+{
+  "session_id": "SESSION",
+  "transcript_path": "/ROOT/.claude/projects/PROJECT/SESSION.jsonl",
+  "cwd": "/ROOT/proj",
+  "prompt_id": "PROMPT",
+  "permission_mode": "bypassPermissions",
+  "agent_id": "AGENT",
+  "agent_type": "workflow-subagent",
+  "effort": {"level": "medium"},
+  "hook_event_name": "PostToolUse",
+  "tool_name": "Write",
+  "tool_input": {
+    "file_path": "/ROOT/proj/wf.txt",
+    "content": "wf"
+  },
+  "tool_response": {
+    "type": "create",
+    "filePath": "/ROOT/proj/wf.txt",
+    "content": "wf",
+    "structuredPatch": [],
+    "originalFile": null,
+    "userModified": false
+  },
+  "tool_use_id": "TOOLUSE",
+  "duration_ms": 1
+}

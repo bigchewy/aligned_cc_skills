@@ -1,0 +1,13 @@
+{
+  "session_id": "SESSION",
+  "transcript_path": "/ROOT/.claude/projects/PROJECT/SESSION.jsonl",
+  "cwd": "/ROOT/proj",
+  "prompt_id": "PROMPT",
+  "permission_mode": "bypassPermissions",
+  "effort": {"level": "medium"},
+  "hook_event_name": "Stop",
+  "stop_hook_active": true,
+  "last_assistant_message": "The file was written. A stop hook then reported feedback that only says \"spike.\"",
+  "background_tasks": [],
+  "session_crons": []
+}

@@ -1,0 +1,21 @@
+{
+  "session_id": "SESSION",
+  "transcript_path": "/ROOT/.claude/projects/PROJECT/SESSION.jsonl",
+  "cwd": "/ROOT/proj",
+  "prompt_id": "PROMPT",
+  "permission_mode": "bypassPermissions",
+  "effort": {"level": "medium"},
+  "hook_event_name": "Stop",
+  "stop_hook_active": false,
+  "last_assistant_message": "main.txt and sub.txt are written, but wf.txt is not done yet. The workflow is running in the background.",
+  "background_tasks": [
+    {
+      "id": "TASK",
+      "type": "workflow",
+      "status": "running",
+      "description": "Create wf.txt containing wf using one agent",
+      "name": "write-wf-file"
+    }
+  ],
+  "session_crons": []
+}

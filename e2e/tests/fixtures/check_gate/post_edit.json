@@ -1,0 +1,29 @@
+{
+  "session_id": "SESSION",
+  "transcript_path": "/ROOT/.claude/projects/PROJECT/SESSION.jsonl",
+  "cwd": "/ROOT/proj",
+  "prompt_id": "PROMPT",
+  "permission_mode": "bypassPermissions",
+  "effort": {"level": "medium"},
+  "hook_event_name": "PostToolUse",
+  "tool_name": "Edit",
+  "tool_input": {
+    "file_path": "/ROOT/proj/edit-me.txt",
+    "old_string": "beta",
+    "new_string": "gamma",
+    "replace_all": false
+  },
+  "tool_response": {
+    "filePath": "/ROOT/proj/edit-me.txt",
+    "oldString": "beta",
+    "newString": "gamma",
+    "originalFile": "alpha beta\n",
+    "structuredPatch": [
+      {"oldStart": 1, "oldLines": 1, "newStart": 1, "newLines": 1, "lines": ["-alpha beta", "+alpha gamma"]}
+    ],
+    "userModified": false,
+    "replaceAll": false
+  },
+  "tool_use_id": "TOOLUSE",
+  "duration_ms": 6
+}

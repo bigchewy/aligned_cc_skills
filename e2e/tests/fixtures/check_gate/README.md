@@ -1,0 +1,63 @@
+# What Claude Code sends to hooks: spike findings
+
+Run on 2026-11-27 with Claude Code 2.1.332, `claude -p` (print mode), model Haiku, a throwaway plugin loaded with `--plugin-dir`. The fixtures in this folder are the real payloads with paths, ids and names replaced by placeholders (`/ROOT/...`, `SESSION`, `AGENT`, `PROMPT`, `TOOLUSE`, `TASK`).
+
+Decision: hooks.json fallback
+
+Frontmatter hooks work in the main session. They do not see anything a subagent or a Workflow agent does. The design needs those writes, so the gate uses `hooks/hooks.json`.
+
+## 1. Do frontmatter hooks in a plugin skill run?
+
+Yes, in the session that invoked the skill. No, for any other agent.
+
+- Typed `/spike:spike-skill`: a PostToolUse entry for the Write and a Stop entry were logged.
+- Skill tool call (`Invoke the skill ... using the Skill tool`): same result.
+- The skill ran inside a subagent (the subagent called the Skill tool and wrote the file): nothing was logged. No PostToolUse for its Write, no Stop, no SubagentStop.
+- The skill ran in the main session and a subagent then wrote `sub.txt`: only the main session's own Write was logged. The subagent's Write was not.
+- The skill ran in the main session and a one-agent Workflow then wrote `wf.txt`: the Workflow agent's Write was not logged.
+
+The same hooks declared in `hooks/hooks.json` saw all three: the main Write, the subagent's Write (with `agent_id` and `agent_type: general-purpose`) and the Workflow agent's Write (with `agent_id` and `agent_type: workflow-subagent`).
+
+Consequence: the spec says writes from Step 10's fresh agent, the fallback's Fix agents and the find-potential-advisors workflow count at the Stop. Frontmatter hooks cannot do that.
+
+## 2. Is Stop allowed in skill frontmatter, and what happens in a subagent?
+
+Allowed and honored in the main session. It fired at the end of each turn (twice in one run where a background Workflow finished after the first stop). A block was honored: the model got the reason, answered again, and the hook ran a second time with `stop_hook_active: true` (see `stop_hook_active.json`).
+
+Inside a subagent that invoked the skill, the Stop hook did not fire, and neither did SubagentStop. The main session's Stop fired once, as a plain Stop with no `agent_id`.
+
+From `hooks/hooks.json`, SubagentStop fires for a subagent and for a Workflow agent, with `agent_id`, `agent_type`, `agent_transcript_path`, `last_assistant_message` and `background_tasks` (see `subagent_stop.json`).
+
+## 3. Does `${CLAUDE_PLUGIN_ROOT}` substitute in the hook command?
+
+Yes, in both frontmatter and `hooks.json`. The command `python3 "${CLAUDE_PLUGIN_ROOT}/log.py" post` ran, and the env var `CLAUDE_PLUGIN_ROOT` was also set in the hook's environment, pointing at the `--plugin-dir` folder.
+
+One difference: `CLAUDE_PLUGIN_DATA` was set for `hooks.json` hooks (`~/.claude/plugins/data/<name>-inline` for a `--plugin-dir` plugin) and was not set for frontmatter hooks. The spec's state-dir fallback (`~/.cache/aligned/check-gate`) is needed for the frontmatter case, but not under `hooks.json`.
+
+## 4. Is a Stop hook's `systemMessage` shown to the user?
+
+Only in structured output. With `--output-format stream-json --verbose`, the hook's `{"decision":"block","reason":"spike","systemMessage":"spike message"}` produced a stream event `{"type":"system","subtype":"informational","content":"Stop says: spike message","level":"notice"}`. In default text `-p` output nothing about it was printed. The model got the `reason` (it reported "a stop hook ... feedback that only says spike"). Whether an interactive session shows it was not tested (`-p` only).
+
+Note that `systemMessage` is shown on a block here. A pass with a `systemMessage` and no block was not tested.
+
+## 5. Do hooks fire inside Workflow-tool agents?
+
+Frontmatter hooks: no (see 1). `hooks.json` hooks: yes. The `Workflow` tool is reachable from `-p` (it is in the init tool list and a one-agent workflow ran). A PostToolUse for the agent's Write arrived with `agent_id` and `agent_type: workflow-subagent` (`post_write_workflow_agent.json`), then SubagentStop for the same agent.
+
+## Other findings the design can use
+
+- A Stop that arrives while a workflow still runs carries `background_tasks: [{"id", "type": "workflow", "status": "running", "description", "name"}]` (`stop_with_background.json`). The Workflow agent's own SubagentStop carried the same list. A later Stop had `background_tasks: []`.
+- Write payload: `tool_input.file_path` and `content`. Edit payload: `tool_input.file_path`, `old_string`, `new_string`, `replace_all`. Both carry `session_id`, `cwd`, `tool_use_id`. Only subagent and Workflow-agent calls carry `agent_id` and `agent_type`; the main session's payload has neither key.
+- The Stop payload has `stop_hook_active`, `last_assistant_message`, `background_tasks`, `session_crons`, `transcript_path`. No `agent_id` in the main session's Stop.
+- `cwd` in the payload is the folder `claude` was started in.
+
+## Cost of the fallback
+
+The fallback runs a Python start on every Write, Edit and stop in every session where the plugin is enabled. 100 runs of a script that reads stdin, checks for a missing marker file and exits, under the system `python3` (3.9.6), on a Mac: median 27.5 ms, 90th percentile 33.0 ms, min 22.8 ms, max 37.0 ms (the numbers include the harness's own process start). A node or shell hook was not measured.
+
+## Not tested
+
+- Whether a PostToolUse hook on `Skill` or a UserPromptExpansion hook (the spec's marker-file fallback) fires, and what its payload holds. This task only tested Write, Edit, Stop and SubagentStop. The plan's marker step needs its own check.
+- Whether `systemMessage` shows in an interactive session.
+- Whether a Stop block from `hooks.json` inside a subagent (SubagentStop block) is honored. Only logging was tested.
+- Other Claude Code versions. Hook behavior for skills may change; the test file should detect this.

@@ -1,0 +1,16 @@
+{
+  "session_id": "SESSION",
+  "transcript_path": "/ROOT/.claude/projects/PROJECT/SESSION.jsonl",
+  "cwd": "/ROOT/proj",
+  "prompt_id": "PROMPT",
+  "permission_mode": "bypassPermissions",
+  "agent_id": "AGENT",
+  "agent_type": "general-purpose",
+  "effort": {"level": "medium"},
+  "hook_event_name": "SubagentStop",
+  "stop_hook_active": false,
+  "agent_transcript_path": "/ROOT/.claude/projects/PROJECT/SESSION/subagents/agent-AGENT.jsonl",
+  "last_assistant_message": "done",
+  "background_tasks": [],
+  "session_crons": []
+}
