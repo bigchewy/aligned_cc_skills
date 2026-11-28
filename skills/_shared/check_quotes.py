@@ -11,14 +11,17 @@ from __future__ import annotations
 
 import hashlib
 import html
+import ipaddress
 import json
 import re
 import socket
+import ssl
 import sys
 import urllib.error
 import urllib.parse
 import urllib.request
 from dataclasses import asdict, dataclass, field
+from html.parser import HTMLParser
 from pathlib import Path
 from typing import Callable, List, Optional, Set
 
@@ -28,6 +31,9 @@ from state_dir import state_dir as default_state_dir  # noqa: E402
 TIMEOUT = 15
 MAX_BYTES = 2 * 1024 * 1024
 USER_AGENT = "aligned-check-quotes/1.0"
+# Quote URLs come from web research and can be planted. Tests that serve pages from
+# 127.0.0.1 patch this to True. Nothing else should.
+ALLOW_PRIVATE_HOSTS = False
 
 QUOTE_RE = re.compile(r'^\s*-\s*"(.+?)"\s*[—-]+\s*(\S+)\s*$')
 BARE_QUOTE_RE = re.compile(r'^\s*-\s*"(.+)"\s*$')
@@ -35,9 +41,11 @@ MARK_RE = re.compile(r'^\s*-\s*"(.+?)"\s*:\s*(.+?)\s*$')
 
 
 class FetchError(Exception):
-    def __init__(self, reason: str):
+    def __init__(self, reason: str, connection: bool = False):
         super().__init__(reason)
         self.reason = reason
+        # True for connection-level failures: DNS, refused, unreachable, proxy.
+        self.connection = connection
 
 
 @dataclass
@@ -77,8 +85,6 @@ def parse_quotes(text: str) -> List[Quote]:
     return quotes
 
 
-_TAG_RE = re.compile(r"<[^>]*>")
-_SCRIPT_RE = re.compile(r"<(script|style)\b.*?</\1\s*>", re.I | re.S)
 _TRANS = str.maketrans({
     "‘": "'", "’": "'", "‚": "'", "‛": "'",
     "“": '"', "”": '"', "„": '"',
@@ -87,16 +93,50 @@ _TRANS = str.maketrans({
 })
 
 
-def normalize(text: str) -> str:
-    text = html.unescape(text)
+def normalize(text: str, unescape: bool = True) -> str:
+    if unescape:
+        text = html.unescape(text)
     text = text.translate(_TRANS)
     return " ".join(text.lower().split())
 
 
+class _TextCollector(HTMLParser):
+    """Collects page text in linear time. Script and style text is skipped, and every tag is a word break."""
+
+    def __init__(self):
+        super().__init__(convert_charrefs=True)
+        self.chunks: List[str] = []
+        self._skip: Optional[str] = None
+
+    def handle_starttag(self, tag, attrs):
+        self.chunks.append(" ")
+        if tag in ("script", "style"):
+            self._skip = tag
+
+    def handle_startendtag(self, tag, attrs):
+        self.chunks.append(" ")
+
+    def handle_endtag(self, tag):
+        self.chunks.append(" ")
+        if tag == self._skip:
+            self._skip = None
+
+    def handle_comment(self, data):
+        self.chunks.append(" ")
+
+    def handle_data(self, data):
+        if self._skip is None:
+            self.chunks.append(data)
+
+
 def normalize_page(raw: str) -> str:
-    raw = _SCRIPT_RE.sub(" ", raw)
-    raw = _TAG_RE.sub(" ", raw)
-    return normalize(raw)
+    parser = _TextCollector()
+    try:
+        parser.feed(raw)
+        parser.close()
+    except Exception:  # noqa: BLE001  (malformed markup: keep the text gathered so far)
+        pass
+    return normalize("".join(parser.chunks), unescape=False)
 
 
 def quote_on_page(words: str, page: str) -> bool:
@@ -140,15 +180,50 @@ def result_path(path: Path, state_dir: Path) -> Path:
     return Path(state_dir) / "quote-checks" / (h.hexdigest() + ".json")
 
 
+def _refuse_private_host(url: str) -> None:
+    """Raise FetchError when the URL's host resolves to a non-public address."""
+    if ALLOW_PRIVATE_HOSTS:
+        return
+    parts = urllib.parse.urlsplit(url)
+    host = parts.hostname
+    if not host:
+        raise FetchError("refused: no host")
+    try:
+        infos = socket.getaddrinfo(host, parts.port or (443 if parts.scheme == "https" else 80),
+                                   type=socket.SOCK_STREAM)
+    except socket.gaierror as e:
+        raise FetchError("network error: %s" % e, connection=True)
+    for info in infos:
+        ip = ipaddress.ip_address(info[4][0].split("%")[0])
+        if getattr(ip, "ipv4_mapped", None):
+            ip = ip.ipv4_mapped
+        if (ip.is_loopback or ip.is_private or ip.is_link_local or ip.is_multicast
+                or ip.is_reserved or ip.is_unspecified):
+            raise FetchError("refused: private address")
+
+
+class _SafeRedirect(urllib.request.HTTPRedirectHandler):
+    def redirect_request(self, req, fp, code, msg, headers, newurl):
+        target = urllib.parse.urljoin(req.full_url, newurl)
+        if urllib.parse.urlsplit(target).scheme.lower() not in ("http", "https"):
+            raise FetchError("refused: redirect to a scheme other than http or https")
+        _refuse_private_host(target)
+        return super().redirect_request(req, fp, code, msg, headers, newurl)
+
+
 def fetch_url(url: str) -> str:
     scheme = urllib.parse.urlsplit(url).scheme.lower()
     if scheme not in ("http", "https"):
         raise FetchError("only http and https URLs can be checked")
+    _refuse_private_host(url)
     req = urllib.request.Request(url, headers={"User-Agent": USER_AGENT})
+    opener = urllib.request.build_opener(_SafeRedirect)
     try:
-        with urllib.request.urlopen(req, timeout=TIMEOUT) as resp:
+        with opener.open(req, timeout=TIMEOUT) as resp:
             data = resp.read(MAX_BYTES)
             charset = resp.headers.get_content_charset() or "utf-8"
+    except FetchError:
+        raise
     except urllib.error.HTTPError as e:
         raise FetchError(str(e.code))
     except (socket.timeout, TimeoutError):
@@ -156,6 +231,8 @@ def fetch_url(url: str) -> str:
     except urllib.error.URLError as e:
         if isinstance(e.reason, (socket.timeout, TimeoutError)):
             raise FetchError("timeout")
+        if isinstance(e.reason, OSError) and not isinstance(e.reason, ssl.SSLError):
+            raise FetchError("network error: %s" % e.reason, connection=True)
         raise FetchError("network error: %s" % e.reason)
     except Exception as e:  # noqa: BLE001
         raise FetchError("error: %s" % e)
@@ -197,7 +274,10 @@ def check_file(path: Path, fetch: Callable[[str], str] = fetch_url,
                 cache[key] = normalize_page(fetch(key))
             except FetchError as e:
                 cache[key] = e
-                fetch_failures.append(e.reason)
+                if e.connection:
+                    fetch_failures.append(urllib.parse.urlsplit(key).hostname or key)
+                else:
+                    fetch_failures.append(None)  # a non-connection failure: never "no network"
         page = cache[key]
         if isinstance(page, FetchError):
             reason = page.reason
@@ -213,10 +293,13 @@ def check_file(path: Path, fetch: Callable[[str], str] = fetch_url,
             result.problems.append(
                 'line %d: quote not found at %s (%s): "%s"' % (q.line_no, q.url, reason, q.words))
 
-    if fetch_count and len(fetch_failures) == fetch_count and len(set(fetch_failures)) == 1:
-        reason = fetch_failures[0]
-        if not reason.isdigit():
-            result.no_network = True
+    # No network: every fetch failed at the connection level, on at least 2 distinct hosts.
+    # A timeout, an HTTP error or a refused address never counts.
+    if fetch_count and len(fetch_failures) == fetch_count and None not in fetch_failures \
+            and len(set(fetch_failures)) >= 2:
+        result.no_network = True
+    if result.no_network:
+        return result  # not saved: a later read_result must not treat this failure as a real result
 
     out = result_path(path, sdir)
     out.parent.mkdir(parents=True, exist_ok=True)
@@ -239,15 +322,21 @@ def read_result(path: Path, state_dir: Path) -> Optional[QuoteResult]:
 def main(argv: List[str]) -> int:
     if len(argv) != 2:
         print("usage: check_quotes.py <file>")
+        print("Problems: 1")
+        print("  - wrong arguments")
         return 2
     path = Path(argv[1])
     if not path.is_file():
         print("Could not read %s" % path)
+        print("Problems: 1")
+        print("  - could not read the file")
         return 2
-    r = check_file(path)
+    r = check_file(path, fetch=fetch_url)  # fetch_url is looked up now, so tests can patch it
     if r.no_network:
         reason = r.missed[0].reason if r.missed else "unknown"
         print("The quotes could not be checked from this machine (every fetch failed: %s)." % reason)
+        print("Problems: 1")
+        print("  - the quotes could not be checked from this machine")
         return 2
     print("Found: %d" % r.found)
     print("Marked by hand: %d" % r.marked)

@@ -29,6 +29,7 @@ class Site:
         self.pages = {}
         self.hits = []
         self.sleep_paths = {}
+        self.redirects = {}
         site = self
 
         class Handler(BaseHTTPRequestHandler):
@@ -36,6 +37,11 @@ class Site:
                 site.hits.append(self.path)
                 if self.path in site.sleep_paths:
                     time.sleep(site.sleep_paths[self.path])
+                if self.path in site.redirects:
+                    self.send_response(302)
+                    self.send_header("Location", site.redirects[self.path])
+                    self.end_headers()
+                    return
                 body = site.pages.get(self.path)
                 if body is None:
                     self.send_response(404)
@@ -68,7 +74,8 @@ class Site:
 
 
 @pytest.fixture
-def site():
+def site(monkeypatch):
+    monkeypatch.setattr(check_quotes, "ALLOW_PRIVATE_HOSTS", True)
     s = Site()
     yield s
     s.close()
@@ -178,11 +185,129 @@ def test_url_fragment_and_slash_share_one_fetch(tmp_path, site):
 
 def test_every_fetch_failing_the_same_way_exits_2(tmp_path):
     def boom(url):
-        raise FetchError("network unreachable")
+        raise FetchError("network unreachable", connection=True)
 
     f = write(tmp_path, '- "a b" — https://a.example/x\n- "c d" — https://b.example/y\n')
     r = check_file(f, fetch=boom, state_dir=tmp_path / "state")
     assert r.no_network is True
+    assert read_result(f, tmp_path / "state") is None  # failure is not saved
+    assert not (tmp_path / "state" / "quote-checks").exists() or not list((tmp_path / "state" / "quote-checks").iterdir())
+
+
+def _fail_with(reason, connection):
+    def f(url):
+        raise FetchError(reason, connection=connection)
+    return f
+
+
+def test_one_url_timing_out_is_a_miss_not_no_network(tmp_path):
+    f = write(tmp_path, '- "a b" — https://a.example/x\n')
+    r = check_file(f, fetch=_fail_with("timeout", False), state_dir=tmp_path / "state")
+    assert r.no_network is False
+    assert r.missed[0].reason == "timeout"
+    assert _cli_main_code(f, tmp_path, _fail_with("timeout", False)) == 1
+
+
+def test_every_url_timing_out_is_exit_1(tmp_path):
+    f = write(tmp_path, '- "a b" — https://a.example/x\n- "c d" — https://b.example/y\n')
+    fetch = _fail_with("timeout", False)
+    assert check_file(f, fetch=fetch, state_dir=tmp_path / "state").no_network is False
+    assert _cli_main_code(f, tmp_path, fetch) == 1
+
+
+def test_one_dns_failure_host_is_exit_1(tmp_path):
+    f = write(tmp_path, '- "a b" — https://a.example/x\n- "c d" — https://a.example/y\n')
+    fetch = _fail_with("network error: gaierror", True)
+    assert check_file(f, fetch=fetch, state_dir=tmp_path / "state").no_network is False
+    assert _cli_main_code(f, tmp_path, fetch) == 1
+
+
+def test_two_hosts_failing_dns_is_exit_2_with_problems_line(tmp_path, capsys):
+    f = write(tmp_path, '- "a b" — https://a.example/x\n- "c d" — https://b.example/y\n')
+    fetch = _fail_with("network error: gaierror", True)
+    assert _cli_main_code(f, tmp_path, fetch) == 2
+    out = capsys.readouterr().out.splitlines()
+    assert "could not be checked from this machine" in out[0]
+    assert out[-2] == "Problems: 1"
+    assert out[-1].startswith("  - ")
+
+
+def _cli_main_code(f, tmp_path, fetch):
+    import os
+    old = os.environ.get("CLAUDE_PLUGIN_DATA")
+    os.environ["CLAUDE_PLUGIN_DATA"] = str(tmp_path / "pd")
+    orig = check_quotes.fetch_url
+    check_quotes.fetch_url = fetch  # main() looks fetch_url up at call time
+    try:
+        return check_quotes.main(["check_quotes.py", str(f)])
+    finally:
+        check_quotes.fetch_url = orig
+        if old is None:
+            del os.environ["CLAUDE_PLUGIN_DATA"]
+        else:
+            os.environ["CLAUDE_PLUGIN_DATA"] = old
+
+
+def test_usage_error_ends_with_problems_line(capsys):
+    assert check_quotes.main(["check_quotes.py"]) == 2
+    out = capsys.readouterr().out.splitlines()
+    assert out[-2] == "Problems: 1"
+    assert out[-1].startswith("  - ")
+
+
+def test_loopback_url_is_refused_when_flag_off(tmp_path, site, monkeypatch):
+    monkeypatch.setattr(check_quotes, "ALLOW_PRIVATE_HOSTS", False)
+    site.pages["/p"] = "<p>alpha</p>"
+    f = write(tmp_path, '- "alpha" — %s\n' % site.url("/p"))
+    r = check_file(f, state_dir=tmp_path / "state")
+    assert r.missed[0].reason == "refused: private address"
+    assert site.hits == []
+    assert r.no_network is False
+
+
+def test_metadata_address_refused_without_connecting(tmp_path, monkeypatch):
+    import http.client
+
+    def no_connect(self):
+        raise AssertionError("connection attempted")
+
+    monkeypatch.setattr(http.client.HTTPConnection, "connect", no_connect)
+    monkeypatch.setattr(check_quotes, "ALLOW_PRIVATE_HOSTS", False)
+    f = write(tmp_path, '- "alpha" — http://169.254.169.254/latest/meta-data/\n')
+    r = check_file(f, state_dir=tmp_path / "state")
+    assert r.missed[0].reason == "refused: private address"
+
+
+def test_redirect_to_ftp_is_refused(tmp_path, site):
+    site.redirects["/r"] = "ftp://127.0.0.1/secret"
+    f = write(tmp_path, '- "alpha" — %s\n' % site.url("/r"))
+    r = check_file(f, state_dir=tmp_path / "state")
+    assert r.found == 0
+    assert r.missed[0].reason.startswith("refused")
+    assert "scheme" in r.missed[0].reason
+
+
+def test_redirect_to_private_address_is_refused(monkeypatch):
+    import urllib.request
+
+    monkeypatch.setattr(check_quotes, "ALLOW_PRIVATE_HOSTS", False)
+    handler = check_quotes._SafeRedirect()
+    req = urllib.request.Request("http://example.com/")
+    with pytest.raises(FetchError) as e:
+        handler.redirect_request(req, None, 302, "Found", {}, "http://169.254.169.254/x")
+    assert e.value.reason == "refused: private address"
+
+
+def test_unclosed_script_tags_normalize_in_linear_time():
+    page = "<script " * (2 * 1024 * 1024 // 8)
+    start = time.time()
+    check_quotes.normalize_page(page)
+    assert time.time() - start < 2
+
+
+def test_script_and_style_text_is_ignored_and_tags_are_boundaries():
+    page = "<p>one</p><script>var x = 'secret';</script><style>.a{}</style><b>two</b>"
+    assert check_quotes.normalize_page(page) == "one two"
 
 
 def test_fetch_error_path_with_mixed_reasons_is_not_no_network(tmp_path):
@@ -246,7 +371,11 @@ def _cli(tmp_path, f):
 
     env = dict(os.environ, CLAUDE_PLUGIN_DATA=str(tmp_path / "plugin-data"))
     return subprocess.run(
-        [sys.executable, str(SHARED / "check_quotes.py"), str(f)],
+        # Same entry point as the CLI, with the test-only flag set so 127.0.0.1 is allowed.
+        [sys.executable, "-c",
+         "import sys; sys.path.insert(0, sys.argv[1]); import check_quotes as c; "
+         "c.ALLOW_PRIVATE_HOSTS = True; sys.exit(c.main(['check_quotes.py', sys.argv[2]]))",
+         str(SHARED), str(f)],
         capture_output=True, text=True, env=env, timeout=60,
     )
 
