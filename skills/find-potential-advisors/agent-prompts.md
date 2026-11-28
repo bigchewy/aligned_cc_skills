@@ -150,8 +150,16 @@ read the brief. Look for problems.
 5. **Memory.** Is any fact in a finalist's summary marked as from memory without also being
    listed in "What was skipped or not verified"?
 
+6. **Quote misses.** The main session may give you the misses from `check_quotes.py`. For each
+   one, open the source and read it. If the words are there, or the source says them in a form
+   the script can't match (a transcript, a book page), write a line
+   `- "<words>": <what you read>` into the brief's stem plus `.quote-marks.md`, beside the brief
+   (for example `2026-11-27-find-advisor-pricing-brief.quote-marks.md`). If you can't find them,
+   report the quote for removal in `problems`. You are the only agent that writes the marks
+   file. This is the one file you write.
+
 Return `problems`. Write each one as a specific sentence that names the finalist, the field and
-the URL. Return an empty list if you found none. Don't fix anything yourself.
+the URL. Return an empty list if you found none. Don't fix anything in the brief yourself.
 
 ## Fix
 

@@ -55,6 +55,10 @@ One row per candidate, sorted High, then Medium, then Low:
 Below the table, for each candidate rated High or Medium: 2 or 3 real quotes, word for word,
 each with its URL. Then a line on what is free and what is behind a paywall.
 
+**Quote line format.** Every quote in the brief is one line in exactly this form, here and under
+each voice sample: `- "the quoted words, exactly" — https://example.com/page`. The dash is the
+one em dash this brief keeps. `check_quotes.py` reads these lines and fetches each page.
+
 ## Finalists
 
 One subsection per finalist (2 or 3):
@@ -65,8 +69,9 @@ One subsection per finalist (2 or 3):
 - **How they differ from the board:** one line for each nearby advisor named in the Brief.
 - **Frameworks we could build:** 1 to 3, each with the source it would come from.
 - **Voice sample:** their answer to the Brief's hypothetical situation, 3 to 5 sentences. Built
-  from their real quotes and terms. Every phrase in quotation marks is a real quote. List the
-  URL of each quote used below the sample.
+  from their real quotes and terms. Every phrase in quotation marks is a real quote. List each
+  quote used below the sample, one line each, in the quote line format
+  (quote, then its URL).
 - **Trade-offs:** what they're good and bad at compared with the other finalists.
 
 ## Recommendation

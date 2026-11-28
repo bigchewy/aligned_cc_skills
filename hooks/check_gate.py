@@ -49,6 +49,7 @@ SESSION_IN_TEXT = re.compile(r'"session_id"\s*:\s*"([^"\\]+)"')
 RESEARCH_NAME = re.compile(r"^v_(.+)\.md$")
 MARKS_NAME = re.compile(r"^v_(.+)\.quote-marks\.md$")
 BRIEF_NAME = re.compile(r"^.*-find-advisor-.*-brief\.md$")
+BRIEF_MARKS_SUFFIX = ".quote-marks.md"
 MARKER = "started-"
 
 
@@ -294,8 +295,13 @@ class Grouper:
                             found.append((("advisor", root, p.stem), self.advisor(root, p.stem)))
                         break
         if "find-potential-advisors" in self.started and not self.skip_briefs \
-                and BRIEF_NAME.match(p.name) and parts[-3:-1] == ("docs", "plans"):
-            found.append((("brief", p), Target("brief", p.name, "find-potential-advisors", path=p)))
+                and parts[-3:-1] == ("docs", "plans"):
+            # <brief stem>.quote-marks.md is the marks file of the brief: a marks edit re-checks the brief.
+            brief = p
+            if p.name.endswith(BRIEF_MARKS_SUFFIX):
+                brief = p.with_name(p.name[:-len(BRIEF_MARKS_SUFFIX)] + ".md")
+            if BRIEF_NAME.match(brief.name):
+                found.append((("brief", brief), Target("brief", brief.name, "find-potential-advisors", path=brief)))
         return found
 
 

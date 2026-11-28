@@ -11,6 +11,20 @@ domain: trauma, leadership, design, growth, medicine, negotiation.
 
 **Output:** one brief file, filled in from `report-template.md`, and a short summary in chat.
 
+**The plugin checks this work.** The plugin runs the checks itself every time the session tries
+to end its turn, and won't let the turn end while one fails. It checks the brief's quotes: the
+brief needs a saved quote check result for its current content. Write the brief with the Write
+or Edit tool, never with a shell command (sed, echo, a script), because the plugin only sees
+Write and Edit. While the workflow runs in the background, the plugin does not check the brief.
+After three blocks in a row the plugin lets the turn end. Then the reply must start with
+`CHECK NOT PASSED: find-potential-advisors` and list what is unfinished.
+
+**Pausing.** When you stop to ask the user something before the work is finished, put a line in
+the reply that starts exactly `Still running find-potential-advisors:` and says what you are
+waiting for. For example: `Still running find-potential-advisors: waiting for your answer on
+which nearby advisors to stay away from.` That line lets the turn end. The Phase 1 interview
+questions and the `too_few` question are pauses.
+
 ## The core rule
 
 **Each phase is done by different agents, and every count and quote in the report has a URL.**
@@ -99,12 +113,33 @@ another task, go back to that task while the workflow runs.
 
 When the workflow finishes, read its result:
 
-- **`done`:** read the brief. Give the user its Chat summary section. If `problems` isn't empty,
-  add each problem to the "What was skipped or not verified" list you show.
+- **`done`:** read the brief. Run the quote check below. Then give the user its Chat summary
+  section. If `problems` isn't empty, add each problem to the "What was skipped or not verified"
+  list you show.
 - **`too_few`:** fewer than 2 candidates rated High or Medium. Show the Chat summary, then ask
   which to do: widen the search, lower the bar, or go ahead with the best candidate.
 - **`failed`:** say which step failed, from `skipped`. Offer to rerun with `resumeFromRunId`, so
   the finished agents aren't paid for twice.
+
+**Quote check, after the brief is written.** The workflow script does not run it. The main
+session does:
+
+1. Run `python3 {base-directory}/../_shared/check_quotes.py <brief path>`. It fetches each
+   quote's page and prints the counts `Found`, `Marked by hand` and `Missed`, then each miss.
+2. Start the Check agent from `agent-prompts.md`. Give it the misses and the brief path. For
+   each miss it reads the source, then either writes a line `- "<words>": <what it read>` into
+   the marks file, or reports the quote for removal. The marks file is the brief's stem plus
+   `.quote-marks.md`, for example `2026-11-27-find-advisor-pricing-brief.quote-marks.md` beside
+   the brief. Only the Check agent writes the marks file. Remove each quote it reports.
+3. Run `python3 {base-directory}/../_shared/check_quotes.py <brief path>` again. The saved
+   quote result depends on the brief and its marks file, so any change to either one means this
+   step runs again.
+4. The Chat summary pastes the last output of that run, and gives the Found, Marked by hand and
+   Missed counts.
+
+If check_quotes exits 2, this machine can't fetch the quotes. The Chat summary starts with
+`CHECK NOT PASSED: find-potential-advisors` and says the quotes couldn't be checked from this
+machine.
 
 ## If the Workflow tool is not available
 
@@ -129,6 +164,16 @@ Make a task list with one item per agent below. Check each item off when its age
 7. **Write.** One agent. Give it all the results as JSON.
 8. **Check.** A fresh agent with the brief path. If it finds problems, start a Fix agent, then a
    second Check agent.
+9. **Quote check.** After the brief is written and checked, the main session runs
+   `python3 {base-directory}/../_shared/check_quotes.py <brief path>`. A Check agent gets the
+   misses and the brief path. For each miss it reads the source, then either writes a line
+   `- "<words>": <what it read>` into the brief's stem plus `.quote-marks.md` beside the brief,
+   or reports the quote for removal. Only that agent writes the marks file. Remove each quote it
+   reports. Then run `check_quotes.py <brief path>` again. The saved quote result depends on the
+   brief and its marks file, so any change to either one means this step runs again. The Chat
+   summary pastes the last output and gives the Found, Marked by hand and Missed counts. If
+   check_quotes exits 2, the Chat summary starts with `CHECK NOT PASSED: find-potential-advisors`
+   and says the quotes couldn't be checked from this machine.
 
 Then report the result the same way as in the workflow section above.
 

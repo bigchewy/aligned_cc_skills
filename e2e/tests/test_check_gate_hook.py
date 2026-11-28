@@ -434,6 +434,20 @@ def test_brief_needs_a_quote_result_for_its_content(tmp_path):
     assert out["systemMessage"] == f"Checked: brief {brief.name}. Problems: none."
 
 
+def test_brief_marks_file_write_rechecks_the_brief_not_a_bogus_target(tmp_path):
+    brief = brief_path(tmp_path / "proj")
+    marks = brief.with_name(brief.stem + ".quote-marks.md")
+    marks.write_text('- "Quote number 1 said plainly": read it at 41:10\n', encoding="utf-8")
+    start(tmp_path, "find-potential-advisors")
+    record(tmp_path, marks)
+    out = stop(tmp_path)
+    assert blocked(out)  # no saved quote result for the brief and its marks yet
+    assert f"brief {brief.name}" in out["reason"]
+    assert "quote-marks" not in out["reason"]
+    check_quotes.check_file(brief, fetch=fetch_for(QUOTES), state_dir=state_for(tmp_path))
+    assert not blocked(stop(tmp_path))
+
+
 # --- pauses and background work ----------------------------------------------------------
 
 

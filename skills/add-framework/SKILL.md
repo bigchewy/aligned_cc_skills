@@ -7,6 +7,19 @@ description: Add a new framework to an existing advisor in the Virtual Board. Us
 
 This skill guides adding a new framework to the Virtual Board of Advisors.
 
+**The plugin checks this work.** The plugin runs the checks itself every time the session tries
+to end its turn, and won't let the turn end while one fails. It checks every framework folder
+this session wrote. Write those files with the Write or Edit tool, never with a shell command
+(sed, echo, a script), because the plugin only sees Write and Edit. After three blocks in a row
+the plugin lets the turn end. Then the reply must start with `CHECK NOT PASSED: add-framework`
+and list what is unfinished.
+
+**Pausing.** When you stop to ask the user something before the work is finished, put a line in
+the reply that starts exactly `Still running add-framework:` and says what you are waiting for.
+For example: `Still running add-framework: waiting for your answer on which framework writes the
+Positioning Statement.` That line lets the turn end. A WAIT point and the placement questions
+in Steps 5 and 7 are each a pause.
+
 ## Prerequisites
 
 Before starting, gather:
