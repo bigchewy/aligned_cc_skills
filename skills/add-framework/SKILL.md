@@ -295,7 +295,10 @@ If the project has a build script, run it to verify no compilation errors were i
 python3 {base-directory}/check_framework.py {detected-framework-path}/{framework-id}
 ```
 
-It prints how many examples each phase has, then a list of problems. Fix every problem and run
+It prints how many examples each phase has, then a list of problems. The list also covers an
+empty `sources.md`, a missing or incomplete registry entry (pass `--registry <path>` when the
+registry is not `frameworks/registry.yaml` beside the folder), and, when `e2e/trigger-map.yaml`
+exists, a missing eval scenario. Fix every problem and run
 it again until it prints `Problems: none`. Keep the last output: the report pastes it. If
 `python3` is not installed, say so in the report, and the check agent counts by hand instead.
 

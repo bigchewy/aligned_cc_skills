@@ -66,8 +66,39 @@ def anti(n):
     return out
 
 
+FIELDS = {
+    "id": "test-method",
+    "name": "Test Method",
+    "advisor": "test-advisor",
+    "purpose": "a test",
+    "domains": "[testing]",
+    "use_when": "someone is testing",
+}
+
+
+def entry_text(skip=(), **overrides):
+    fields = {**FIELDS, **overrides}
+    lines = []
+    for key, value in fields.items():
+        if key in skip:
+            continue
+        prefix = "- " if not lines else "  "
+        lines.append(f"{prefix}{key}: {value}")
+    return "\n".join(lines) + "\n"
+
+
+def write_registry(path, *entries):
+    path.write_text("frameworks:\n" + "".join(entries), encoding="utf-8")
+
+
 def build(tmp_path, counts=(2, 2, 2), anti_count=3, skip=()):
-    folder = tmp_path / "test-method"
+    """Build tmp_path/frameworks/test-method with a registry beside it.
+
+    The repo root (folder.parent.parent) is tmp_path, so e2e/ files stay private to the test.
+    """
+    parent = tmp_path / "frameworks"
+    parent.mkdir()
+    folder = parent / "test-method"
     folder.mkdir()
     files = {
         "prompt.md": PROMPT,
@@ -78,13 +109,19 @@ def build(tmp_path, counts=(2, 2, 2), anti_count=3, skip=()):
     for name, text in files.items():
         if name not in skip:
             (folder / name).write_text(text, encoding="utf-8")
+    write_registry(parent / "registry.yaml", entry_text())
     return folder
 
 
-def run(folder):
+def run(folder, *extra):
     return subprocess.run(
-        [sys.executable, str(SCRIPT), str(folder)], capture_output=True, text=True
+        [sys.executable, str(SCRIPT), str(folder), *extra], capture_output=True, text=True
     )
+
+
+def write_trigger_map(root, text):
+    (root / "e2e").mkdir(exist_ok=True)
+    (root / "e2e" / "trigger-map.yaml").write_text(text, encoding="utf-8")
 
 
 # --- the script ---------------------------------------------------------------
@@ -151,16 +188,179 @@ def test_a_prompt_with_no_phase_headings_fails_instead_of_passing(tmp_path):
     assert "no phase headings" in result.stdout
 
 
-def test_a_folder_that_does_not_exist_fails(tmp_path):
+def test_a_folder_that_does_not_exist_is_a_usage_error(tmp_path):
     result = run(tmp_path / "nope")
-    assert result.returncode == 1
+    assert result.returncode == 2
     assert "not a folder" in result.stdout
 
 
-def test_no_folder_argument_fails_with_usage():
+def test_no_folder_argument_is_a_usage_error():
     result = subprocess.run([sys.executable, str(SCRIPT)], capture_output=True, text=True)
-    assert result.returncode == 1
+    assert result.returncode == 2
     assert "Usage" in result.stdout
+
+
+def test_usage_errors_exit_2(tmp_path):
+    (tmp_path / "afile").write_text("x", encoding="utf-8")
+    assert run(tmp_path / "afile").returncode == 2
+    folder = build(tmp_path)
+    assert run(folder, "--registry").returncode == 2
+    assert run(folder, "--bogus").returncode == 2
+
+
+# --- sources.md, the registry entry, the eval scenario ------------------------
+
+
+def test_empty_sources_md_fails(tmp_path):
+    folder = build(tmp_path)
+    (folder / "sources.md").write_text("  \n\n", encoding="utf-8")
+    result = run(folder)
+    assert result.returncode == 1
+    assert "sources.md is empty" in result.stdout
+
+
+def test_missing_registry_entry_fails(tmp_path):
+    folder = build(tmp_path)
+    write_registry(folder.parent / "registry.yaml", entry_text(id="other"))
+    result = run(folder)
+    assert result.returncode == 1
+    assert "no entry with id test-method" in result.stdout
+
+
+def test_duplicate_registry_entry_fails(tmp_path):
+    folder = build(tmp_path)
+    write_registry(folder.parent / "registry.yaml", entry_text(), entry_text())
+    result = run(folder)
+    assert result.returncode == 1
+    assert "2 entries with id test-method" in result.stdout
+
+
+@pytest.mark.parametrize("field", ["id", "name", "advisor", "purpose", "domains", "use_when"])
+def test_missing_registry_field_fails(tmp_path, field):
+    folder = build(tmp_path)
+    if field == "id":
+        # An entry with no id can't be found by id, so keep a second entry that has it.
+        write_registry(
+            folder.parent / "registry.yaml",
+            entry_text(skip=("id",)),
+            entry_text(),
+        )
+        result = run(folder)
+        assert result.returncode == 0, result.stdout
+        return
+    write_registry(folder.parent / "registry.yaml", entry_text(skip=(field,)))
+    result = run(folder)
+    assert result.returncode == 1
+    assert f"no {field}" in result.stdout
+
+
+def test_an_empty_registry_field_fails(tmp_path):
+    folder = build(tmp_path)
+    write_registry(folder.parent / "registry.yaml", entry_text(domains="[]"))
+    result = run(folder)
+    assert result.returncode == 1
+    assert "no domains" in result.stdout
+
+
+def test_missing_registry_file_fails(tmp_path):
+    folder = build(tmp_path)
+    (folder.parent / "registry.yaml").unlink()
+    result = run(folder)
+    assert result.returncode == 1
+    assert str(folder.parent / "registry.yaml") in result.stdout
+    assert "Problems: 1" in result.stdout
+
+
+def test_registry_flag_overrides_location(tmp_path):
+    folder = build(tmp_path)
+    (folder.parent / "registry.yaml").unlink()
+    elsewhere = tmp_path / "elsewhere.yaml"
+    write_registry(elsewhere, entry_text())
+    result = run(folder, "--registry", str(elsewhere))
+    assert result.returncode == 0, result.stdout
+    assert "Problems: none" in result.stdout
+
+
+TRIGGER_OK = """triggers:
+  - paths:
+      - frameworks/test-method/prompt.md
+    scenarios:
+      - scenarios/use-framework/test-method.yaml
+"""
+
+
+def test_missing_scenario_fails_when_trigger_map_exists(tmp_path):
+    folder = build(tmp_path)
+    write_trigger_map(
+        tmp_path,
+        "triggers:\n  - paths:\n      - frameworks/other/prompt.md\n    scenarios:\n      - scenarios/x.yaml\n",
+    )
+    result = run(folder)
+    assert result.returncode == 1
+    assert "frameworks/test-method/prompt.md" in result.stdout
+
+
+def test_scenario_named_in_trigger_map_must_exist(tmp_path):
+    folder = build(tmp_path)
+    write_trigger_map(tmp_path, TRIGGER_OK)
+    result = run(folder)
+    assert result.returncode == 1
+    assert "scenarios/use-framework/test-method.yaml" in result.stdout
+
+
+def test_scenario_that_exists_passes(tmp_path):
+    folder = build(tmp_path)
+    write_trigger_map(tmp_path, TRIGGER_OK)
+    scenario = tmp_path / "e2e" / "scenarios" / "use-framework" / "test-method.yaml"
+    scenario.parent.mkdir(parents=True)
+    scenario.write_text("description: x\n", encoding="utf-8")
+    result = run(folder)
+    assert result.returncode == 0, result.stdout
+    assert "Problems: none" in result.stdout
+
+
+def test_no_scenario_check_without_trigger_map(tmp_path):
+    result = run(build(tmp_path))
+    assert result.returncode == 0, result.stdout
+
+
+def test_unreadable_trigger_map_is_a_problem_not_a_crash(tmp_path):
+    folder = build(tmp_path)
+    write_trigger_map(tmp_path, "not: a trigger map\n")
+    result = run(folder)
+    assert result.returncode == 1
+    assert "trigger-map.yaml" in result.stdout
+    assert "Traceback" not in result.stderr
+
+
+def test_research_file_with_crlf_passes(tmp_path):
+    folder = build(tmp_path)
+    for name in ("prompt.md", "examples.md", "anti-examples.md"):
+        text = (folder / name).read_text(encoding="utf-8")
+        (folder / name).write_bytes(text.replace("\n", "\r\n").encode("utf-8"))
+    result = run(folder)
+    assert result.returncode == 0, result.stdout
+    assert "PHASE 3: 2" in result.stdout
+
+
+def test_every_run_ends_with_one_problems_line(tmp_path):
+    folder = build(tmp_path)
+    write_registry(folder.parent / "registry.yaml", entry_text(skip=("name", "purpose")))
+    out = run(folder).stdout.splitlines()
+    assert sum(1 for line in out if line.startswith("Problems:")) == 1
+    assert out[out.index("Problems: 2") + 1].startswith("  - ")
+
+
+def test_check_returns_lines_and_problems_without_printing(tmp_path, capsys):
+    sys.path.insert(0, str(SKILL))
+    try:
+        import check_framework
+    finally:
+        sys.path.remove(str(SKILL))
+    lines, problems = check_framework.check(build(tmp_path))
+    assert problems == []
+    assert "Anti-examples: 3" in lines
+    assert capsys.readouterr().out == ""
 
 
 # --- the skill uses it --------------------------------------------------------

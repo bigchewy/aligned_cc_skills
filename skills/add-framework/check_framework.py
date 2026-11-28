@@ -1,17 +1,25 @@
 #!/usr/bin/env python3
 """Count what add-framework Steps 1, 3 and 4 ask for in one framework folder.
 
-Usage: python3 check_framework.py <framework-folder>
+Usage: python3 check_framework.py <framework-folder> [--registry <path>]
 
-Prints the number of examples for every phase, then a list of problems.
-Exits 0 when there are none and 1 when there are any. It reads files and
-changes nothing.
+Prints the number of examples for every phase, then a list of problems. Also
+checks that sources.md has content, that the registry (frameworks/registry.yaml
+beside the folder, or --registry) has one complete entry for the framework, and,
+when e2e/trigger-map.yaml exists, that it maps the prompt to scenarios that exist.
+Exits 0 when there are no problems, 1 when there are any, 2 when it could not
+check (usage errors). It reads files and changes nothing.
 """
+from __future__ import annotations
 
 import re
 import sys
 from pathlib import Path
 
+sys.path.insert(0, str(Path(__file__).resolve().parents[1] / "_shared"))
+from registry_yaml import RegistryError, load_entries  # noqa: E402
+
+REGISTRY_FIELDS = ["id", "name", "advisor", "purpose", "domains", "use_when"]
 FILES = ["prompt.md", "examples.md", "anti-examples.md", "sources.md"]
 MIN_EXAMPLES = 2
 MIN_ANTI_EXAMPLES = 3
@@ -51,7 +59,9 @@ def count_anti_examples(text):
     return total
 
 
-def check(folder):
+def check(folder, registry=None):
+    """Return (lines, problems). Prints nothing and never exits."""
+    folder = Path(folder)
     lines, problems = [], []
 
     missing = [name for name in FILES if not (folder / name).is_file()]
@@ -96,19 +106,99 @@ def check(folder):
                 f"response. It needs at least {MIN_ANTI_EXAMPLES}."
             )
 
+    problems.extend(check_sources(folder))
+    problems.extend(check_registry(folder, registry))
+    problems.extend(check_scenario(folder))
+
     return lines, problems
 
 
+def check_sources(folder):
+    path = folder / "sources.md"
+    if path.is_file() and not path.read_text(encoding="utf-8").strip():
+        return ["sources.md is empty."]
+    return []
+
+
+def blank(value):
+    return value is None or (isinstance(value, (str, list, dict)) and not value) or (
+        isinstance(value, str) and not value.strip()
+    )
+
+
+def check_registry(folder, registry):
+    path = Path(registry) if registry is not None else folder.parent / "registry.yaml"
+    try:
+        entries = load_entries(path, "frameworks")
+    except RegistryError as exc:
+        return [f"The framework registry can't be read: {exc}"]
+    matches = [e for e in entries if e.get("id") == folder.name]
+    if not matches:
+        return [f"{path} has no entry with id {folder.name}."]
+    if len(matches) > 1:
+        return [f"{path} has {len(matches)} entries with id {folder.name}. It needs exactly one."]
+    return [
+        f"{path}: the entry for {folder.name} has no {field}."
+        for field in REGISTRY_FIELDS
+        if blank(matches[0].get(field))
+    ]
+
+
+def as_list(value):
+    if isinstance(value, str):
+        return [value]
+    return value if isinstance(value, list) else []
+
+
+def check_scenario(folder):
+    root = folder.parent.parent
+    trigger_map = root / "e2e" / "trigger-map.yaml"
+    if not trigger_map.is_file():
+        return []
+    try:
+        entries = load_entries(trigger_map, "triggers")
+    except RegistryError as exc:
+        return [f"The trigger map can't be read: {exc}"]
+    prompt = f"frameworks/{folder.name}/prompt.md"
+    found = [e for e in entries if prompt in [str(p).lstrip("./") for p in as_list(e.get("paths"))]]
+    if not found:
+        return [f"{trigger_map} has no entry whose paths include {prompt}."]
+    problems = []
+    scenarios = [str(s) for e in found for s in as_list(e.get("scenarios"))]
+    if not scenarios:
+        problems.append(f"{trigger_map}: the entry for {prompt} names no scenario.")
+    for scenario in scenarios:
+        if not (root / "e2e" / scenario).is_file():
+            problems.append(f"The eval scenario {scenario} named in the trigger map does not exist.")
+    return problems
+
+
+def parse_args(argv):
+    """Return (folder, registry), or None for a usage error."""
+    args = list(argv[1:])
+    registry = None
+    if "--registry" in args:
+        i = args.index("--registry")
+        if i + 1 >= len(args):
+            return None
+        registry = Path(args[i + 1])
+        del args[i:i + 2]
+    if len(args) != 1 or args[0].startswith("--"):
+        return None
+    return Path(args[0]), registry
+
+
 def main(argv):
-    if len(argv) != 2:
-        print("Usage: python3 check_framework.py <framework-folder>")
-        return 1
-    folder = Path(argv[1])
+    parsed = parse_args(argv)
+    if parsed is None:
+        print("Usage: python3 check_framework.py <framework-folder> [--registry <path>]")
+        return 2
+    folder, registry = parsed
     if not folder.is_dir():
         print(f"{folder} is not a folder.")
-        return 1
+        return 2
 
-    lines, problems = check(folder)
+    lines, problems = check(folder, registry)
     print(f"Framework: {folder.name}")
     for line in lines:
         print(line)
