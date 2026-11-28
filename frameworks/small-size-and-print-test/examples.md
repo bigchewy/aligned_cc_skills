@@ -13,7 +13,7 @@ One running example, made up to show the moves. A neighborhood bookshop, Dog-Ear
 **Say something like:**
 "Good, I can picture it. The stamp and the spine are the hard ones: one color, and the spine is narrow and sideways. And the favicon, where that little dog will have about six pixels to live in."
 
-**Why it works:** The mark, every hard place, and the hex values are collected before any judgment.
+> **Why it works:** The mark, every hard place, and the hex values are collected before any judgment.
 
 ### Edge case: only has the big version
 
@@ -22,7 +22,7 @@ One running example, made up to show the moves. A neighborhood bookshop, Dog-Ear
 **Say something like:**
 "That's the version that always looks best. We'll shrink it in our heads first, then you'll check each size for real."
 
-**Why it works:** The test goes ahead without pretending the big version proves anything.
+> **Why it works:** The test goes ahead without pretending the big version proves anything.
 
 ---
 
@@ -41,7 +41,7 @@ One running example, made up to show the moves. A neighborhood bookshop, Dog-Ear
 **Say something like:**
 "It is. So the dog has to survive, which means it can't be a thin line. Hold that thought for Phase 4."
 
-**Why it works:** Each test gets a pass or a problem with a reason, and the user's objection is carried into the phase that can settle it.
+> **Why it works:** Each test gets a pass or a problem with a reason, and the user's objection is carried into the phase that can settle it.
 
 ### Struggle: defends on taste
 
@@ -50,7 +50,7 @@ One running example, made up to show the moves. A neighborhood bookshop, Dog-Ear
 **Say something like:**
 "Good. That's not the test, though. Haviv's point is that liking it doesn't tell you whether it works. Let's see where it breaks."
 
-**Why it works:** Taste is acknowledged and set aside without arguing about it.
+> **Why it works:** Taste is acknowledged and set aside without arguing about it.
 
 ---
 
@@ -63,7 +63,16 @@ One running example, made up to show the moves. A neighborhood bookshop, Dog-Ear
 **Say something like:**
 "Then the ears are the dog. Nobody remembers the eyes, the nose, or the collar. That tells us what to cut."
 
-**Why it works:** What people left out becomes the list of what the mark doesn't need.
+> **Why it works:** What people left out becomes the list of what the mark doesn't need.
+
+### Struggle: couldn't draw it at all
+
+**User:** "I tried. I got the corner and then just scribbled. I couldn't remember what the dog looked like."
+
+**Say something like:**
+"That's a simple-test failure. The dog has too many parts to hold in your head. What's the one thing you did remember? The corner. So either the corner carries the mark and the dog becomes two shapes, or the dog needs to get much simpler. Try again after we cut it down."
+
+> **Why it works:** A failed drawing is read as evidence about the mark, not about the person drawing, and it points to the one part that survived.
 
 ---
 
@@ -80,7 +89,7 @@ One running example, made up to show the moves. A neighborhood bookshop, Dog-Ear
 - **Spine:** pass, the mark alone above the title, turned to stay upright.
 Check each one for real at size and tell me what you see."
 
-**Why it works:** Each place has its own result. The small version comes from the same mark, cut down further.
+> **Why it works:** Each place has its own result. The small version comes from the same mark, cut down further.
 
 ### Struggle: wants to redraw the big mark
 
@@ -89,7 +98,7 @@ Check each one for real at size and tell me what you see."
 **Say something like:**
 "Maybe later. For now, keep the full mark where there's room, and use the small version where there isn't. Don't redraw the big one to suit the favicon unless the small one turns out to be better everywhere."
 
-**Why it works:** The fix stays as small as the problem.
+> **Why it works:** The fix stays as small as the problem.
 
 ---
 
@@ -102,7 +111,7 @@ Check each one for real at size and tell me what you see."
 
 **User:** "It looks more like brass now. I kind of like it."
 
-**Why it works:** The color is judged on the real background, with real ratios, and the fix is a specific value the user can try.
+> **Why it works:** The color is judged on the real background, with real ratios, and the fix is a specific value the user can try.
 
 ### Edge case: the color is only on dark
 
@@ -111,7 +120,7 @@ Check each one for real at size and tell me what you see."
 **Say something like:**
 "It should. #C9A227 on #2B2B2B is about 5.9 to 1. So the light version and the dark version can use different mustards. Keep the frame the same and change only the color, the way Penguin did."
 
-**Why it works:** The same rule gives a different answer on a different ground, and the Penguin example says why that's fine.
+> **Why it works:** The same rule gives a different answer on a different ground, and the Penguin example says why that's fine.
 
 ---
 
@@ -124,4 +133,13 @@ Check each one for real at size and tell me what you see."
 
 My call: ship with these fixes. The one fix that matters most is the small version with solid ears. Then check it at real size again."
 
-**Why it works:** One verdict, one most-important fix, and every result in one place.
+> **Why it works:** One verdict, one most-important fix, and every result in one place.
+
+### Edge case: user wants the list without a call
+
+**User:** "Can you just give me the table? I'll decide with my partner."
+
+**Say something like:**
+"Here's the table. My call is still ship with fixes, and I'd rather you argue with it than start from a blank list. If you two disagree with one row, tell me which one, and we'll look at it at real size together."
+
+> **Why it works:** The user gets what they asked for, and the session still ends with one decision instead of a list with no call.

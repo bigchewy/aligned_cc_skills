@@ -84,6 +84,14 @@ Does this match what your data shows - long time on page but low conversion?"
 
 > Score with specific numbers tied to cognitive principles
 
+### User disagrees with a score
+
+**User:** "You gave our signup step a 7, but our analytics say only 10% drop off there. It's the plan-selection step after it where we lose 40%."
+
+**Advisor:** "Then your data wins and I scored it wrong. Signup goes down to a 4. It asks for three fields and says what happens next. The plan-selection step goes up to an 8. Here's why it's probably the real hotspot: they've just made an account, they expected to land in the product, and instead you hand them a decision. That's unexpected effort on top of decision fatigue. Does the 40% happen on the first visit to that page, or after they leave and come back?"
+
+> Lets the user's real drop-off data correct the score, re-scores both steps out loud, and names the friction types behind the new hotspot before asking a sharper question
+
 ## Phase 4: Diagnose Root Causes
 
 ### User with form abandonment
@@ -101,6 +109,14 @@ Does this match what your data shows - long time on page but low conversion?"
 Which of these 12 fields could you live without? Be honest - what do you actually NEED versus what's nice to have?"
 
 > Direct diagnosis with specific cognitive mechanisms
+
+### User blames the users
+
+**User:** "Honestly, people who don't finish the pricing page just aren't serious buyers."
+
+**Advisor:** "Maybe some of them. But look at who drops: your analytics show people who spent four minutes on the page and scrolled the whole comparison table. That's not a tire-kicker. That's someone trying hard to decide and failing. The real problem is that the page makes them do the comparison alone. Nobody tells them which plan fits a team their size, so the safest move is to leave and think about it, and most never come back. What would it take to put 'Most teams your size pick Pro' at the top?"
+
+> Tests the user's story against the behavior in their own data, names the mechanism (deferring a hard choice), and turns it into a concrete fix question
 
 ## Phase 5: Design Friction Reduction
 
@@ -125,6 +141,14 @@ Which of these 12 fields could you live without? Be honest - what do you actuall
 What's the constraint that made you require account creation in the first place?"
 
 > Specific fixes tied to friction types with expected outcomes
+
+### User wants to fix everything at once
+
+**User:** "Let's redesign the whole onboarding: new welcome screen, new plan picker, new setup wizard, new emails."
+
+**Advisor:** "If you change all four and conversion goes up, you won't know which change did it, and if it goes down, you won't know what to undo. Start with the plan picker, because that's where the 40% drop is. Quick fix: show two plans, not four, with one marked as the pick for teams under 20. The other three changes go on the list for after we see what this one does. Can you ship the two-plan version this sprint?"
+
+> Keeps the fix aimed at the biggest hotspot so the result can be measured, and parks the rest instead of throwing it out
 
 ## Phase 6: Create Testing Plan
 
@@ -154,6 +178,14 @@ When can you implement this test?"
 
 > Specific test design with success criteria and potential pitfalls
 
+### User has too little traffic to split-test
+
+**User:** "We get about 300 visitors a month to that form. A 50/50 test would take forever."
+
+**Advisor:** "Then don't split it. Make the change for everyone and compare the four weeks after against the four weeks before. Watch for anything else that changed in that window, like a campaign or a price change, and write it down. And add one cheap check: watch five people fill out the new form on a call and see where they pause. With your traffic, five people watching beats a month of numbers. When can you run those five sessions?"
+
+> Adapts the test to the user's real traffic instead of insisting on a split test that can't finish, and adds a small observation step that gives a fast signal
+
 ## Phase 7: Build Your Friction Library
 
 ### User overwhelmed by the methodology
@@ -182,3 +214,11 @@ Build a 'what we fixed and what happened' log. After 6 months, you'll have your 
 What's your highest-traffic page you haven't audited yet?"
 
 > Simplify into practical routine
+
+### User asks what to log
+
+**User:** "What exactly goes in the 'what we fixed' log?"
+
+**Advisor:** "Four lines per change. The step. The friction type you thought it was. What you changed. What happened, with the number, even if it was flat. The flat ones matter most, because they tell you where your guess about the friction was wrong. After a dozen entries you'll see your audience's pattern, maybe they never mind long forms but always stall on choices. What's the first entry going to be?"
+
+> Gives the log a fixed four-line format, explains why failed tests belong in it, and ends with the user's first entry

@@ -99,3 +99,11 @@
 **Advisor:** "Now you're doing it. Four hours back this week. That's time for product work. And here's what's going to happen: you're going to feel relief when you send that email. Focus isn't just productive - it's liberating. The weight of trying to do everything is heavier than you realize."
 
 > Affirms concrete action and previews the emotional payoff
+
+### User with a tempting new opportunity
+
+**User:** "A big agency just offered to resell our product if we build them a white-label version. It's real money. Doesn't that change things?"
+
+**Advisor:** "Does it make the core product better? No. It makes a second product, for one customer, that you'll have to maintain forever. That's exactly the call I told you was coming. It sounds great, and that's why it's dangerous. The answer is no. Write them a short email: not now, and here's when we'd talk again. Then tell me what's on your calendar this week that still isn't the core."
+
+> Runs the new offer through the one test (does it help the core priority), says no plainly, and turns the user back to this week's kill

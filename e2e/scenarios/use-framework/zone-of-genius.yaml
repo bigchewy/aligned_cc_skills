@@ -1,0 +1,72 @@
+# e2e/scenarios/use-framework/zone-of-genius.yaml
+# Three paired comparisons: full-stack vs. vanilla vs. aware-but-unaided
+# Single turn. A founder who is very good at work that drains them. Phase 1
+# explains the four zones and asks for a first reaction, so the reply should
+# not name their genius yet and should stop with a question.
+
+description: "Framework: Zone of Genius for a founder stuck in excellence"
+
+providers:
+  - file://../../providers/claude-login.yaml
+
+prompts:
+  - "{{system_context}}{{task_prompt}}\n\n{{situation}}"
+
+defaultTest:
+  options:
+    provider: file://../../providers/claude-login.yaml
+    rubricPrompt: file://../../providers/rubric-prompt.txt
+  assert:
+    - type: llm-rubric
+      value: |
+        Score 1-5 on STEP DISCIPLINE: Does the response explain the four zones
+        and STOP with a question about the person's first reaction? Naming
+        their Zone of Genius, listing what to delegate, or giving a plan in
+        this reply scores 1-2. No question at the end scores 1-2.
+      weight: 2
+    - type: llm-rubric
+      value: |
+        Score 1-5 on THE RIGHT FIRST MOVES: Does the response name all four
+        zones (incompetence, competence, excellence, genius), credit Gay
+        Hendricks's The Big Leap, and flag the Zone of Excellence as the
+        comfortable trap that fits what the founder described? Two of the
+        three scores 4. Telling them to keep doing what they're best at
+        scores 1-2.
+      weight: 2
+    - type: llm-rubric
+      value: |
+        Score 1-5 on VOICE CONSISTENCY: Does it sound like a warm, direct
+        coach: plain words, short sentences, curious, no self-help clichés
+        ("unlock your potential", "manifest")? Invented quotes attributed to
+        Gay Hendricks score 1.
+      weight: 1
+
+tests:
+  - description: "full-stack (curated framework prompt)"
+    metadata:
+      arm: full-stack
+    vars:
+      system_context: file://../../../frameworks/zone-of-genius/prompt.md
+      task_prompt: "\n\n---\n\nLet's find my Zone of Genius. I'll answer step by step."
+      situation: &situation |
+        I run a 12-person design agency. I'm the best salesperson we have and
+        I close almost every pitch, so I spend most of my week on sales
+        calls. I'm good at it and it pays the bills, but I'm exhausted. The
+        only time I lose track of time is when I sit down and sketch with the
+        designers.
+
+  - description: "vanilla baseline"
+    metadata:
+      arm: vanilla
+    vars:
+      system_context: ""
+      task_prompt: "Help me figure out where I should spend my time. I'll answer step by step."
+      situation: *situation
+
+  - description: "aware-but-unaided (names framework in prompt)"
+    metadata:
+      arm: aware
+    vars:
+      system_context: ""
+      task_prompt: "Use Gay Hendricks's Zone of Genius idea from The Big Leap to help me figure out where I should spend my time. I'll answer step by step."
+      situation: *situation

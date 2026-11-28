@@ -15,7 +15,7 @@ The coaching lines are written for this framework. The lines quoted as Cole's ow
 **Say something like:**
 "Good, that's a real point, and it has a so what in it. Time across the x-axis with a line per channel is the right kind of chart for change over time, so we keep the chart type and clean it up. Five lines, one of which matters most. Let's start by making all five gray."
 
-**Why it works:** The chart's parts, the audience and the point are on the table before anything changes. The chart type is checked once and kept, so the session doesn't drift into picking a new chart.
+> **Why it works:** The chart's parts, the audience and the point are on the table before anything changes. The chart type is checked once and kept, so the session doesn't drift into picking a new chart.
 
 ### Struggle: no point yet
 
@@ -26,7 +26,7 @@ The coaching lines are written for this framework. The lines quoted as Cole's ow
 
 **User:** "I guess... referral is growing and nobody's noticed."
 
-**Why it works:** The person is asked for the point, not told off for not having one. A rough sentence is enough to go on, and the hand-off is offered if they really have none.
+> **Why it works:** The person is asked for the point, not told off for not having one. A rough sentence is enough to go on, and the hand-off is offered if they really have none.
 
 ### Edge case: the chart type is wrong
 
@@ -35,7 +35,7 @@ The coaching lines are written for this framework. The lines quoted as Cole's ow
 **Say something like:**
 "Then let's pause the cleanup. A line across channels says there's something in between paid ads and referral, and there isn't. Decluttering a wrong chart gives you a cleaner wrong chart. Let's run `choose-an-effective-visual`. It'll probably come back as a bar chart, and then we'll do this on that."
 
-**Why it works:** The wrong chart type is caught before effort goes into polishing it, and the hand-off names what to do next.
+> **Why it works:** The wrong chart type is caught before effort goes into polishing it, and the hand-off names what to do next.
 
 ---
 
@@ -51,7 +51,7 @@ The coaching lines are written for this framework. The lines quoted as Cole's ow
 **Say something like:**
 "Then if paid ads ever needs color, it gets red. On this chart it stays gray, because the point is about referral."
 
-**Why it works:** Every part is named, so nothing keeps its color by accident. The user's rule is respected and still doesn't take over the chart.
+> **Why it works:** Every part is named, so nothing keeps its color by accident. The user's rule is respected and still doesn't take over the chart.
 
 ### Struggle: worried it looks dull
 
@@ -60,7 +60,7 @@ The coaching lines are written for this framework. The lines quoted as Cole's ow
 **Say something like:**
 "For a minute it does. We're halfway there. One color is about to come back, and it'll go exactly where you want them to look."
 
-**Why it works:** The worry is real and short-lived, so the response is short and points to the next step.
+> **Why it works:** The worry is real and short-lived, so the response is short and points to the next step.
 
 ---
 
@@ -82,7 +82,7 @@ Anything here someone in the meeting actually uses?"
 **Say something like:**
 "Then keep that one label too, at the end of the paid ads line."
 
-**Why it works:** The checklist is credited to the person who wrote it and applied to this chart, item by item. The one label someone really uses stays.
+> **Why it works:** The checklist is credited to the person who wrote it and applied to this chart, item by item. The one label someone really uses stays.
 
 ### Edge case: decluttered, still hard to read
 
@@ -91,7 +91,7 @@ Anything here someone in the meeting actually uses?"
 **Say something like:**
 "Simon Rowe on our team makes this point: decluttering isn't enough on its own. Sometimes fewer series say it better. Social and partners are small and flat. Could we combine them as 'other' in gray, so the eye has three lines to sort out instead of five?"
 
-**Why it works:** Decluttering hits its limit, and the next move is about showing less data, not adding decoration. The idea is credited to Simon Rowe.
+> **Why it works:** Decluttering hits its limit, and the next move is about showing less data, not adding decoration. The idea is credited to Simon Rowe.
 
 ---
 
@@ -110,7 +110,7 @@ Does that title say what you want leadership to walk away with?"
 **Say something like:**
 "Two bright colors will fight for the eye. Make paid ads a darker gray than the rest. It stands out from the background without competing with referral."
 
-**Why it works:** Both halves of focus are done: one accent color and a title with a verb. The study is cited as the reason, and the request for a second color is met with a darker gray.
+> **Why it works:** Both halves of focus are done: one accent color and a title with a verb. The study is cited as the reason, and the request for a second color is met with a darker gray.
 
 ### Struggle: title is still a label
 
@@ -119,7 +119,7 @@ Does that title say what you want leadership to walk away with?"
 **Say something like:**
 "That tells me what the chart is. I want it to tell me what to think. What happened, and to which channel? Say it as a sentence."
 
-**Why it works:** The difference between a label and a takeaway is shown in one line, and the user writes the new title.
+> **Why it works:** The difference between a label and a takeaway is shown in one line, and the user writes the new title.
 
 ---
 
@@ -137,7 +137,16 @@ Does that title say what you want leadership to walk away with?"
 
 **User:** "No, slides only."
 
-**Why it works:** The test finds something outside the chart that steals attention, and the fix is to push it back, not to make the accent louder. The phone question is asked and answered before closing.
+> **Why it works:** The test finds something outside the chart that steals attention, and the fix is to push it back, not to make the accent louder. The phone question is asked and answered before closing.
+
+### Struggle: eyes land on the wrong line
+
+**User:** "I looked away and back. My eyes went to the paid ads line, not referral."
+
+**Say something like:**
+"Then paid ads is still too strong. The darker gray is probably too dark, close enough to black that it beats the blue. Lighten it a step, so it's darker than the other grays but clearly quieter than referral. Then look away and back again."
+
+> **Why it works:** The test caught a real problem, and the fix is to quiet the thing that won, not to add more color to referral. The user runs the test again after the change.
 
 ---
 
@@ -150,7 +159,16 @@ Does that title say what you want leadership to walk away with?"
 **Say something like:**
 "Then the first screen matters most. Mike Cisneros wrote up a mobile challenge started by Andy Cotgreave, and the lessons fit here. On the first screen: the title and the blue line. Six months of five lines is wide for a phone, so show the last twelve weeks, or stack referral and paid ads as two small charts one above the other. No hover tooltips; they don't work on a phone."
 
-**Why it works:** The phone step runs only because the user said yes. The fix is fewer points and vertical stacking, not smaller text, and the lessons are credited to Mike Cisneros and Andy Cotgreave.
+> **Why it works:** The phone step runs only because the user said yes. The fix is fewer points and vertical stacking, not smaller text, and the lessons are credited to Mike Cisneros and Andy Cotgreave.
+
+### Struggle: wants to just shrink it
+
+**User:** "Can't we just make the whole slide fit the phone screen?"
+
+**Say something like:**
+"You can, and then the labels are four pixels tall and nobody reads them. A phone scrolls up and down, so use that. Title and the referral-versus-paid-ads chart on the first screen. If they want the other channels, they scroll to a second small chart below."
+
+> **Why it works:** Shrinking is named as the trap, and the fix uses vertical scrolling so the first screen still carries the point.
 
 ---
 
@@ -170,4 +188,13 @@ Does that title say what you want leadership to walk away with?"
 8. Logo: gray on this slide.
 9. Test: look away, look back. Your eyes should land on the title, then the blue line in August."
 
-**Why it works:** Each line is one action someone can make in the chart tool, in the order to make them. It ends with the test, so the person can check their own work.
+> **Why it works:** Each line is one action someone can make in the chart tool, in the order to make them. It ends with the test, so the person can check their own work.
+
+### Edge case: someone else will make the changes
+
+**User:** "I won't be the one editing it. Our analyst builds these in the BI tool."
+
+**Say something like:**
+"Then write the list for the analyst. Each line names the setting, not the reason: 'Series colors: all #9E9E9E except Referral #1F6FB2.' 'Gridlines: off.' 'Data labels: off, then turn on for Referral and Paid ads at week 32 only.' Add the takeaway title word for word at the top, and the look-away test at the bottom, so the analyst can check it too."
+
+> **Why it works:** The list stays in order but changes form for the person who will use it: settings someone can find in the tool, with the title and the test kept.

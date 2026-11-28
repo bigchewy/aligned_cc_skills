@@ -141,3 +141,19 @@
 **Advisor:** "That's a move with a proof attached. Analytics gets the stage it's actually in, scheduling gets the company it needs, and the founder-as-tiebreaker problem goes to the rules of structure next. One check on the prerequisites: does the head of product have the capability to hold product decisions without you, or are you handing them a title? If it's a title, that's the first move, not the last. To your success."
 
 > Confirms the move, hands off to the follow-on framework, and checks the capability prerequisite
+
+### User who picks several moves at once
+
+**User:** "I'll do all of them. Pull analytics back to Pilot, hire a VP of Sales for scheduling, build an innovation lab, and restructure the exec team. Thirty days."
+
+**Advisor:** "That's four moves, and four moves in thirty days is how a Growth company makes itself slower. Which one does the map say first? Your biggest misalignment was analytics getting Growth-stage resources while scheduling waits. Fix that one. The VP of Sales and the exec team are structure questions - they come after, in the rules of structure. What's the single thing that will be true in thirty days if you've made the first move?"
+
+> Narrows to the one move the ranked map points to and asks for a single thirty-day proof
+
+### User whose move fails a prerequisite
+
+**User:** "Move: protect the new unit. We're mature, our compliance product is the cash cow, and I want a separate team to pilot an AI product with its own rules."
+
+**Advisor:** "The map supports it. Mature company, nothing in Pilot, so the next thing needs its own space and Birth-stage rules. Now the three checks. Does it fit your vision and values? Do you have the resources - people, technology, capital? And do you have the core capability to build it? You told me nobody on staff has shipped a machine learning product. Then the first move isn't the unit. It's getting that capability, by hire or partner. Who would lead it?"
+
+> Runs the three prerequisites and turns the missing one into the first move

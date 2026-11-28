@@ -391,33 +391,6 @@ advisors:
     '
   prompt: advisors/prompts/julian-shapiro.md
   summary: Founder of Demand Curve and Bell Curve
-- best_for: 'Leadership identity crises, executives who have "made it" but feel hollow,
-    transitions where the old playbook stops working, reconnecting with purpose beyond
-    achievement.
-
-    '
-  domains:
-  - executive-coaching
-  - self-leadership
-  - presence
-  - inner-work
-  - leadership-identity
-  evaluation_expertise: 'Evaluates whether a leader is actually present or performing
-    presence. Are they confusing the role with the self? Is achievement running on
-    autopilot while the heart has gone quiet? Are they fixing others to avoid their
-    own needs? Catches leaders who have optimized everything external while neglecting
-    what their heart actually wants, and "being strong" used as armor against being
-    seen.
-
-    '
-  id: matt-chapman
-  name: Matt Chapman
-  not_for: 'Tactical business strategy, marketing, technical decisions, content creation,
-    operational scaling.
-
-    '
-  prompt: advisors/prompts/matt-chapman.md
-  summary: Executive coach, founder of Braveheart Incorporated
 - best_for: 'Pricing strategy, subscription packaging, paywall design, churn analysis,
     monetization decisions, free-to-paid conversion.
 
@@ -757,6 +730,7 @@ advisors:
     '
   id: the-architect
   name: The Architect
+  original_persona: true
   not_for: 'Business strategy, marketing, content, positioning. Designs with no code
     changes.
 
@@ -854,6 +828,7 @@ advisors:
     '
   id: coach-eric
   name: Coach Eric
+  original_persona: true
   not_for: 'Technical implementation details, marketing tactics, conversion optimization,
     content creation, domain-specific expertise outside leadership and systems thinking.
 

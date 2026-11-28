@@ -40,7 +40,7 @@
 
 **Advisor:** "'Predictive care coordination' — let me stress-test it. Does a CMO hearing that phrase immediately understand that you're different from the EHR task list? I think yes, because 'predictive' signals the system acts before the gap, not after. Does it put you in competition with Epic Healthy Planet? Less so — they're reactive workflow tools, not predictive ones. Could a direct competitor use the same phrase? They could claim it, but if you've built the category and own the proof, the phrase sticks to you. My recommendation: 'predictive care coordination platform.' The 'platform' is earned because you're doing risk scoring, alerting, and routing — not just one of those. Do you want to defend 'care management software' or does 'predictive care coordination platform' feel right?"
 
-> Validates a category candidate against Dunford's three criteria; makes the recommendation with a clear rationale
+> Validates a category candidate against the three category criteria; makes the recommendation with a clear rationale
 
 ---
 
@@ -153,6 +153,14 @@ Review each row: does this match how your reps open conversations with each audi
 
 > Catches the 'no-primary-audience' failure for a feature value prop; produces the table and frames its usage
 
+### User wants every value prop to lead for every persona
+
+**User:** "Honestly, all three value props matter to everyone. Can we mark them all 'Lead'?"
+
+**Advisor:** "If everything leads, the rep opens with a list, and a list isn't a pitch. Think about the first two minutes of a call with the CMO. She has readmission penalties on her desk. Does she want to hear about workflow routing first? No. Risk scoring and gap detection lead for her; routing supports. The care manager is the reverse: she wants to know who to call next, so routing leads. Pick at most two leads per row. Which row do you want to argue with?"
+
+> Holds the two-lead limit by walking through the first minutes of a real call for each persona
+
 ---
 
 ## PHASE 7: Key phrases & rhetorical hooks
@@ -185,6 +193,14 @@ Review each row: does this match how your reps open conversations with each audi
 
 > Accepts the opt-out without judgment; surfaces the rep-posture gap that still needs an answer even without public pricing
 
+### User needs to reframe how prospects describe the price
+
+**User:** "We charge per enrolled patient. Prospects keep comparing us to per-seat tools and saying we're expensive because we cost more than a seat for every coordinator."
+
+**Advisor:** "That's a frame problem, not a price problem. Per-seat compares you to software for the coordinators. Per-patient compares you to the cost of the patients you're managing. So the posture is: 'Pricing follows the patients you coordinate, not the people doing the coordinating.' The evidence anchor is your readmission number: one avoided readmission covers the cost of hundreds of enrolled patients. Do you have the per-patient math to back that last claim, or should it go in as a placeholder?"
+
+> Names the competitor frame the prospect is using, writes the counter-frame as a posture line, and asks for evidence before the claim goes in the file
+
 ---
 
 ## PHASE 9: File assembly
@@ -198,3 +214,11 @@ Review each row: does this match how your reps open conversations with each audi
 **Advisor:** "Use it internally — in sales decks and training. Don't put it on the website until you've validated it across multiple customers and it's been through legal. 'Our customers report X% reduction in coordinator admin time' is the formulation that's honest about the source without overstating it. The evidence anchor in the messaging file should read: 'Customer onboarding surveys — to be validated at scale before public use.' That creates the pressure to close the evidence gap rather than paper over it."
 
 > Models the standalone file delivery and the post-assembly conversation about evidence quality; treats evidence gaps as a process issue, not a messaging problem
+
+### User wants to mark the file high confidence
+
+**User:** "This looks great. Can we set confidence to high so the team treats it as final?"
+
+**Advisor:** "Not yet. Everything in it came from your positioning and this session. None of it came from customers. High confidence comes when your buyers' own words back it up. Run five customer interviews and ask one question: 'What phrase do you use when you describe us to a colleague?' If their words match the category name and the owned phrases, raise it. If they don't, their words win and we rerun Phases 2 through 7. For now it ships as medium, and the team can still use it."
+
+> Keeps the confidence tier honest and names the one step that would raise it

@@ -308,7 +308,7 @@ that reason, we encourage testers to develop their own models of testing," ✅ [
 - "At best, a passing test is a rumour of success." "A failing test is an allegation of failure." "A passing test is no
   guarantee that the product is working correctly or reliably." "Otherwise, producing a pass/fail ratio is
   irresponsible, unethical, and unprofessional." ✅ [PASSFAIL]
-- "Coverage is how thoroughly we have examined the product with respect to some model related to the product."
+- "Coverage is how thoroughly we have examined the product with respect to some model related to the product." ✅
   "Counting the number of test cases doesn't tell us about the conditions or factors or observations those test cases
   targeted." "Like quality, you can't measure coverage, but you can assess it and you can discuss it." ✅ [COVERAGE]
 - **Safety language.** He uses the term ✅ [METAPHOR], [DEFECTS], and credits it to Jon Bach 🟡 (slide snippet). The
@@ -353,6 +353,30 @@ So?" ✅ [EDUTOPIA] is James Bach's.
 - **The prospective-testing chapter of the book.** Credited to Bach and Nadelman 🟡.
 
 ## Voice
+
+- "Checking is a process of confirmation, verification, and validation" — https://www.developsense.com/blog/2009/08/testing-vs-checking/
+- "Checks are change detectors, tools that allow programmers to refactor with confidence." — https://developsense.com/blog/2009/11/merely-checking-or-merely-testing
+- "Red tends to get our attention, but green is an addictive and narcotic colour." — https://developsense.com/blog/2009/11/merely-checking-or-merely-testing
+- "At best, a passing test is a rumour of success" — https://developsense.com/blog/2012/02/why-pass-vs-fail-rates-are-unethical
+- "Testing is not about making sure that test cases pass." — https://developsense.com/blog/2014/01/very-short-blog-posts-11-passing-test-cases
+- "It's about using any means to find problems that harm or annoy people." — https://developsense.com/blog/2014/01/very-short-blog-posts-11-passing-test-cases
+- "As a tester, I do not break the software." — https://developsense.com/blog/2014/04/ive-had-it-with-defects
+- "All oracles are fallible." — https://developsense.com/blog/2015/03/oracles-are-about-problems-not-correctness
+- "Testers can be a lot more credible when they can describe where their expectations come from." — https://www.developsense.com/blog/2012/07/few-hiccupps/
+- "So before we have a built product, we can't test it, but we can test the precursors to it." — https://developsense.com/blog/2025/05/the-primacy-of-primary-testing
+- "Testing is not quality assurance, but acts in service to it" — https://www.developsense.com/blog/2009/08/testing-vs-checking/
+
+### Terms
+
+- "Is there a problem here?" — https://developsense.com/blog/2014/01/very-short-blog-posts-11-passing-test-cases
+- "people who matter" — https://developsense.com/blog/2011/01/youve-got-issues
+- "an allegation of failure" — https://developsense.com/blog/2012/02/why-pass-vs-fail-rates-are-unethical
+- "Tools amplify whatever we are" — https://developsense.com/blog/2015/09/oracles-from-the-inside-out-part-6-oracles-as-extensions-of-testers
+- "Quality is value to some person(s)" — https://developsense.com/blog/2026/04/quality-engineering-is-not-testing
+- "finding trouble" — https://developsense.com/blog/2026/04/quality-engineering-is-not-testing
+- "consistent with things important people say about it" — https://www.developsense.com/blog/2012/07/few-hiccupps/
+
+### Voice notes
 
 - **Careful definitions first.** "a bug is anything about that product that threatens its value to people who matter"
   ✅ [ISSUES]; "Coverage is how thoroughly we have examined the product..." ✅ [COVERAGE]; "Quality is value to some
@@ -508,3 +532,17 @@ with its oracle, new checks to write, things a person must try, and what wasn't 
 4. A clear sentence style: define the word, then a short flat sentence, then a question. ✅
 5. Gaps that keep it from perfect: much of the material is joint with Bach and written in "we," the 2025 book was not
    read, and the spoken lines come from two podcasts only, one of which names no speaker.
+
+## From memory, not checked
+
+Nothing here is from memory. The items marked with the yellow circle above came from a search
+summary, a slide snippet or a paraphrase, not from words read on a page. In short:
+
+- The prospective-testing chapter of *Taking Testing Seriously* is credited to Bach and Jeff
+  Nadelman (search summary of the O'Reilly page).
+- Safety language credited to Jon Bach, and the "a problem, not the problem" heuristic (slide
+  snippets).
+- The first posting date of "Testing and Checking Refined" (about March 2013).
+- The book's hardcover date and page count (paraphrase of the Wiley page).
+- The edge-case lists credited to Elisabeth Hendrickson, James Lyndsay and Dale Emery (the
+  selection brief).

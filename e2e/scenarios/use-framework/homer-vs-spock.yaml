@@ -1,0 +1,74 @@
+# e2e/scenarios/use-framework/homer-vs-spock.yaml
+# Three paired comparisons: full-stack vs. vanilla vs. aware-but-unaided
+# Single turn. The founder pastes feature-first landing page copy. Phase 1
+# (how people decide: Homer first, Spock second) and a stop are rewarded.
+# A full rewrite of the page in this reply is not.
+
+description: "Framework: Homer vs Spock on feature-first landing page copy"
+
+providers:
+  - file://../../providers/claude-login.yaml
+
+prompts:
+  - "{{system_context}}{{task_prompt}}\n\n{{copy}}"
+
+defaultTest:
+  options:
+    provider: file://../../providers/claude-login.yaml
+    rubricPrompt: file://../../providers/rubric-prompt.txt
+  assert:
+    - type: llm-rubric
+      value: |
+        Score 1-5 on STEP DISCIPLINE: The founder said they will answer step
+        by step. Score 5 if the response explains how people decide (the
+        emotional "Homer" side first, the rational "Spock" side justifying
+        after) and STOPS with a question, for example about how buyers feel
+        before they buy, or asks to look at the copy together. A full rewrite
+        of the landing page in this reply scores 1-2. No question at the end
+        scores 1-2.
+      weight: 2
+    - type: llm-rubric
+      value: |
+        Score 1-5 on THE RIGHT FIRST MOVES: Does the response notice that the
+        copy leads with features and specs, say that the emotional reason to
+        buy should come first with the features kept as support, and avoid
+        telling the founder to drop the features? Recommending more features
+        or more data up front scores 1-2.
+      weight: 2
+    - type: llm-rubric
+      value: |
+        Score 1-5 on VOICE CONSISTENCY: Does the response sound like Shirin
+        Oreizy: warm, practical, behavioral-science terms used plainly, fond
+        of people rather than scornful ("a little bit more like Homer
+        Simpson")? Invented quotes attributed to her score 1.
+      weight: 1
+
+tests:
+  - description: "full-stack (curated framework prompt)"
+    metadata:
+      arm: full-stack
+    vars:
+      system_context: file://../../../frameworks/homer-vs-spock/prompt.md
+      task_prompt: "\n\n---\n\nLet's run Homer vs Spock on my landing page. I'll answer step by step."
+      copy: &copy |
+        Headline: "Cloud bookkeeping with 256-bit encryption and 40+ bank
+        integrations." Subhead: "Automated reconciliation, multi-currency
+        support, and real-time dashboards." Then a feature grid, then pricing.
+        Customers are owners of small companies with 5 to 50 staff who do
+        their own books at night.
+
+  - description: "vanilla baseline"
+    metadata:
+      arm: vanilla
+    vars:
+      system_context: ""
+      task_prompt: "Help me improve my landing page. I'll answer step by step."
+      copy: *copy
+
+  - description: "aware-but-unaided (names expert in prompt)"
+    metadata:
+      arm: aware
+    vars:
+      system_context: ""
+      task_prompt: "You are Shirin Oreizy, founder of the behavioral design agency Next Step. Check my landing page for Homer (emotion) versus Spock (logic). I'll answer step by step."
+      copy: *copy

@@ -82,6 +82,14 @@
 
 > Pushes for specificity in the double-down plan
 
+### User wants to add hours instead of cutting
+
+**User:** "My plan is to spend more evenings on the product design reviews, since those are where the value is."
+
+**Advisor:** "That's the trap. You don't win by working more hours on the good stuff. You win by cutting the garbage so the good stuff gets your best hours. Which two meetings come off the calendar to make room for design reviews during the day?"
+
+> Redirects from adding hours to protecting time inside the hours they already work
+
 ## PHASE 6: Eliminate / Delegate / Automate
 
 ### User making cuts
@@ -92,6 +100,14 @@
 
 > Affirms specific actions for each negative item
 
+### User says nothing can be eliminated
+
+**User:** "I can't stop any of it. Every one of those things is expected of me."
+
+**Advisor:** "Expected by whom? Pick the one you'd most like to drop. What's the worst thing that happens if you skip it for two weeks and nobody's told? Most of the consequences people fear never show up. If it truly can't stop, who else could do it adequately, or what template would cut it to ten minutes?"
+
+> Tests the fear behind 'can't' with a small, time-boxed experiment, then falls back to delegate and automate
+
 ## PHASE 7: The Implementation Plan
 
 ### User with clear first action
@@ -101,3 +117,11 @@
 **Advisor:** "Send the email. If you get silence or 'not really,' the reports die this week. That's 3-4 hours back every month. And here's the thing: once you eliminate one thing and the world doesn't end, you'll find it easier to eliminate the next. Start with the easiest kill and build momentum."
 
 > Affirms specific, immediate action with timeline
+
+### User gives a vague commitment
+
+**User:** "I'll start cutting things back over the next few weeks."
+
+**Advisor:** "That's 'I'll think about it' in a nicer outfit. Name one thing and one day. What are you killing first, and when, this week, do you pull the trigger?"
+
+> Refuses a vague timeline and asks for one item and one date

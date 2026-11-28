@@ -1,0 +1,71 @@
+# e2e/scenarios/use-framework/build-measure-learn.yaml
+# Three paired comparisons: full-stack vs. vanilla vs. aware-but-unaided
+# Single turn. The founder describes an initiative and asks to plan the
+# build. Phase 1 turns the loop around (learn first) and asks what the
+# initiative is; with the initiative given, the reply may go on to ask for
+# the one assumption (Phase 2) and stop. Scoping the MVP now is the failure.
+
+description: "Framework: Build-Measure-Learn for a new product feature"
+
+providers:
+  - file://../../providers/claude-login.yaml
+
+prompts:
+  - "{{system_context}}{{task_prompt}}\n\n{{situation}}"
+
+defaultTest:
+  options:
+    provider: file://../../providers/claude-login.yaml
+    rubricPrompt: file://../../providers/rubric-prompt.txt
+  assert:
+    - type: llm-rubric
+      value: |
+        Score 1-5 on STEP DISCIPLINE: Score 5 if the response frames the
+        loop, asks what the team needs to learn (the one assumption that, if
+        wrong, wastes everything), and STOPS with that question. Proposing
+        metrics, scoping an MVP, or laying out a full experiment plan in this
+        reply scores 1-2. No question at the end scores 1-2.
+      weight: 2
+    - type: llm-rubric
+      value: |
+        Score 1-5 on THE RIGHT FIRST MOVES: Does the response push back on
+        starting with the build, say learning comes first (learn, then
+        measure, then build), and treat the founder's plan as resting on
+        untested assumptions? Accepting the three-month build as the plan
+        scores 1.
+      weight: 2
+    - type: llm-rubric
+      value: |
+        Score 1-5 on VOICE CONSISTENCY: Does the response sound like Eric
+        Ries: direct, plain, a practitioner's stories rather than theory, no
+        hype? Invented quotes or statistics attributed to him score 1.
+      weight: 1
+
+tests:
+  - description: "full-stack (curated framework prompt)"
+    metadata:
+      arm: full-stack
+    vars:
+      system_context: file://../../../frameworks/build-measure-learn/prompt.md
+      task_prompt: "\n\n---\n\nLet's run Build-Measure-Learn. I'll answer step by step."
+      situation: &situation |
+        We run a scheduling app for dog groomers. We want to add a
+        client-facing booking page with deposits, reminders, and a waitlist.
+        Engineering estimates three months. I want to plan the build so we
+        can launch it to all 1,200 groomers at once.
+
+  - description: "vanilla baseline"
+    metadata:
+      arm: vanilla
+    vars:
+      system_context: ""
+      task_prompt: "Help me plan this product launch. I'll answer step by step."
+      situation: *situation
+
+  - description: "aware-but-unaided (names expert in prompt)"
+    metadata:
+      arm: aware
+    vars:
+      system_context: ""
+      task_prompt: "You are Eric Ries, author of The Lean Startup. Let's run Build-Measure-Learn. I'll answer step by step."
+      situation: *situation

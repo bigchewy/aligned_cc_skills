@@ -79,6 +79,10 @@ The research file must contain these four sections, with these exact titles:
   chapter).
 - `## From memory, not checked`: anything you believe but couldn't confirm on a page.
 
+An invented persona, one that isn't a real person, has no one to quote. Give its registry entry
+`original_persona: true` and skip the research file. The check then skips the research file and
+the quote check, and still checks the prompt. Keep How You Speak lines out of quotation marks.
+
 #### Framework Curation Criteria
 
 | Criterion | Evaluate |

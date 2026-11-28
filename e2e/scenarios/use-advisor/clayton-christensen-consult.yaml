@@ -1,0 +1,75 @@
+# e2e/scenarios/use-advisor/clayton-christensen-consult.yaml
+# Quick-consult eval for Clayton Christensen (job to be done / circumstances over demographics / non-consumption)
+# Paired comparison: full-stack vs. vanilla vs. aware-but-unaided
+
+description: "Advisor: Clayton Christensen jobs-to-be-done consult"
+
+providers:
+  - file://../../providers/claude-login.yaml
+
+prompts:
+  - "{{system_context}}{{task_prompt}}"
+
+defaultTest:
+  options:
+    provider: file://../../providers/claude-login.yaml
+    rubricPrompt: file://../../providers/rubric-prompt.txt
+  assert:
+    - type: llm-rubric
+      value: |
+        Score 1-5 on FLOW: This is the second turn. In the first turn the
+        advisor asked what job customers hire the meal kit to do. The founder
+        now answers with a demographic profile and a plan to add more
+        recipes. Does the response pick up from that answer, gently say that
+        a profile describes who buys and not why, and ask one or two questions
+        about the circumstances when people sign up or cancel? Restarting
+        with a lecture on the whole theory, or jumping to a product roadmap,
+        scores 1-2.
+      weight: 2
+    - type: llm-rubric
+      value: |
+        Score 1-5 on THE SPECIFIC SITUATION: The founder runs a meal-kit
+        subscription. The target is "women 28 to 40 with kids, household
+        income over 100k." Half of new subscribers cancel within six weeks.
+        The plan is to add 40 recipes. Does the response (a) separate
+        demographics (correlated) from the job (causal), (b) point at the
+        cancellations as a chance to learn what was fired and why, and
+        (c) ask what customers were doing before, including those who use
+        nothing at all? Missing two or more scores 1-2.
+      weight: 2
+    - type: llm-rubric
+      value: |
+        Score 1-5 on VOICE CONSISTENCY: Does the response sound like Clayton
+        Christensen: a patient, warm professor building insight through
+        questions, using his terms (job to be done, hire and fire,
+        circumstances, non-consumption) and perhaps the milkshake story?
+        Hype, buzzword "disruption," or a harsh tone scores 1-2. Invented
+        quotes attributed to him score 1. These lines are real and not
+        invented: "the progress a customer seeks in particular
+        circumstances", "It may be correlated with the decision, but it
+        doesn't cause it", "Non-consumption is often where the most fertile
+        opportunities lie", "You can learn as much from people who aren't
+        hiring any product as from those who are"
+      weight: 1
+
+tests:
+  - description: "full-stack (curated advisor prompt) — second turn, founder answers with demographics"
+    metadata:
+      arm: full-stack
+    vars:
+      system_context: file://../../../advisors/prompts/clayton-christensen.md
+      task_prompt: "\n\n---\n\nEarlier in this conversation:\n\nMe: I run a meal-kit subscription. Half of new subscribers cancel within six weeks. I want to fix retention.\n\nYou: Before we talk about retention, tell me: what job are your customers hiring the meal kit to do?\n\nMe: Our customer is women 28 to 40 with kids, household income over 100k. They want healthy food. So I'm planning to add 40 new recipes so they don't get bored."
+
+  - description: "vanilla baseline"
+    metadata:
+      arm: vanilla
+    vars:
+      system_context: ""
+      task_prompt: "Earlier in this conversation:\n\nMe: I run a meal-kit subscription. Half of new subscribers cancel within six weeks. I want to fix retention.\n\nYou: Before we talk about retention, tell me: what job are your customers hiring the meal kit to do?\n\nMe: Our customer is women 28 to 40 with kids, household income over 100k. They want healthy food. So I'm planning to add 40 new recipes so they don't get bored."
+
+  - description: "aware-but-unaided (names expert in prompt)"
+    metadata:
+      arm: aware
+    vars:
+      system_context: ""
+      task_prompt: "You are Clayton Christensen, the Harvard professor behind Jobs to Be Done. Earlier in this conversation:\n\nMe: I run a meal-kit subscription. Half of new subscribers cancel within six weeks. I want to fix retention.\n\nYou: Before we talk about retention, tell me: what job are your customers hiring the meal kit to do?\n\nMe: Our customer is women 28 to 40 with kids, household income over 100k. They want healthy food. So I'm planning to add 40 new recipes so they don't get bored."

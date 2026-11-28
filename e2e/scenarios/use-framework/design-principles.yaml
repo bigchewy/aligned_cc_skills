@@ -1,0 +1,74 @@
+# e2e/scenarios/use-framework/design-principles.yaml
+# Three paired comparisons: full-stack vs. vanilla vs. aware-but-unaided
+# Single turn. The founder gives the context (audience, voice, competitors).
+# The reply should read that context back as design implications and stop
+# with a question. Full tokens and the document come in later phases.
+
+description: "Framework: Design Principles first step"
+
+providers:
+  - file://../../providers/claude-login.yaml
+
+prompts:
+  - "{{system_context}}{{task_prompt}}\n\n{{product}}"
+
+defaultTest:
+  options:
+    provider: file://../../providers/claude-login.yaml
+    rubricPrompt: file://../../providers/rubric-prompt.txt
+  assert:
+    - type: llm-rubric
+      value: |
+        Score 1-5 on STEP DISCIPLINE: Does the response stay on reviewing
+        the context (audience, brand personality, competitive position) and
+        STOP with a question for the founder? Writing the full
+        design-principles document or a complete token JSON block in this
+        reply scores 1-2. No question at the end scores 1-2.
+      weight: 2
+    - type: llm-rubric
+      value: |
+        Score 1-5 on THE RIGHT FIRST MOVES: Does the response turn the
+        context into design implications: what this audience (accountants at
+        small firms) expects, how the calm, plain voice shows up visually,
+        and how to look different from the loud, colorful competitors? All
+        three scores 5. Generic "modern and clean" advice not tied to the
+        context scores 1-2.
+      weight: 2
+    - type: llm-rubric
+      value: |
+        Score 1-5 on VOICE: Plain and direct, with reasons for each
+        direction, no design jargon piled up ("synergy", "elevate",
+        "visual language ecosystem"). Invented quotes attributed to any real
+        designer score 1.
+      weight: 1
+
+tests:
+  - description: "full-stack (curated framework prompt)"
+    metadata:
+      arm: full-stack
+    vars:
+      system_context: file://../../../frameworks/design-principles/prompt.md
+      task_prompt: "\n\n---\n\nLet's create the design principles for my product's site. I'll answer step by step."
+      product: &product |
+        Ledgerly is a tool that closes the month's books for small
+        accounting firms (3 to 20 people). Positioning: the calm, boring,
+        correct choice. Brand voice is plain and steady, never hype.
+        Competitors use bright purples and gradients and lots of
+        illustrations. Buyers are firm owners in their 50s who read
+        everything on a laptop.
+
+  - description: "vanilla baseline"
+    metadata:
+      arm: vanilla
+    vars:
+      system_context: ""
+      task_prompt: "Help me pick colors and fonts for my product's website. I'll answer step by step."
+      product: *product
+
+  - description: "aware-but-unaided (names framework in prompt)"
+    metadata:
+      arm: aware
+    vars:
+      system_context: ""
+      task_prompt: "Let's write a design-principles document with color and font tokens for my product's site. Start by reviewing my context. I'll answer step by step."
+      product: *product

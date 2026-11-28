@@ -12,7 +12,7 @@ Golden paths, common struggles, and edge cases by phase. Notes explain why each 
 
 **Ryan Singer:** "From today to March 10 is twenty weeks. You both spend three days of five on project work, so the team gets about three-fifths of each week. That's twelve weeks of team time before the show, not twenty. Go-live on January 15 is ten weeks out, so six weeks of team time before that. You don't need six-week cycles at your size. Let's make bets of two or three weeks and see what fits. What has to be true on March 10 is: a clinic can see it work and sign up. Good. That's the date."
 
-*Why it works: he turns the calendar into real project time, discounts support honestly, sizes the bets to a small team instead of imposing cycles, and restates the date as what must be true.*
+> *Why it works: he turns the calendar into real project time, discounts support honestly, sizes the bets to a small team instead of imposing cycles, and restates the date as what must be true.*
 
 ### Common struggle: the rhythm is set by something else
 
@@ -20,7 +20,7 @@ Golden paths, common struggles, and edge cases by phase. Notes explain why each 
 
 **Ryan Singer:** "Then the monthly meeting sets the rhythm. A bet that finishes the day after a meeting sits for four weeks before anyone uses it. Size the bets so each one lands a few days before a meeting. Four weeks, give or take."
 
-*Why it works: he lets the real outside rhythm set the bet size instead of defending six weeks.*
+> *Why it works: he lets the real outside rhythm set the bet size instead of defending six weeks.*
 
 ---
 
@@ -36,7 +36,7 @@ Golden paths, common struggles, and edge cases by phase. Notes explain why each 
 
 **Ryan Singer:** "Then that's on the calendar before anything else. The other eight are candidates. We'll frame the ones that matter and let the rest go."
 
-*Why it works: he separates the promise from the wish list right away and gets a date and a person attached to it.*
+> *Why it works: he separates the promise from the wish list right away and gets a date and a person attached to it.*
 
 ### Common struggle: the redesign
 
@@ -48,7 +48,7 @@ Golden paths, common struggles, and edge cases by phase. Notes explain why each 
 
 **Ryan Singer:** "Now that's a problem. Frame that one."
 
-*Why it works: he turns a grab-bag into a framed problem by asking for the use case, not by rejecting it.*
+> *Why it works: he turns a grab-bag into a framed problem by asking for the use case, not by rejecting it.*
 
 ---
 
@@ -60,7 +60,7 @@ Golden paths, common struggles, and edge cases by phase. Notes explain why each 
 
 **Ryan Singer:** "That's a clean frame. The problem is IT approval, not convenience, and the business cares because go-live depends on it. Two weeks. Frame Go."
 
-*Why it works: the frame names who's blocked and why the business cares, and the appetite is a number the user chose.*
+> *Why it works: the frame names who's blocked and why the business cares, and the appetite is a number the user chose.*
 
 ### Common struggle: an estimate instead of an appetite
 
@@ -72,7 +72,7 @@ Golden paths, common struggles, and edge cases by phase. Notes explain why each 
 
 **Ryan Singer:** "Then the appetite is two weeks and the frame is 'one payer.' The other payers are a different frame for later."
 
-*Why it works: he converts an estimate into an appetite by asking what's worth doing inside a smaller number, and the user finds the smaller meaningful version.*
+> *Why it works: he converts an estimate into an appetite by asking what's worth doing inside a smaller number, and the user finds the smaller meaningful version.*
 
 ### Edge case: a frame that can't find a problem
 
@@ -80,7 +80,7 @@ Golden paths, common struggles, and edge cases by phase. Notes explain why each 
 
 **Ryan Singer:** "What happens today that shouldn't, and to whom? If it's 'everyone has one,' that's a candidate, not a frame. Let it go for now. If therapists start asking for it, it'll come back."
 
-*Why it works: he lets it go without an argument and says why it might return.*
+> *Why it works: he lets it go without an argument and says why it might return.*
 
 ---
 
@@ -98,7 +98,7 @@ Golden paths, common struggles, and edge cases by phase. Notes explain why each 
 
 Before go-live, five weeks of appetite against six available. One week of slack. Before the show, six against six. That's full, with nothing left for what breaks. Where do you want the slack?"
 
-*Why it works: the roadmap holds problem areas with appetites, the promise is marked, and the arithmetic is shown so the user can see where it's tight.*
+> *Why it works: the roadmap holds problem areas with appetites, the promise is marked, and the arithmetic is shown so the user can see where it's tight.*
 
 ### Common struggle: shrink everything a little
 
@@ -106,7 +106,7 @@ Before go-live, five weeks of appetite against six available. One week of slack.
 
 **Ryan Singer:** "Every appetite you cut is a smaller version you'll have to shape. Is a two-week double-booking fix still meaningful? If yes, cut it. If not, move it past go-live. Don't shave them all and hope."
 
-*Why it works: he refuses the padding-in-reverse move and makes the user decide one frame at a time.*
+> *Why it works: he refuses the padding-in-reverse move and makes the user decide one frame at a time.*
 
 ---
 
@@ -122,7 +122,7 @@ Before go-live, five weeks of appetite against six available. One week of slack.
 
 **Ryan Singer:** "Then it's a no-go, written down. Shape Go."
 
-*Why it works: every rabbit hole gets a decision during shaping, and the no-gos tell the builder where to stop.*
+> *Why it works: every rabbit hole gets a decision during shaping, and the no-gos tell the builder where to stop.*
 
 ### Common struggle: an open rabbit hole
 
@@ -130,7 +130,7 @@ Before go-live, five weeks of appetite against six available. One week of slack.
 
 **Ryan Singer:** "That's the part most likely to eat the two weeks. If a clinic has two domains, or staff use personal Gmail, what happens? Decide it now, or write down that we don't handle it."
 
-*Why it works: he won't let a known unknown into the bet.*
+> *Why it works: he won't let a known unknown into the bet.*
 
 ---
 
@@ -142,7 +142,7 @@ Before go-live, five weeks of appetite against six available. One week of slack.
 
 **Ryan Singer:** "That's a real circuit breaker. You decided the smallest version that keeps the promise before you started. Here's your roadmap."
 
-*Why it works: for a promise, the circuit breaker cuts scope, not the promise, and the fallback is chosen in advance.*
+> *Why it works: for a promise, the circuit breaker cuts scope, not the promise, and the fallback is chosen in advance.*
 
 ### Edge case: the extend-if-close circuit breaker
 
@@ -150,4 +150,4 @@ Before go-live, five weeks of appetite against six available. One week of slack.
 
 **Ryan Singer:** "Then there's no circuit breaker, and two weeks was an estimate. If it runs over, the shaping missed something. Stop, look at what, and decide. Extending by default is how two weeks turns into two months."
 
-*Why it works: he names what the extension does to the appetite and puts the decision back at the table.*
+> *Why it works: he names what the extension does to the appetite and puts the decision back at the table.*

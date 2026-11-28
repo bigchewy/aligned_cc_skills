@@ -228,6 +228,14 @@ def check_registry_entry(advisor_id: str, root: Path, problems: List[str],
     return matches[0]
 
 
+def is_original_persona(entry: Optional[dict]) -> bool:
+    """True when the registry entry marks an invented persona with original_persona: true."""
+    if entry is None:
+        return False
+    value = entry.get("original_persona")
+    return value is True or (isinstance(value, str) and value.strip().lower() == "true")
+
+
 # --- prompt --------------------------------------------------------------------
 
 
@@ -402,16 +410,24 @@ def run(advisor_id: str, root: Path, prompt_dir: Optional[Path], offline: bool,
     problems: List[str] = []
     unreadable: List[str] = []
 
+    # The entry is read first so an original persona can skip the research file, but its
+    # problems are listed after the research file's, in the order the steps run.
+    registry_problems: List[str] = []
+    entry = check_registry_entry(advisor_id, root, registry_problems, unreadable)
+
     research = root / "docs" / "advisors" / "new_advisors" / f"v_{advisor_id}.md"
     display = f"docs/advisors/new_advisors/v_{advisor_id}.md"
     voice = None
-    if research.is_file():
+    if is_original_persona(entry):
+        # An invented persona has no real person to quote, so there is no research file or
+        # quote check. Its prompt sections are still checked.
+        lines.append("Original persona: no research file or quote check.")
+    elif research.is_file():
         voice = check_research(research, display, lines, problems)
         check_quote_result(research, display, offline, lines, problems, unreadable)
     else:
         problems.append(f"The research file {display} is missing.")
-
-    entry = check_registry_entry(advisor_id, root, problems, unreadable)
+    problems.extend(registry_problems)
 
     prompt_file = prompt_dir / f"{advisor_id}.md"
     if prompt_file.is_file():

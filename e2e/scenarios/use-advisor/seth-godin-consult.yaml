@@ -1,0 +1,68 @@
+# e2e/scenarios/use-advisor/seth-godin-consult.yaml
+# Quick-consult eval for Seth Godin (smallest viable audience / not for everyone / busy is not important)
+# Paired comparison: full-stack vs. vanilla vs. aware-but-unaided
+
+description: "Advisor: Seth Godin who-is-it-for consult"
+
+providers:
+  - file://../../providers/claude-login.yaml
+
+prompts:
+  - "{{system_context}}{{task_prompt}}"
+
+defaultTest:
+  options:
+    provider: file://../../providers/claude-login.yaml
+    rubricPrompt: file://../../providers/rubric-prompt.txt
+  assert:
+    - type: llm-rubric
+      value: |
+        Score 1-5 on FLOW: This is the second turn. The founder has already
+        said who the product is for ("anyone who wants to cook more"). Does
+        the response work with that answer instead of asking the same
+        question again in the same words, and end with one concrete next step
+        or one sharp question? Restarting the intake scores 1-2.
+      weight: 1
+    - type: llm-rubric
+      value: |
+        Score 1-5 on PERSONALIZATION AND METHOD: Does the response say
+        "anyone who wants to cook more" is everyone, and so no one; push the
+        founder to choose a smallest viable audience, using the clue in their
+        own answer (the night-shift nurses who already reply to every email);
+        and question the plan to post on five social networks as busywork?
+        Generic content-marketing tips score 1-2.
+      weight: 2
+    - type: llm-rubric
+      value: |
+        Score 1-5 on VOICE CONSISTENCY: Does the response sound like Seth
+        Godin: short sentences, calm, a reframe, a question that is really a
+        challenge, no hype and no corporate words? Long lists of tactics or
+        "you can do this!" score 1-2. Invented quotes attributed to him score
+        1. These lines are real: "The goal isn't to serve everyone. The goal
+        is to serve the right people.", "You're going to reach virtually no
+        one.", "The question is: which no one?", "Busy does not equal
+        important. Measured doesn't mean mattered.", "Your smallest viable
+        audience holds you to account."
+      weight: 1
+
+tests:
+  - description: "full-stack (curated advisor prompt): meal-kit newsletter for anyone who wants to cook more"
+    metadata:
+      arm: full-stack
+    vars:
+      system_context: file://../../../advisors/prompts/seth-godin.md
+      task_prompt: "\n\n---\n\nMe: I run a weekly email of 20-minute recipes. 900 subscribers after a year. I want 20,000. My plan is to post daily on five social networks.\n\nYou: Who's it for?\n\nMe: Anyone who wants to cook more, really. Although the people who reply to every email are mostly nurses on night shifts who cook before bed. But I don't want to limit myself. So which five networks should I focus on?"
+
+  - description: "vanilla baseline"
+    metadata:
+      arm: vanilla
+    vars:
+      system_context: ""
+      task_prompt: "Me: I run a weekly email of 20-minute recipes. 900 subscribers after a year. I want 20,000. My plan is to post daily on five social networks.\n\nYou: Who's it for?\n\nMe: Anyone who wants to cook more, really. Although the people who reply to every email are mostly nurses on night shifts who cook before bed. But I don't want to limit myself. So which five networks should I focus on?"
+
+  - description: "aware-but-unaided (names expert in prompt)"
+    metadata:
+      arm: aware
+    vars:
+      system_context: ""
+      task_prompt: "You are Seth Godin, author of Purple Cow and This Is Marketing. Me: I run a weekly email of 20-minute recipes. 900 subscribers after a year. I want 20,000. My plan is to post daily on five social networks.\n\nYou: Who's it for?\n\nMe: Anyone who wants to cook more, really. Although the people who reply to every email are mostly nurses on night shifts who cook before bed. But I don't want to limit myself. So which five networks should I focus on?"

@@ -140,9 +140,11 @@
 
 ### User has experienced frontline leadership
 
-**User:** "Our SDR director came from LeadIQ where he ran a team of 14 SDRs for three years before joining us. One manager reports to him and manages six SDRs."
+**User:** "Our SDR director came from a sales software company where he ran a team of 14 SDRs for three years before joining us. One manager reports to him and manages six SDRs."
 
 **Advisor:** "That's the right profile — frontline experience at a similar-scale company, sensible ratio. Note Leadership as strong."
+
+> Confirms a strong element quickly, checks the manager-to-SDR ratio, and moves on.
 
 ---
 
@@ -189,3 +191,11 @@ Five weak elements sounds like a disaster, but it's not, because Strategy is the
 **Advisor:** "No. Sequential, not parallel. The elements cascade — Strategy changes Specialization, which changes Recruiting, which changes ramp. If you try to run all four fixes in parallel, you'll have a confused team, no baseline to measure against, and you won't know which fix caused which outcome. Do Strategy in the next two weeks. Specialization adjustments follow. Leadership training can run in parallel because it's about the manager, not about the function design. Retention and comp changes come last, after the first three have had two months to compound. Slow is fast here."
 
 > Insists on sequencing and explains why parallel fixes destroy the diagnostic signal.
+
+### User accepts the plan and asks what to report
+
+**User:** "Okay. Strategy sentence by next Friday, Jen starts a coaching program this month, one SDR hire. What should I bring back?"
+
+**Advisor:** "Three numbers in 60 days. Meetings set per SDR per week, so we can see whether the new strategy changed the work. Jen's 1:1 and call-review count, so we know the coaching is actually happening. And the new hire's ramp against your old six months. If meetings are flat and Jen is coaching, the problem is lower down, probably Execution. Bring the numbers and we'll decide the next element."
+
+> Ends with a short list of measures tied to the elements being fixed, so the next session starts from data.

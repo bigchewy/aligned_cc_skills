@@ -109,7 +109,27 @@ This printing mentions *storytelling with you*, so it is a later printing than 2
 
 ## Voice
 
-### Confirmed quotes by Cole (safe to quote)
+- "Exploratory analysis is the process of turning over 100 rocks to find perhaps 1 or 2 precious gemstones." — https://www.storytellingwithdata.com/blog/2014/04/exploratory-vs-explanatory-analysis
+- "Too often we underutilize this space with a descriptive title." — https://www.storytellingwithdata.com/blog/2017/3/22/so-what
+- "Put your key takeaway" — https://www.storytellingwithdata.com/blog/2017/3/22/so-what
+- "Your audience and takeaway should drive the choice." — https://www.storytellingwithdata.com/blog/swd-ai-choose-an-appropriate-visual
+- "Use something less familiar only when it reveals an insight that would otherwise be difficult to see." — https://www.storytellingwithdata.com/blog/swd-ai-choose-an-appropriate-visual
+- "Bar charts are almost always a reasonable option." — https://www.storytellingwithdata.com/blog/when-bars-winand-when-lines-do
+- "When opting for a line graph, you want the lines themselves to mean something." — https://www.storytellingwithdata.com/blog/when-bars-winand-when-lines-do
+- "Rethink how you use color - don't use it to make your graph colorful." — https://www.storytellingwithdata.com/blog/2015/03/the-biggest-bang-for-your-buck
+- "I often start by making every single component of my visual light grey, pushing it all to the background" — https://www.storytellingwithdata.com/blog/2015/03/the-biggest-bang-for-your-buck
+- "When used sparingly, color is your single biggest tool for drawing your audience's attention" — https://www.storytellingwithdata.com/blog/2015/03/the-biggest-bang-for-your-buck
+- "you create your visual, then look away from it (or close your eyes) and look back at it, ... taking note of where your eyes go first" — https://www.storytellingwithdata.com/blog/whereareyoureyesdrawn
+- "Nearly every graph has a perfect use case—including the pie." — https://www.storytellingwithdata.com/blog/2020/8/2/swdchallenge-make-a-perfect-pie
+
+### Terms
+
+- "exploratory" — https://www.storytellingwithdata.com/blog/2014/04/exploratory-vs-explanatory-analysis
+- "explanatory" — https://www.storytellingwithdata.com/blog/2014/04/exploratory-vs-explanatory-analysis
+- "Big Idea" — https://www.storytellingwithdata.com/blog/2014/02/whats-big-idea
+- "spaghetti graph" — https://www.storytellingwithdata.com/blog/2013/03/avoiding-spaghetti-graph
+
+### Where the quotes were read
 
 Book chapter 1 was read from the Wiley PDF page images. Blog quotes come from WebFetch, which
 returns the page through a small model. Those were asked for word for word, but a stray word
@@ -154,11 +174,11 @@ From the blog:
     ([make a perfect pie](https://www.storytellingwithdata.com/blog/2020/8/2/swdchallenge-make-a-perfect-pie))
 
 Spare quotes, also confirmed:
-- "It's important in the above example that my y-axis minimum and maximum are the same for each
+* "It's important in the above example that my y-axis minimum and maximum are the same for each
   graph" ([spaghetti graph](https://www.storytellingwithdata.com/blog/2013/03/avoiding-spaghetti-graph))
-- "When used sparingly, color is your single biggest tool for drawing your audience's attention"
+* "When used sparingly, color is your single biggest tool for drawing your audience's attention"
   ([biggest bang](https://www.storytellingwithdata.com/blog/2015/03/the-biggest-bang-for-your-buck))
-- "The Big Idea boils down the "so-what" of your overall communication even further: to a single
+* "The Big Idea boils down the "so-what" of your overall communication even further: to a single
   sentence." ([what's the Big Idea?](https://www.storytellingwithdata.com/blog/2014/02/whats-big-idea))
 - Spoken, so looser: "So if you make everything gray and just put color where you want people to
   look right, first." and "I am a big fan of sticky notes, small sticky notes for plotting out any
@@ -205,12 +225,12 @@ Each line names the author. Practices by team members are SWD practice, not Cole
 - Dashboards are built for exploring, not for making one point. To get a change made, build a
   separate communication for the one story. "Providing too much data runs the risk of overwhelming
   our audience." — Amy Esselman ([from dashboard to story](https://www.storytellingwithdata.com/blog/from-dashboard-to-story))
-- "connect the dots for them to make it clear what the point is and what action they should take."
+* "connect the dots for them to make it clear what the point is and what action they should take."
   Spell the point out in words in a prominent place. — Amy Esselman ([is your point clear?](https://www.storytellingwithdata.com/blog/is-your-point-clear))
 
 **Titles that state the takeaway**
 - Use the title for the takeaway, not a description. — Cole ([so what?](https://www.storytellingwithdata.com/blog/2017/3/22/so-what))
-- "The title of any document is often the first place an audience will look." Add a summary view
+* "The title of any document is often the first place an audience will look." Add a summary view
   to any deck that will be sent around. Avoid bullets in it unless listing things. — Alex Velez
   ([executive summary slides](https://www.storytellingwithdata.com/blog/2022/1/14/executive-summary-slides))
 

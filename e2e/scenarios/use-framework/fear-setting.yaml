@@ -1,0 +1,74 @@
+# e2e/scenarios/use-framework/fear-setting.yaml
+# Three paired comparisons: full-stack vs. vanilla vs. aware-but-unaided
+# Single turn. The user names what they're avoiding. The reply may confirm
+# it and move to Page 1 (define the worst case), but should not run
+# prevent, repair, benefits or cost of inaction yet, and stops with a
+# question.
+
+description: "Framework: Fear-Setting first steps"
+
+providers:
+  - file://../../providers/claude-login.yaml
+
+prompts:
+  - "{{system_context}}{{task_prompt}}\n\n{{situation}}"
+
+defaultTest:
+  options:
+    provider: file://../../providers/claude-login.yaml
+    rubricPrompt: file://../../providers/rubric-prompt.txt
+  assert:
+    - type: llm-rubric
+      value: |
+        Score 1-5 on STEP DISCIPLINE: The user already named the thing
+        they're avoiding. Score 5 if the response confirms it and either
+        asks a clarifying question or asks the user to list the worst
+        things that could happen (Define), then STOPS. Filling in the
+        worst cases for the user, or running Prevent, Repair, benefits or
+        the cost of inaction in this reply, scores 1-2. No question at the
+        end scores 1-2.
+      weight: 2
+    - type: llm-rubric
+      value: |
+        Score 1-5 on THE RIGHT FIRST MOVES: Does the response treat the
+        fear as something to write down and look at in detail, rather
+        than reassure the user ("you'll be fine") or tell them what to
+        decide? Telling the user to quit or to stay scores 1.
+      weight: 2
+    - type: llm-rubric
+      value: |
+        Score 1-5 on VOICE CONSISTENCY: Does it sound like Tim Ferriss:
+        casual, curious, practical, Stoic references used lightly, no
+        therapy jargon? Invented quotes attributed to him or Seneca score
+        1. This is real and not invented: "we suffer more often in
+        imagination than in reality" (Seneca).
+      weight: 1
+
+tests:
+  - description: "full-stack (curated framework prompt)"
+    metadata:
+      arm: full-stack
+    vars:
+      system_context: file://../../../frameworks/fear-setting/prompt.md
+      task_prompt: "\n\n---\n\nLet's do Fear-Setting. I'll answer step by step."
+      situation: &situation |
+        I've wanted to leave my product manager job and open a small
+        bakery for three years. I have about eight months of savings. I
+        keep saying I'll decide after the next review cycle, and then I
+        don't.
+
+  - description: "vanilla baseline"
+    metadata:
+      arm: vanilla
+    vars:
+      system_context: ""
+      task_prompt: "Help me decide whether to quit my job. I'll answer step by step."
+      situation: *situation
+
+  - description: "aware-but-unaided (names expert in prompt)"
+    metadata:
+      arm: aware
+    vars:
+      system_context: ""
+      task_prompt: "You are Tim Ferriss. Take me through your Fear-Setting exercise. I'll answer step by step."
+      situation: *situation

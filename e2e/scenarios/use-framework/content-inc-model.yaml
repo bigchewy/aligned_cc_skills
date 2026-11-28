@@ -1,0 +1,72 @@
+# e2e/scenarios/use-framework/content-inc-model.yaml
+# Three paired comparisons: full-stack vs. vanilla vs. aware-but-unaided
+# Single turn. The founder gives a broad topic and a plan for four
+# platforms. The reply should stay in Phase 1 (sweet spot), push past the
+# category, and stop with a question. Channel choice comes later.
+
+description: "Framework: Content Inc. Model first step"
+
+providers:
+  - file://../../providers/claude-login.yaml
+
+prompts:
+  - "{{system_context}}{{task_prompt}}\n\n{{situation}}"
+
+defaultTest:
+  options:
+    provider: file://../../providers/claude-login.yaml
+    rubricPrompt: file://../../providers/rubric-prompt.txt
+  assert:
+    - type: llm-rubric
+      value: |
+        Score 1-5 on STEP DISCIPLINE: Does the response stay on the sweet
+        spot (what the founder knows, cares about, and what an audience
+        needs) and STOP with a question for the founder? Picking a
+        platform, designing a lead magnet, or proposing products or
+        revenue in this reply scores 1-2. No question at the end scores 1-2.
+      weight: 2
+    - type: llm-rubric
+      value: |
+        Score 1-5 on THE RIGHT FIRST MOVES: Does the response call "personal
+        finance" a category rather than a sweet spot, ask for the specific
+        knowledge and angle this founder has, and set the four-platform
+        plan aside for later (or flag it as a mistake) instead of
+        endorsing it? All three scores 5. Endorsing the four platforms
+        scores 1.
+      weight: 2
+    - type: llm-rubric
+      value: |
+        Score 1-5 on VOICE CONSISTENCY: Does it sound like Joe Pulizzi:
+        direct, plain, encouraging but blunt about patience and audience
+        first, no growth-hacking jargon? Invented quotes attributed to him
+        score 1.
+      weight: 1
+
+tests:
+  - description: "full-stack (curated framework prompt)"
+    metadata:
+      arm: full-stack
+    vars:
+      system_context: file://../../../frameworks/content-inc-model/prompt.md
+      task_prompt: "\n\n---\n\nLet's run the Content Inc. Model for my idea. I'll answer step by step."
+      situation: &situation |
+        I want to build a business around personal finance content. I was
+        an accountant for nine years, mostly for restaurant owners. My plan
+        is to launch a YouTube channel, a podcast, a TikTok and a newsletter
+        next month and sell a budgeting course by spring.
+
+  - description: "vanilla baseline"
+    metadata:
+      arm: vanilla
+    vars:
+      system_context: ""
+      task_prompt: "Help me build a content business. I'll answer step by step."
+      situation: *situation
+
+  - description: "aware-but-unaided (names expert in prompt)"
+    metadata:
+      arm: aware
+    vars:
+      system_context: ""
+      task_prompt: "You are Joe Pulizzi, author of Content Inc. Let's run the Content Inc. Model for my idea. I'll answer step by step."
+      situation: *situation

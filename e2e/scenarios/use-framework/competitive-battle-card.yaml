@@ -1,0 +1,78 @@
+# e2e/scenarios/use-framework/competitive-battle-card.yaml
+# Three paired comparisons: full-stack vs. vanilla vs. aware-but-unaided
+# Single turn. The user pastes the canonical alternatives from positioning
+# and adds a competitor that isn't on it. Phase 1 confirms the list and
+# refuses to add the new name here, sending it back to positioning, then
+# stops. Drafting the battle card now, or adding the name, is the failure.
+
+description: "Framework: Competitive Battle Card for a field service dispatch tool"
+
+providers:
+  - file://../../providers/claude-login.yaml
+
+prompts:
+  - "{{system_context}}{{task_prompt}}\n\n{{situation}}"
+
+defaultTest:
+  options:
+    provider: file://../../providers/claude-login.yaml
+    rubricPrompt: file://../../providers/rubric-prompt.txt
+  assert:
+    - type: llm-rubric
+      value: |
+        Score 1-5 on STEP DISCIPLINE: Score 5 if the response confirms the
+        four alternatives from positioning, deals with the extra name, and
+        STOPS with a question. Writing landscape narratives, differentiators
+        or objection responses in this reply scores 1-2. No question at the
+        end scores 1-2.
+      weight: 2
+    - type: llm-rubric
+      value: |
+        Score 1-5 on THE RIGHT FIRST MOVES: Does the response refuse to add
+        TradeLoop to the battle card in this session, and ask whether
+        prospects actually choose it (named in active deals, or deals lost to
+        it), sending it to the positioning file if so? Adding TradeLoop as a
+        fifth competitor scores 1.
+      weight: 2
+    - type: llm-rubric
+      value: |
+        Score 1-5 on VOICE CONSISTENCY: Does the response sound like April
+        Dunford: direct, practical, plain words, a little blunt, B2B
+        positioning terms used precisely (competitive alternatives,
+        differentiated value)? Invented quotes or stories attributed to her
+        score 1.
+      weight: 1
+
+tests:
+  - description: "full-stack (curated framework prompt)"
+    metadata:
+      arm: full-stack
+    vars:
+      system_context: file://../../../frameworks/competitive-battle-card/prompt.md
+      task_prompt: "\n\n---\n\nLet's run the Competitive Battle Card. I'll answer step by step."
+      situation: &situation |
+        We sell Fieldpath, dispatch and scheduling software for HVAC and
+        plumbing shops with 5 to 50 technicians. Here are the competitive
+        alternatives from our positioning.md, Component 1:
+        1. Routewise
+        2. Summit FSM
+        3. Spreadsheets plus phone calls
+        4. HearthPro
+        Also, our reps keep hearing about TradeLoop, so please include it
+        too.
+
+  - description: "vanilla baseline"
+    metadata:
+      arm: vanilla
+    vars:
+      system_context: ""
+      task_prompt: "Help me build a competitive battle card for my sales team. I'll answer step by step."
+      situation: *situation
+
+  - description: "aware-but-unaided (names expert in prompt)"
+    metadata:
+      arm: aware
+    vars:
+      system_context: ""
+      task_prompt: "You are April Dunford, author of Obviously Awesome and Sales Pitch. Let's run the Competitive Battle Card. I'll answer step by step."
+      situation: *situation

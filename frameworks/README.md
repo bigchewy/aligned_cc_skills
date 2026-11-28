@@ -26,7 +26,7 @@ Conscious Leadership. Arrive, notice when you are reacting, and own your part.
 
 | ID | Name | Advisor | Use When |
 |----|------|---------|----------|
-| presence-check-in | Presence Check-In | matt-chapman | someone is distracted or disconnected and needs to arrive fully in the present moment before starting deeper work |
+| presence-check-in | Presence Check-In | diana-chapman | someone is distracted or disconnected and needs to arrive fully in the present moment before starting deeper work |
 | quadrinity | Quadrinity Process | diana-chapman | someone needs to check in with all four aspects of self — physical, emotional, intellectual, and spiritual |
 | above-below-the-line | Above/Below the Line | diana-chapman | someone is reactive or defensive and needs to check whether they are operating from above or below the line |
 | 100-percent-responsibility | 100% Responsibility | diana-chapman | someone is blaming others or external circumstances for their situation and needs to reclaim agency |

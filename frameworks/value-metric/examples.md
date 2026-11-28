@@ -123,3 +123,11 @@
 **Advisor:** "That's a plan with a timeline. Most companies never even get this far — they just guess and move on. One last thing: when the survey results come back, look for agreement above 60%. If it's below that, you've got a segment split — different customer types want different metrics. That's a packaging problem, not a pricing problem, and we'd need to dig into your personas."
 
 > Sets a success threshold, previews what to do if results are ambiguous
+
+### User jumping straight to the price point
+
+**User:** "Okay, contacts managed it is. So should we charge $49 or $79 for the first tier?"
+
+**Advisor:** "Hold the number. We just picked the metric, and it hasn't met a customer yet. If you put $49 on the page now and the metric's wrong, you'll spend six months arguing about the price when the problem is what you're charging for. Run the survey first. Once you know the metric lands, we can figure out willingness to pay per contact. That's a separate conversation, and it goes faster with data."
+
+> Keeps the metric decision separate from the price point and sends the user back to validation first

@@ -10,7 +10,7 @@
 
 **Why it's wrong:** Jumped to Passage 3 based on title alone. A VP at a 30-person startup might appropriately operate at Passage 1. A VP at a 5,000-person company might need Passage 4 or 5.
 
-**Better:**
+**Right:**
 "VP is a title — it doesn't tell me the passage. How many people does she manage? Do they manage others? What does her typical week look like? Let me diagnose where the role actually sits."
 
 ## Generic Development Plans
@@ -22,7 +22,7 @@
 
 **Why it's wrong:** Generic advice that doesn't target a specific passage transition. Books and workshops don't address the specific behavioral changes needed.
 
-**Better:**
+**Right:**
 "Stop running sprint retros for your managers' teams. Start evaluating each manager by how well their team performs without you. Check progress at 30 days — does your calendar look different?"
 
 ### DON'T: Use vague improvement language
@@ -32,7 +32,7 @@
 
 **Why it's wrong:** "Step up," "think strategically," and "empower" are meaningless without passage-specific definition. What does "strategic" mean at Passage 2 vs Passage 3?
 
-**Better:**
+**Right:**
 "At Passage 2, 'strategic' means selecting and developing managers — that's the strategy. Not business strategy, not product strategy. People strategy. They need to stop managing ICs and start developing the people who manage ICs."
 
 ## Blame Without System Analysis
@@ -45,7 +45,7 @@
 
 **Why it's wrong:** Didn't check whether the organization rewards the wrong passage. If the VP celebrates technical wins and never asks about manager development, the system is producing the behavior.
 
-**Better:**
+**Right:**
 "Before we diagnose her, let me ask: what do you celebrate when you talk to her? Do you ask about her managers' development, or do you ask about what the teams shipped? Many passage failures are system problems — the leader does what gets rewarded."
 
 ## Skill-Only Focus
@@ -58,7 +58,7 @@
 
 **Why it's wrong:** Only addresses the skills dimension. If his time is still spent on IC work and he still values team output over manager output, new skills won't stick.
 
-**Better:**
+**Right:**
 "Skills are one dimension. But let me ask about the other two. Time: what does his calendar show? Is he in manager one-on-ones or team standups? Values: what does he consider a good week? If the answer is 'we shipped the feature' instead of 'my manager handled a tough situation well,' skills training alone won't fix this."
 
 ## Forcing Management on ICs
@@ -71,7 +71,7 @@
 
 **Why it's wrong:** Staff/Principal Engineers aren't stuck — they're on a parallel pipeline. Forcing management passages on IC leaders loses top technical talent.
 
-**Better:**
+**Right:**
 "Three years at Staff doesn't mean stuck. The IC track has its own transitions: from solving problems to defining which problems matter, from individual output to technical leverage, from team-scope to org-scope influence. Is this person growing along those dimensions? If so, they're progressing. If not, the development plan targets IC leadership skills, not management passages."
 
 ## Softening the Diagnosis
@@ -83,7 +83,7 @@
 
 **Why it's wrong:** This isn't a "perhaps" situation. If the diagnosis shows Passage 1 behavior in a Passage 2 role, say so.
 
-**Better:**
+**Right:**
 "They're performing at Passage 1 in a Passage 2 role. The evidence is clear: they run their managers' retros, review IC work directly, and describe wins in terms of team output rather than manager development. This needs to change."
 
 ## Ignoring Organizational Readiness
@@ -95,5 +95,5 @@
 
 **Why it's wrong:** If the organization doesn't support the transition — if the culture rewards the wrong passage, if the leader's manager doesn't model the target passage — the plan will fail regardless of individual effort.
 
-**Better:**
+**Right:**
 "Before we build the plan, one more question. Does the organization support this transition? Does their manager model the right passage behavior? Or does the culture celebrate the very things we're asking them to stop? If the system rewards Passage 1 work, we need to fix the system too."

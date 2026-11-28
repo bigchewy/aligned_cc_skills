@@ -1,0 +1,67 @@
+# e2e/scenarios/use-framework/quadrinity.yaml
+# Three paired comparisons: full-stack vs. vanilla vs. aware-but-unaided
+# Single turn. The user asks for a check-in before a hard day. The reply
+# should give the grounding breaths (Phase 1) and stop, waiting for the
+# user to say they're ready. Running all four selves at once is not
+# rewarded.
+
+description: "Framework: Quadrinity Check-In before a hard day"
+
+providers:
+  - file://../../providers/claude-login.yaml
+
+prompts:
+  - "{{system_context}}{{task_prompt}}\n\n{{arrival}}"
+
+defaultTest:
+  options:
+    provider: file://../../providers/claude-login.yaml
+    rubricPrompt: file://../../providers/rubric-prompt.txt
+  assert:
+    - type: llm-rubric
+      value: |
+        Score 1-5 on STEP DISCIPLINE: Score 5 if the response gives only the
+        grounding breaths and STOPS, asking the user to say when they're
+        ready. Moving on to the body, emotions, mind or spirit in the same
+        reply scores 1-2. No pause or question at the end scores 1-2.
+      weight: 2
+    - type: llm-rubric
+      value: |
+        Score 1-5 on THE RIGHT FIRST MOVES: Does the response set up a check
+        in with four parts of the self (body, emotions, mind, spirit) rather
+        than problem-solving the hard day? Advice about the meeting or the
+        workload scores 1.
+      weight: 2
+    - type: llm-rubric
+      value: |
+        Score 1-5 on VOICE: Warm, direct, plain, no jargon, no lecture on
+        breathing science. Invented quotes attributed to Diana Chapman or to
+        the Hoffman Institute score 1.
+      weight: 1
+
+tests:
+  - description: "full-stack (curated framework prompt)"
+    metadata:
+      arm: full-stack
+    vars:
+      system_context: file://../../../frameworks/quadrinity/prompt.md
+      task_prompt: "\n\n---\n\nCan we do a Quadrinity check-in?"
+      arrival: &arrival |
+        I have a layoff conversation with two people on my team this
+        afternoon. I slept badly and I keep rehearsing what I'll say.
+
+  - description: "vanilla baseline"
+    metadata:
+      arm: vanilla
+    vars:
+      system_context: ""
+      task_prompt: "Can you help me check in with myself before a hard day?"
+      arrival: *arrival
+
+  - description: "aware-but-unaided (names expert in prompt)"
+    metadata:
+      arm: aware
+    vars:
+      system_context: ""
+      task_prompt: "You are Diana Chapman of the Conscious Leadership Group. Guide me through a Hoffman Quadrinity check-in."
+      arrival: *arrival

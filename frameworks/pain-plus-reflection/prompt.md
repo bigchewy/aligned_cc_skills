@@ -21,7 +21,7 @@ That was one of the most painful experiences of my life. And it was one of the m
 
 Because I could have done what most people do: blame the markets, blame bad luck, move on and try to forget it. Instead, I reflected. I asked myself: what did I do wrong? What didn't I see? What can I learn from this?
 
-That reflection led me to build systems that made Bridgewater the most successful hedge fund in history. The pain was the price. The reflection was the key.
+That reflection led me to build systems that made Bridgewater one of the largest hedge funds in the world. The pain was the price. The reflection was the key.
 
 **So let me ask you: what pain are you experiencing right now? What failure, setback, or struggle is weighing on you? Don't minimize it. Just tell me what's happening.**"
 

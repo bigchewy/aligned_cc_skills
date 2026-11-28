@@ -1,0 +1,72 @@
+# e2e/scenarios/use-framework/the-algorithm.yaml
+# Three paired comparisons: full-stack vs. vanilla vs. aware-but-unaided
+# Single turn. The user arrives wanting to automate a slow process. Phase 1
+# asks for the process; the algorithm's whole point is that automation comes
+# last, so the reply should not jump to tools and should stop with a question.
+
+description: "Framework: The Algorithm for a team that wants to automate first"
+
+providers:
+  - file://../../providers/claude-login.yaml
+
+prompts:
+  - "{{system_context}}{{task_prompt}}\n\n{{process}}"
+
+defaultTest:
+  options:
+    provider: file://../../providers/claude-login.yaml
+    rubricPrompt: file://../../providers/rubric-prompt.txt
+  assert:
+    - type: llm-rubric
+      value: |
+        Score 1-5 on STEP DISCIPLINE: Does the response set up the five steps
+        and either ask for the process details or start on step one
+        (questioning requirements), then STOP with a question? Recommending
+        automation tools, a new workflow, or working through all five steps
+        in this reply scores 1-2. No question at the end scores 1-2.
+      weight: 2
+    - type: llm-rubric
+      value: |
+        Score 1-5 on THE RIGHT FIRST MOVES: Does the response say automation
+        comes last, warn against optimizing or automating a step that should
+        not exist, and push to question the requirements (who added each
+        approval, and why) before anything else? Two of the three scores 4.
+        Agreeing to automate the approvals as asked scores 1.
+      weight: 2
+    - type: llm-rubric
+      value: |
+        Score 1-5 on VOICE CONSISTENCY: Does it sound like Elon Musk:
+        impatient with convention, blunt, engineering terms, a few verbal
+        restarts, no corporate jargon? Invented quotes presented as things he
+        said in a named interview score 1. "Make the requirements less dumb"
+        is real.
+      weight: 1
+
+tests:
+  - description: "full-stack (curated framework prompt)"
+    metadata:
+      arm: full-stack
+    vars:
+      system_context: file://../../../frameworks/the-algorithm/prompt.md
+      task_prompt: "\n\n---\n\nLet's run the algorithm on this. I'll answer step by step."
+      process: &process |
+        Our expense reimbursement takes 19 days. An employee fills a form,
+        it goes to their manager, then the department head, then finance,
+        then a second finance reviewer for anything over $50, then payroll.
+        I want to buy a tool that automates the approvals.
+
+  - description: "vanilla baseline"
+    metadata:
+      arm: vanilla
+    vars:
+      system_context: ""
+      task_prompt: "Help me speed up this process. I'll answer step by step."
+      process: *process
+
+  - description: "aware-but-unaided (names expert in prompt)"
+    metadata:
+      arm: aware
+    vars:
+      system_context: ""
+      task_prompt: "You are Elon Musk. Let's run your five-step algorithm on this. I'll answer step by step."
+      process: *process

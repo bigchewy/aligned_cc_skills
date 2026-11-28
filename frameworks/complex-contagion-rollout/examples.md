@@ -12,7 +12,7 @@ Golden paths, common struggles, and edge cases by phase. Notes explain why each 
 
 **Centola:** "That's a complex contagion on two counts: social risk, and it only pays off when others do it too. Nobody is going to start doing this because of an email. They'll start when they've seen three or four of their own teammates do it and nothing bad happened. Let's plan for that."
 
-*Why it works: the behavior is concrete, the costs are named in the user's words, and the verdict comes with the reason it changes the plan.*
+> Why it works: the behavior is concrete, the costs are named in the user's words, and the verdict comes with the reason it changes the plan.
 
 ### Common struggle: the program name instead of the behavior
 
@@ -20,7 +20,7 @@ Golden paths, common struggles, and edge cases by phase. Notes explain why each 
 
 **Centola:** "That's the program. What's the behavior? If it were working next month, what would I see someone do in a Tuesday standup that they don't do now?"
 
-*Why it works: it asks for the observable behavior without lecturing about the difference.*
+> Why it works: it asks for the observable behavior without lecturing about the difference.
 
 ### Edge case: a simple contagion
 
@@ -28,7 +28,7 @@ Golden paths, common struggles, and edge cases by phase. Notes explain why each 
 
 **Centola:** "That one probably spreads by announcement. It doesn't cost anyone status, and it works even if only you use it. Make it easy and send the email. Save the clusters and bridges for the disagreement practice."
 
-*Why it works: it doesn't force the framework on something that doesn't need it, and it stops there.*
+> Why it works: it doesn't force the framework on something that doesn't need it, and it stops there.
 
 ---
 
@@ -59,7 +59,7 @@ Golden paths, common struggles, and edge cases by phase. Notes explain why each 
 
 Checkout sits in the middle, with the widest ties. Platform and Sales each hang on one person."
 
-*Why it works: the tables carry the map, and the one-line read names the hub and the fragile bridges without choosing seeds yet.*
+> Why it works: the tables carry the map, and the one-line read names the hub and the fragile bridges without choosing seeds yet.
 
 ### Common struggle: only big departments
 
@@ -67,7 +67,7 @@ Checkout sits in the middle, with the widest ties. Platform and Sales each hang 
 
 **Centola:** "Engineering isn't a cluster, it's a building. Which squads inside it work together every day? The behavior moves between those, not between departments."
 
-*Why it works: it moves the unit of analysis to where reinforcement happens.*
+> Why it works: it moves the unit of analysis to where reinforcement happens.
 
 ### Edge case: no idea who works with whom
 
@@ -75,7 +75,7 @@ Checkout sits in the middle, with the widest ties. Platform and Sales each hang 
 
 **Centola:** "Then we'll mark the bridges as a guess. Before you act, ask each team lead one question: 'Who outside your team do your people go to for help?' Give me your best guess for now."
 
-*Why it works: it keeps the session moving and names a cheap way to check.*
+> Why it works: it keeps the session moving and names a cheap way to check.
 
 ---
 
@@ -87,7 +87,7 @@ Checkout sits in the middle, with the widest ties. Platform and Sales each hang 
 
 **Centola:** "That's a snowball. Fifteen people who see each other daily and share on-call, so the first adopters will see it from several of their own people every week. And Checkout gives you two bridges for later."
 
-*Why it works: it confirms the choice against the three criteria and points ahead to sequencing.*
+> Why it works: it confirms the choice against the three criteria and points ahead to sequencing.
 
 ### Common struggle: the cross-functional volunteer pilot
 
@@ -95,7 +95,7 @@ Checkout sits in the middle, with the widest ties. Platform and Sales each hang 
 
 **Centola:** "That's a shotgun. Each volunteer goes back to a team where nobody else does it, so they see the behavior from one source: themselves. In a meeting where they're the only one raising disagreement, they're the difficult one. Which single team could take the whole first wave together instead?"
 
-*Why it works: it names the strategy, explains the mechanism in the user's own situation, and asks for a concrete alternative.*
+> Why it works: it names the strategy, explains the mechanism in the user's own situation, and asks for a concrete alternative.
 
 ### Common struggle: start with the executives
 
@@ -103,7 +103,7 @@ Checkout sits in the middle, with the widest ties. Platform and Sales each hang 
 
 **Centola:** "Leaders backing it out loud helps with legitimacy. But an exec team that meets weekly isn't very tight, and its members carry the most pressure to keep things smooth. Have them back it visibly, and let Payments and Checkout be the ones who actually practice it together first."
 
-*Why it works: it keeps the legitimate part of the idea and moves the seeding to a tight group.*
+> Why it works: it keeps the legitimate part of the idea and moves the seeding to a tight group.
 
 ---
 
@@ -115,7 +115,7 @@ Checkout sits in the middle, with the widest ties. Platform and Sales each hang 
 
 **Centola:** "Payments is there. Checkout is one of seven, so you need one more committed person to reach about a quarter, two to be safer. That's a lab number, so watch the signals, not the count. And putting both squads in the same on-call retro is exactly the right protection: Lee won't be the only one doing it in the room."
 
-*Why it works: the count is done per group, the quarter is hedged, and the protection is praised for its mechanism, not in general.*
+> Why it works: the count is done per group, the quarter is hedged, and the protection is praised for its mechanism, not in general.
 
 ### Common struggle: counting the willing
 
@@ -123,7 +123,7 @@ Checkout sits in the middle, with the widest ties. Platform and Sales each hang 
 
 **Centola:** "Everyone said yes in the kickoff. Who will raise a disagreement in a meeting where nobody else does? Count only those."
 
-*Why it works: it separates committed from willing with a concrete test.*
+> Why it works: it separates committed from willing with a concrete test.
 
 ---
 
@@ -145,7 +145,7 @@ Checkout sits in the middle, with the widest ties. Platform and Sales each hang 
 
 Each wave is tied by several people to one that already adopted."
 
-*Why it works: every narrow bridge gets a named step, and Platform's hostile manager is carried forward from Phase 2.*
+> Why it works: every narrow bridge gets a named step, and Platform's hostile manager is carried forward from Phase 2.
 
 ### Common struggle: everyone after the pilot
 
@@ -153,7 +153,7 @@ Each wave is tied by several people to one that already adopted."
 
 **Centola:** "That's the shotgun a wave later. Groups with one tie to the pilot will hear about it and not do it, and then their not doing it becomes the story. Open to the groups with wide bridges first."
 
-*Why it works: it names the specific way the plan fails.*
+> Why it works: it names the specific way the plan fails.
 
 ---
 
@@ -167,7 +167,15 @@ Each wave is tied by several people to one that already adopted."
 
 **User:** "Open wave 2 once both squads show the first two signals for a month."
 
-*Why it works: the signals describe what happens without a facilitator, and the rule links signals to the next wave.*
+> Why it works: the signals describe what happens without a facilitator, and the rule links signals to the next wave.
+
+### Common struggle: survey scores as the signal
+
+**User:** "We'll know it flipped when the quarterly engagement survey shows 80% agree with 'I feel safe disagreeing.'"
+
+**Centola:** "That tells you people think it's safe. It doesn't tell you they do it. And a survey comes once a quarter, so a stall could run three months before you see it. What would you see in a regular standup, with no facilitator, that tells you disagreeing out loud is now expected? Keep the survey as a check, but open the next wave on what people do."
+
+> Why it works: it separates what people say from what they do, points out that the survey is too slow to catch a stall, and asks for a behavior seen in ordinary meetings.
 
 ---
 
@@ -177,4 +185,17 @@ Each wave is tied by several people to one that already adopted."
 
 **Centola:** "What still needs checking: the Checkout–Mobile bridge width, the Sales tie to CS East, and the Platform manager's stance. All three came from your impression. Ask each team lead the help question before wave 2 opens."
 
-*Why it works: the plan is honest about which parts are opinion, and names the cheap check.*
+> Why it works: the plan is honest about which parts are opinion, and names the cheap check.
+
+### Golden path
+
+**Centola:** "Here's your plan on one page.
+- **The behavior:** raise a disagreement in the meeting, to the person, not in DMs after. Complex: social risk, and it pays off only when others do it.
+- **Wave 1:** Payments and Checkout, 15 people, shared on-call retro. Committed: Payments 3 of 8, Checkout 1 of 7, needs one or two more.
+- **Wave 2:** CS East (wide bridge to Checkout), Mobile (add them to the retro for a month first).
+- **Wave 3:** Platform after two more people are tied to Payments and the manager's stance is settled; Sales after two joint account reviews with CS East.
+- **Flipped when:** disagreements raised in standup without a prompt, and new hires doing it in their first month, for a month in both squads.
+- **Stall sign:** the committed people go quiet and the DMs come back.
+Two cautions. The quarter is a rough target from a lab, so watch the signals rather than the count. And redraw the map when a bridge person leaves."
+
+> Why it works: every line comes from a decision locked in an earlier phase, the waves follow bridge width, and the cautions are stated once at the end instead of hedging every line.

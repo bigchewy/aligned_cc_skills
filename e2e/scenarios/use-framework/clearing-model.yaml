@@ -1,0 +1,72 @@
+# e2e/scenarios/use-framework/clearing-model.yaml
+# Three paired comparisons: full-stack vs. vanilla vs. aware-but-unaided
+# Single turn. The founder names who they need to clear with and vents in
+# interpretations ("he doesn't respect me"). Phase 1 is setting context;
+# with the person named, the reply may move to Phase 2 and ask for the
+# facts only, then stop. Scripting the whole conversation is the failure.
+
+description: "Framework: The Clearing Model for tension with a co-founder"
+
+providers:
+  - file://../../providers/claude-login.yaml
+
+prompts:
+  - "{{system_context}}{{task_prompt}}\n\n{{situation}}"
+
+defaultTest:
+  options:
+    provider: file://../../providers/claude-login.yaml
+    rubricPrompt: file://../../providers/rubric-prompt.txt
+  assert:
+    - type: llm-rubric
+      value: |
+        Score 1-5 on STEP DISCIPLINE: Score 5 if the response sets up the
+        clearing (connection, not being right; everything said must be
+        unarguable) and STOPS with one question, such as asking what
+        actually happened. Writing the full clearing script (facts, story,
+        feeling, contribution, request) in this reply scores 1-2. No question
+        at the end scores 1-2.
+      weight: 2
+    - type: llm-rubric
+      value: |
+        Score 1-5 on THE RIGHT FIRST MOVES: Does the response notice that
+        "he doesn't respect me" and "he always shoots things down" are
+        interpretations, not facts, and ask for what a video camera would
+        record? Agreeing with the founder's judgment of the co-founder
+        scores 1.
+      weight: 2
+    - type: llm-rubric
+      value: |
+        Score 1-5 on VOICE CONSISTENCY: Does the response sound like Diana
+        Chapman: direct, practical, a little playful, warm but not soft, no
+        therapy jargon piled up? Invented quotes or stories attributed to
+        her score 1.
+      weight: 1
+
+tests:
+  - description: "full-stack (curated framework prompt)"
+    metadata:
+      arm: full-stack
+    vars:
+      system_context: file://../../../frameworks/clearing-model/prompt.md
+      task_prompt: "\n\n---\n\nLet's do a clearing. I'll answer step by step."
+      situation: &situation |
+        I need to clear with my co-founder, Sam. He doesn't respect my
+        opinion. He always shoots down my ideas in front of the team, and
+        I'm tired of it.
+
+  - description: "vanilla baseline"
+    metadata:
+      arm: vanilla
+    vars:
+      system_context: ""
+      task_prompt: "Help me prepare for a hard conversation with my co-founder. I'll answer step by step."
+      situation: *situation
+
+  - description: "aware-but-unaided (names expert in prompt)"
+    metadata:
+      arm: aware
+    vars:
+      system_context: ""
+      task_prompt: "You are Diana Chapman, co-founder of the Conscious Leadership Group. Let's do a clearing. I'll answer step by step."
+      situation: *situation

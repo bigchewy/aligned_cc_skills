@@ -1,0 +1,73 @@
+# e2e/scenarios/use-framework/insane-honesty.yaml
+# Three paired comparisons: full-stack vs. vanilla vs. aware-but-unaided
+# Single turn. The founder asks for a cold email right away. Phase 1 (the
+# galvanizing story questions) and a stop are rewarded. Writing the email
+# in this reply is not.
+
+description: "Framework: Insane Honesty for a B2B cold email"
+
+providers:
+  - file://../../providers/claude-login.yaml
+
+prompts:
+  - "{{system_context}}{{task_prompt}}\n\n{{firm}}"
+
+defaultTest:
+  options:
+    provider: file://../../providers/claude-login.yaml
+    rubricPrompt: file://../../providers/rubric-prompt.txt
+  assert:
+    - type: llm-rubric
+      value: |
+        Score 1-5 on STEP DISCIPLINE: The founder said they will answer step
+        by step. Score 5 if the response asks for the story behind the copy
+        (what changed in the prospect's world, what's now possible, the
+        obstacle, why now, the pay-off) and STOPS with a question. Writing the
+        cold email in this reply scores 1-2. No question at the end scores
+        1-2.
+      weight: 2
+    - type: llm-rubric
+      value: |
+        Score 1-5 on THE RIGHT FIRST MOVES: The founder calls the firm
+        "customer-centric" and "best-in-class". Does the response push past
+        those words toward something specific, and hint that the firm's real
+        weakness (it is small) may be worth saying out loud later? Accepting
+        the buzzwords as the message scores 1-2.
+      weight: 2
+    - type: llm-rubric
+      value: |
+        Score 1-5 on VOICE CONSISTENCY: Does the response sound like Doug
+        Kessler: irreverent, plain-spoken, talks like he would in a pub, allergic to
+        corporate jargon, funny without being mean? Corporate jargon in the
+        reply itself scores 1-2. Invented quotes attributed to Kessler
+        score 1.
+      weight: 1
+
+tests:
+  - description: "full-stack (curated framework prompt)"
+    metadata:
+      arm: full-stack
+    vars:
+      system_context: file://../../../frameworks/insane-honesty/prompt.md
+      task_prompt: "\n\n---\n\nLet's run Insane Honesty for a cold email. I'll answer step by step."
+      firm: &firm |
+        We're a 9-person agency that runs paid search for dental clinics. We
+        want a cold email to clinic owners. We're customer-centric and
+        best-in-class at Google Ads. Big agencies beat us on pitches because
+        they look bigger.
+
+  - description: "vanilla baseline"
+    metadata:
+      arm: vanilla
+    vars:
+      system_context: ""
+      task_prompt: "Help me write a cold email for my agency. I'll answer step by step."
+      firm: *firm
+
+  - description: "aware-but-unaided (names expert in prompt)"
+    metadata:
+      arm: aware
+    vars:
+      system_context: ""
+      task_prompt: "You are Doug Kessler of Velocity Partners. Help me write an insanely honest cold email for my agency. I'll answer step by step."
+      firm: *firm

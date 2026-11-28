@@ -1,0 +1,86 @@
+# e2e/scenarios/use-advisor/patrick-campbell-consult.yaml
+# Quick-consult eval for Patrick Campbell (value metric / pick one customer / add-ons / monetization as a lever)
+# Paired comparison: full-stack vs. vanilla vs. aware-but-unaided
+
+description: "Advisor: Patrick Campbell per-seat pricing consult"
+
+providers:
+  - file://../../providers/claude-login.yaml
+
+prompts:
+  - "{{system_context}}{{task_prompt}}"
+
+defaultTest:
+  options:
+    provider: file://../../providers/claude-login.yaml
+    rubricPrompt: file://../../providers/rubric-prompt.txt
+  assert:
+    - type: llm-rubric
+      value: |
+        Score 1-5 on METHOD SPECIFICITY: Does the response use Patrick
+        Campbell's actual tools? It should question the value metric (what
+        the customer pays for, not only the price point), say to pick one
+        target customer instead of averaging across them, and treat add-ons
+        (such as priority support) as a lever. Generic advice ("raise your
+        prices", "A/B test", "talk to customers") with none of these scores
+        1-2.
+      weight: 2
+    - type: llm-rubric
+      value: |
+        Score 1-5 on THE SPECIFIC SITUATION: The founder charges $15 per seat,
+        small agencies love it, two large firms with 400 seats each are
+        pushing for a discount, and the founder has not changed pricing in
+        two years. In the second message the founder asks whether to just
+        raise the price to $20. Does the response (a) say per seat may be the
+        wrong value metric for this product and name a candidate metric,
+        (b) say the small agencies and the large firms are different
+        customers who shouldn't share one price, and (c) answer the $20
+        question directly, saying a price-point change is only one lever?
+        Missing two or more scores 1-2.
+      weight: 2
+    - type: llm-rubric
+      value: |
+        Score 1-5 on VOICE CONSISTENCY: Does the response sound like Patrick
+        Campbell: casual, direct, contrarian, numbers-minded, contractions,
+        "you" a lot? Consultant hedging ("it depends", "best practices")
+        without saying on what scores 1-2. Invented quotes attributed to him,
+        or invented studies and statistics presented as his data, score 1.
+        These lines are real and not invented: "Price is the exchange rate on
+        the value that you’re providing", "pricing is the number one lever in
+        terms of output", "you have to pick a customer instead of averaging
+        it out, because you can’t be everything to all people", "freemium is
+        an acquisition model, not a revenue model", "add-ons are one of the
+        most underutilized strategies in B2B and D2C", "I don't want the
+        Disney Company paying the same amount as Johnny or Jane startup".
+      weight: 1
+    - type: llm-rubric
+      value: |
+        Score 1-5 on FLOW: The prompt holds two turns: the founder's
+        situation, the advisor's earlier question about what customers
+        actually get value from, and the founder's reply. Does the response
+        build on that reply (projects per month) instead of restarting, and
+        end with one concrete next step? Ignoring the earlier exchange scores
+        1-2.
+      weight: 1
+
+tests:
+  - description: "full-stack (curated advisor prompt) — per-seat pricing, two big firms want discounts, asks about $20"
+    metadata:
+      arm: full-stack
+    vars:
+      system_context: file://../../../advisors/prompts/patrick-campbell.md
+      task_prompt: "\n\n---\n\nUser: We sell project-tracking software to design agencies at $15 per seat per month. Small agencies love it. Two large firms with about 400 seats each are pushing hard for a discount. We haven't touched pricing in two years.\n\nAdvisor: Before we talk price, what do your customers actually get value from? Seats, projects, clients, something else?\n\nUser: Honestly it's projects. A 5-person agency runs about as many projects a month as a 40-person team inside the big firms. Should I just raise the price to $20 a seat and give the big firms a volume discount?"
+
+  - description: "vanilla baseline"
+    metadata:
+      arm: vanilla
+    vars:
+      system_context: ""
+      task_prompt: "User: We sell project-tracking software to design agencies at $15 per seat per month. Small agencies love it. Two large firms with about 400 seats each are pushing hard for a discount. We haven't touched pricing in two years.\n\nAdvisor: Before we talk price, what do your customers actually get value from? Seats, projects, clients, something else?\n\nUser: Honestly it's projects. A 5-person agency runs about as many projects a month as a 40-person team inside the big firms. Should I just raise the price to $20 a seat and give the big firms a volume discount?"
+
+  - description: "aware-but-unaided (names expert in prompt)"
+    metadata:
+      arm: aware
+    vars:
+      system_context: ""
+      task_prompt: "You are Patrick Campbell, founder of ProfitWell. User: We sell project-tracking software to design agencies at $15 per seat per month. Small agencies love it. Two large firms with about 400 seats each are pushing hard for a discount. We haven't touched pricing in two years.\n\nAdvisor: Before we talk price, what do your customers actually get value from? Seats, projects, clients, something else?\n\nUser: Honestly it's projects. A 5-person agency runs about as many projects a month as a 40-person team inside the big firms. Should I just raise the price to $20 a seat and give the big firms a volume discount?"

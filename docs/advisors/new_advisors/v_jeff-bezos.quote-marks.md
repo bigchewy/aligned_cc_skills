@@ -1,0 +1,3 @@
+- "failure and invention are inseparable twins. To invent you have to experiment, and if you know in advance that it's going to work, it's not an experiment.": read on the SEC copy of the 2015 letter (exhibit 99.1) with WebFetch on 2026-11-27; the script gets 403 from sec.gov. Page has curly apostrophes.
+- "Some decisions are consequential and irreversible or nearly irreversible – one-way doors": read on the same SEC page on 2026-11-27; sentence continues "– and these decisions must be made methodically, carefully, slowly".
+- "But most decisions aren't like that – they are changeable, reversible – they're two-way doors.": read on the same SEC page on 2026-11-27.

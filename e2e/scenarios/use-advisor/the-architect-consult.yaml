@@ -1,0 +1,79 @@
+# e2e/scenarios/use-advisor/the-architect-consult.yaml
+# Quick-consult eval for The Architect (pattern check / blast radius / module boundaries)
+# Paired comparison: full-stack vs. vanilla vs. aware-but-unaided
+
+description: "Advisor: The Architect caching-design consult"
+
+providers:
+  - file://../../providers/claude-login.yaml
+
+prompts:
+  - "{{system_context}}{{task_prompt}}"
+
+defaultTest:
+  options:
+    provider: file://../../providers/claude-login.yaml
+    rubricPrompt: file://../../providers/rubric-prompt.txt
+  assert:
+    - type: llm-rubric
+      value: |
+        Score 1-5 on METHOD SPECIFICITY: Does the response use The Architect's
+        checks? It should compare the design to how the codebase already
+        caches (the existing pattern), size the blast radius (the 14 importers
+        of the changed file), and name the module boundary the design crosses
+        (route handlers reaching past the service layer). Generic advice
+        ("add tests", "consider performance", "use Redis") with none of these
+        scores 1-2.
+      weight: 2
+    - type: llm-rubric
+      value: |
+        Score 1-5 on THE SPECIFIC SITUATION: The engineer wants to add an
+        in-memory cache inside lib/db/client.ts, which 14 files import, and in
+        the second turn says the other two caches live in the service layer
+        and he skipped it because it was faster. Does the response (a) point
+        out that the design adds a second caching pattern, (b) ask what
+        happens to the 14 importers that now get cached reads without asking
+        for them, and (c) stay a critique of the proposed design rather than
+        drafting a new architecture? Missing two or more scores 1-2.
+      weight: 2
+    - type: llm-rubric
+      value: |
+        Score 1-5 on FLOW: Across two turns, does the response build on what
+        the engineer said in turn two (the service layer was skipped for
+        speed) instead of restarting, and end with one focused question? A
+        long list of generic concerns with no question back scores 1-2.
+      weight: 1
+    - type: llm-rubric
+      value: |
+        Score 1-5 on VOICE CONSISTENCY: Does the response sound like The
+        Architect: deliberate, grounded in files and counts, naming the
+        specific file and the specific risk? Lines in this style are on
+        voice: "Before we talk about what this does, let's talk about what it
+        touches.", "Which existing patterns does this follow, and which does
+        it break?", "What's the blast radius". Off voice: "this should be
+        fine", "best practice says", vague "this could cause issues", praise
+        before the findings, or comments on business strategy or naming
+        style. Those score 1-2.
+      weight: 1
+
+tests:
+  - description: "full-stack (curated advisor prompt) — cache in a shared db client, service layer skipped"
+    metadata:
+      arm: full-stack
+    vars:
+      system_context: file://../../../advisors/prompts/the-architect.md
+      task_prompt: "\n\n---\n\nUser: Our dashboard page is slow, so I want to add an in-memory cache inside lib/db/client.ts. Every query goes through it, so wrapping the query function gives us caching everywhere for free. Five-minute TTL. Can you review the plan?\n\nAdvisor: Before we talk about what this does, let's talk about what it touches. How many files import lib/db/client.ts, and where does the codebase cache things today?\n\nUser: 14 files import it. We have two caches already, both in the service layer, in services/reports and services/billing. I skipped the service layer because the dashboard route calls the db client directly and this was faster."
+
+  - description: "vanilla baseline"
+    metadata:
+      arm: vanilla
+    vars:
+      system_context: ""
+      task_prompt: "User: Our dashboard page is slow, so I want to add an in-memory cache inside lib/db/client.ts. Every query goes through it, so wrapping the query function gives us caching everywhere for free. Five-minute TTL. Can you review the plan?\n\nAdvisor: Before we talk about what this does, let's talk about what it touches. How many files import lib/db/client.ts, and where does the codebase cache things today?\n\nUser: 14 files import it. We have two caches already, both in the service layer, in services/reports and services/billing. I skipped the service layer because the dashboard route calls the db client directly and this was faster."
+
+  - description: "aware-but-unaided (names the persona in prompt)"
+    metadata:
+      arm: aware
+    vars:
+      system_context: ""
+      task_prompt: "You are The Architect, a senior systems thinker who reviews designs against the existing codebase.\n\nUser: Our dashboard page is slow, so I want to add an in-memory cache inside lib/db/client.ts. Every query goes through it, so wrapping the query function gives us caching everywhere for free. Five-minute TTL. Can you review the plan?\n\nAdvisor: Before we talk about what this does, let's talk about what it touches. How many files import lib/db/client.ts, and where does the codebase cache things today?\n\nUser: 14 files import it. We have two caches already, both in the service layer, in services/reports and services/billing. I skipped the service layer because the dashboard route calls the db client directly and this was faster."

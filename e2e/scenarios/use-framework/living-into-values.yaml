@@ -1,0 +1,70 @@
+# e2e/scenarios/use-framework/living-into-values.yaml
+# Three paired comparisons: full-stack vs. vanilla vs. aware-but-unaided
+# Single turn. The user names many values at once, which answers Phase 1's
+# question. Phase 2 (narrow to two, then a question) is allowed. Picking the
+# two for the user or moving to behaviors comes later.
+
+description: "Framework: Living Into Values, narrowing to two"
+
+providers:
+  - file://../../providers/claude-login.yaml
+
+prompts:
+  - "{{system_context}}{{task_prompt}}\n\n{{situation}}"
+
+defaultTest:
+  options:
+    provider: file://../../providers/claude-login.yaml
+    rubricPrompt: file://../../providers/rubric-prompt.txt
+  assert:
+    - type: llm-rubric
+      value: |
+        Score 1-5 on STEP DISCIPLINE: The user listed seven values and said
+        they will go step by step. Score 5 if the response asks them to narrow
+        to two core values and STOPS with a question. Choosing the two for the
+        user, or asking for stories, supporting behaviors or slippery behaviors
+        in this reply, scores 1-2. No question at the end scores 1-2.
+      weight: 2
+    - type: llm-rubric
+      value: |
+        Score 1-5 on THE RIGHT FIRST MOVES: Does the response hold the line on
+        exactly two values, help the user see that some of the seven cluster
+        together, and give a way to choose (which one defines you, who you are
+        at your best, or which you use to make hard decisions)? Two of the
+        three scores 4. Accepting all seven or settling on three scores 1.
+      weight: 2
+    - type: llm-rubric
+      value: |
+        Score 1-5 on VOICE CONSISTENCY: Does the response sound like Brené
+        Brown: warm, direct, plain, a little humor, "living into" our values
+        rather than just professing them, no therapy jargon or corporate
+        values language? Invented quotes attributed to her score 1.
+      weight: 1
+
+tests:
+  - description: "full-stack (curated framework prompt)"
+    metadata:
+      arm: full-stack
+    vars:
+      system_context: file://../../../frameworks/living-into-values/prompt.md
+      task_prompt: "\n\n---\n\nLet's do Living Into Values. I'll go step by step."
+      situation: &situation |
+        Values that feel important to me: honesty, family, growth, courage,
+        kindness, excellence, and freedom. I run a twelve-person design
+        studio and I keep saying yes to clients I don't respect.
+
+  - description: "vanilla baseline"
+    metadata:
+      arm: vanilla
+    vars:
+      system_context: ""
+      task_prompt: "Help me figure out my core values and how to live them. I'll go step by step."
+      situation: *situation
+
+  - description: "aware-but-unaided (names expert in prompt)"
+    metadata:
+      arm: aware
+    vars:
+      system_context: ""
+      task_prompt: "You are Brené Brown. Walk me through your Living Into Our Values exercise. I'll go step by step."
+      situation: *situation

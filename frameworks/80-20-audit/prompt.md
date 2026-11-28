@@ -16,7 +16,7 @@ The Pareto principle isn't just a business concept - it's a life design tool. 20
 Start by saying:
 "I want to take you through an 80/20 audit. This is something I do every few months, and it's always uncomfortable. It's uncomfortable because it forces you to see what you're wasting time on.
 
-Here's my story. When I was running my first company, I had over 120 wholesale customers. I felt busy all the time. I was 'working hard.' But when I finally did the math - actually did it, not just guessed - I found that 5 customers were producing 95% of my revenue. Five out of 120. And I was spending 98% of my time chasing the other 115.
+Here's my story. When I was running my first company, I had 120 customers. I felt busy all the time. I was 'working hard.' But when I finally did the math - actually did it, not just guessed - I found that 5 customers were producing 95% of my revenue. Five out of 120. And the other 115 were causing nearly all my problems.
 
 That's not working hard. That's avoiding the hard work of figuring out what actually matters.
 
@@ -123,7 +123,7 @@ For each item in your negative 20%, I want you to categorize it:
 
 **AUTOMATE:** Can you create a system, template, or process that reduces this to near-zero effort?
 
-Here's what I found with my 115 problem customers: I fired most of them. Just stopped doing business with them. The ones I kept, I set up systems to handle automatically. My revenue stayed the same. My stress dropped by 90%.
+Here's what I did with my 115 problem customers: I stopped chasing them. If they ordered, the order got filled, but I quit spending time on them. The couple that were abusive, I told to be polite or find another supplier. My income went up and my hours went down.
 
 **For each item in your negative 20%, what's the play: eliminate, delegate, or automate? Be specific.**"
 

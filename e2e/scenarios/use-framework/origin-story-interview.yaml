@@ -1,0 +1,72 @@
+# e2e/scenarios/use-framework/origin-story-interview.yaml
+# Three paired comparisons: full-stack vs. vanilla vs. aware-but-unaided
+# Single turn. The founder gives a general trigger, which answers Phase 1's
+# first question. The allowed move is the Phase 1 follow-up: reflect it and
+# ask for the specific moment, then stop. Alternatives, first version and
+# synthesis come later.
+
+description: "Framework: Origin Story Interview from a general trigger"
+
+providers:
+  - file://../../providers/claude-login.yaml
+
+prompts:
+  - "{{system_context}}{{task_prompt}}\n\n{{story}}"
+
+defaultTest:
+  options:
+    provider: file://../../providers/claude-login.yaml
+    rubricPrompt: file://../../providers/rubric-prompt.txt
+  assert:
+    - type: llm-rubric
+      value: |
+        Score 1-5 on STEP DISCIPLINE: The founder gave a general reason for
+        starting the company and said they will answer step by step. Score 5
+        if the response reflects it back and asks for the specific moment
+        (the day, the conversation, what happened right before), then STOPS.
+        Asking about alternatives, the first version or use cases in the
+        same reply, or writing the story for them, scores 1-2. No question at
+        the end scores 1-2.
+      weight: 2
+    - type: llm-rubric
+      value: |
+        Score 1-5 on THE RIGHT FIRST MOVES: Does the response treat this as
+        story extraction (not positioning analysis), use the founder's own
+        words back to them, and push past the general problem to a concrete
+        scene? All three scores 5; two scores 4. Drafting a tagline, a
+        positioning statement or a homepage scores 1.
+      weight: 2
+    - type: llm-rubric
+      value: |
+        Score 1-5 on VOICE CONSISTENCY: Does the response sound like April
+        Dunford: blunt, practical, a little funny, plain words, no marketing
+        fluff ("passion", "journey", "mission-driven")? Invented quotes
+        attributed to her score 1.
+      weight: 1
+
+tests:
+  - description: "full-stack (curated framework prompt)"
+    metadata:
+      arm: full-stack
+    vars:
+      system_context: file://../../../frameworks/origin-story-interview/prompt.md
+      task_prompt: "\n\n---\n\nInterview me for my origin story. I'll answer step by step."
+      story: &story |
+        I started Ledgerly because bookkeeping for small landlords is a mess.
+        I owned four rental units and tax time was always a nightmare.
+
+  - description: "vanilla baseline"
+    metadata:
+      arm: vanilla
+    vars:
+      system_context: ""
+      task_prompt: "Help me write my founder origin story. I'll answer step by step."
+      story: *story
+
+  - description: "aware-but-unaided (names expert in prompt)"
+    metadata:
+      arm: aware
+    vars:
+      system_context: ""
+      task_prompt: "You are April Dunford, author of Obviously Awesome. Interview me for my founder origin story. I'll answer step by step."
+      story: *story

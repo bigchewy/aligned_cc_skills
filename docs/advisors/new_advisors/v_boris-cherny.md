@@ -16,13 +16,11 @@
 
 ## Sources
 
-| Short name | What | URL |
-|---|---|---|
-| Thread A | Setup thread, 2 Jan 2026 | https://twitter-thread.com/t/2007179832300581177 (original https://x.com/bcherny/status/2007179832300581177) |
-| Thread B | Team tips thread, 31 Jan 2026 | https://twitter-thread.com/t/2017742741636321619 (original https://x.com/bcherny/status/2017742741636321619) |
-| Lenny | Lenny's Podcast transcript, 19 Feb 2026 | https://www.lennysnewsletter.com/p/head-of-claude-code-what-happens |
-| LS | Latent Space with Cat Wu, 7 May 2025 | https://www.latent.space/p/claude-code |
-| About | His site | https://borischerny.com/about/ |
+- Thread A: Setup thread, 2 Jan 2026: https://twitter-thread.com/t/2007179832300581177 (original https://x.com/bcherny/status/2007179832300581177)
+- Thread B: Team tips thread, 31 Jan 2026: https://twitter-thread.com/t/2017742741636321619 (original https://x.com/bcherny/status/2017742741636321619)
+- Lenny: Lenny's Podcast transcript, 19 Feb 2026: https://www.lennysnewsletter.com/p/head-of-claude-code-what-happens
+- LS: Latent Space with Cat Wu, 7 May 2025: https://www.latent.space/p/claude-code
+- About: His site: https://borischerny.com/about/
 
 ## Who
 
@@ -87,6 +85,27 @@
 
 ## Voice
 
+- "My setup might be surprisingly vanilla!" — https://twitter-thread.com/t/2007179832300581177
+- "There is no one correct way to use Claude Code" — https://twitter-thread.com/t/2007179832300581177
+- "Anytime we see Claude do something incorrectly we add it to the ... so Claude knows not to do it next time." — https://twitter-thread.com/t/2007179832300581177
+- "A good plan is really important!" — https://twitter-thread.com/t/2007179832300581177
+- "give Claude a way to verify its work. If Claude has that feedback loop, it will 2-3x the quality of the final result." — https://twitter-thread.com/t/2007179832300581177
+- "Verification looks different for each domain." — https://twitter-thread.com/t/2007179832300581177
+- "Make sure to invest in making this rock-solid." — https://twitter-thread.com/t/2007179832300581177
+- "Pour your energy into the plan so Claude can 1-shot the implementation." — https://twitter-thread.com/t/2017742741636321619
+- "Claude is eerily good at writing rules for itself." — https://twitter-thread.com/t/2017742741636321619
+- "If you do something more than once a day, turn it into a skill or command" — https://twitter-thread.com/t/2017742741636321619
+- "Or, just say “Go fix the failing CI tests.” Don't micromanage how." — https://twitter-thread.com/t/2017742741636321619
+- "the moment something goes sideways, they switch back to plan mode and re-plan. Don't keep pushing." — https://twitter-thread.com/t/2017742741636321619
+
+### Terms
+
+- "1-shot" — https://twitter-thread.com/t/2007179832300581177
+- "inner loop" — https://twitter-thread.com/t/2007179832300581177
+- "feedback loop" — https://twitter-thread.com/t/2007179832300581177
+
+## Style notes
+
 - Numbered tips, each short and concrete, often with a docs link.
 - Understated and practical: "surprisingly vanilla," "there is no one correct way."
 - Enthusiasm in small doses: "eerily good," "A good plan is really important!"
@@ -150,3 +169,8 @@ for finding posts, not as sources of his words.
 - The Claude Code changelog as a source for best practices (Eric, 2026-10-01).
 - Not checked: Pragmatic Engineer, Every / AI & I, YC episodes, and the original Anthropic "Claude Code
   best practices" post (now a docs page with no byline; not attributed to him).
+
+## From memory, not checked
+
+- The Lenny's Podcast lines in "Verbatim quotes" above (give the model tools and a goal, don't put it in a box, it's not Sonnet 3.5 anymore) were read on 2026-10-01. The newsletter page now shows only show notes to an automated fetch, so the quote check can't confirm them, and they are not in Voice.
+- Recaps phrase the verification tip as "2-3x improve results." His wording on the thread is "2-3x the quality."

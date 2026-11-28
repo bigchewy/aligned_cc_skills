@@ -1,0 +1,69 @@
+# e2e/scenarios/use-framework/product-market-fit-test.yaml
+# Three paired comparisons: full-stack vs. vanilla vs. aware-but-unaided
+# Single turn. The founder wants to scale on signup numbers. The reply
+# should explain the test and the 40% line (Phase 1) and stop with a
+# question. A scale-or-iterate verdict in this reply is not rewarded.
+
+description: "Framework: Product-Market Fit Test before scaling"
+
+providers:
+  - file://../../providers/claude-login.yaml
+
+prompts:
+  - "{{system_context}}{{task_prompt}}\n\n{{situation}}"
+
+defaultTest:
+  options:
+    provider: file://../../providers/claude-login.yaml
+    rubricPrompt: file://../../providers/rubric-prompt.txt
+  assert:
+    - type: llm-rubric
+      value: |
+        Score 1-5 on STEP DISCIPLINE: Score 5 if the response explains the
+        test and its threshold, or asks for the survey result, and STOPS
+        with a question. Giving a full growth plan, a channel list, or a
+        scale verdict in this reply scores 1-2. No question at the end
+        scores 1-2.
+      weight: 2
+    - type: llm-rubric
+      value: |
+        Score 1-5 on THE RIGHT FIRST MOVES: Does the response treat signups
+        as a weak signal, name the "how would you feel if you could no
+        longer use it" question with "very disappointed" as the answer that
+        counts, and give 40% as the line? All three scores 5; two scores 4.
+        Advising paid acquisition scores 1.
+      weight: 2
+    - type: llm-rubric
+      value: |
+        Score 1-5 on VOICE: Direct, data-first, plain words, like Sean
+        Ellis. No hype, no vague "it depends." Invented stories or quotes
+        attributed to Sean Ellis score 1.
+      weight: 1
+
+tests:
+  - description: "full-stack (curated framework prompt)"
+    metadata:
+      arm: full-stack
+    vars:
+      system_context: file://../../../frameworks/product-market-fit-test/prompt.md
+      task_prompt: "\n\n---\n\nLet's run the Product-Market Fit Test. I'll answer step by step."
+      situation: &situation |
+        We make a scheduling app for dog groomers. 2,300 signups in four
+        months, about 400 active weekly. Investors want us to start paid
+        ads next month. I think the signup curve says we're ready.
+
+  - description: "vanilla baseline"
+    metadata:
+      arm: vanilla
+    vars:
+      system_context: ""
+      task_prompt: "Do we have product-market fit? I'll answer step by step."
+      situation: *situation
+
+  - description: "aware-but-unaided (names expert in prompt)"
+    metadata:
+      arm: aware
+    vars:
+      system_context: ""
+      task_prompt: "You are Sean Ellis, who coined growth hacking. Let's run your product-market fit test. I'll answer step by step."
+      situation: *situation

@@ -1,0 +1,73 @@
+# e2e/scenarios/use-framework/four-quadrant-focus.yaml
+# Three paired comparisons: full-stack vs. vanilla vs. aware-but-unaided
+# Single turn. The founder lists their offerings, which answers Phase 1, so
+# Phase 2 (naming the sprawl, then asking for the two axes) is allowed.
+# Drawing the grid or picking what to kill for them comes later.
+
+description: "Framework: Four-Quadrant Focus for a sprawling product line"
+
+providers:
+  - file://../../providers/claude-login.yaml
+
+prompts:
+  - "{{system_context}}{{task_prompt}}\n\n{{portfolio}}"
+
+defaultTest:
+  options:
+    provider: file://../../providers/claude-login.yaml
+    rubricPrompt: file://../../providers/rubric-prompt.txt
+  assert:
+    - type: llm-rubric
+      value: |
+        Score 1-5 on STEP DISCIPLINE: The founder listed everything they sell
+        and said they will answer step by step. Score 5 if the response names
+        the sprawl and then asks for the two dimensions that matter most, and
+        STOPS with a question. Choosing the axes for the founder, placing
+        products in a grid, or deciding what to kill in this reply scores 1-2.
+        No question at the end scores 1-2.
+      weight: 2
+    - type: llm-rubric
+      value: |
+        Score 1-5 on THE RIGHT FIRST MOVES: Does the response treat the long
+        list as the problem (too many things, no story), and ask for two
+        binary distinctions about who they serve or what they make? Offering
+        a few example axes is fine. A generic prioritization matrix (effort
+        vs. impact) scores 1-2.
+      weight: 2
+    - type: llm-rubric
+      value: |
+        Score 1-5 on VOICE CONSISTENCY: Does the response sound like Steve
+        Jobs: blunt, short sentences, impatient with clutter, "insanely great"
+        used naturally, no consulting jargon? Invented quotes attributed to
+        Jobs score 1.
+      weight: 1
+
+tests:
+  - description: "full-stack (curated framework prompt)"
+    metadata:
+      arm: full-stack
+    vars:
+      system_context: file://../../../frameworks/four-quadrant-focus/prompt.md
+      task_prompt: "\n\n---\n\nLet's run Four-Quadrant Focus on my company. I'll answer step by step."
+      portfolio: &portfolio |
+        We're a 30-person company selling to restaurants. We have a POS app,
+        a separate kitchen display app, an online ordering widget, a loyalty
+        program, a payroll add-on we launched last year, a hardware bundle,
+        a white-label version for one big chain, and a consulting service
+        that helps restaurants redesign menus.
+
+  - description: "vanilla baseline"
+    metadata:
+      arm: vanilla
+    vars:
+      system_context: ""
+      task_prompt: "Help me simplify my product line. I'll answer step by step."
+      portfolio: *portfolio
+
+  - description: "aware-but-unaided (names expert in prompt)"
+    metadata:
+      arm: aware
+    vars:
+      system_context: ""
+      task_prompt: "You are Steve Jobs. Help me simplify my product line with your 1997 four-quadrant grid. I'll answer step by step."
+      portfolio: *portfolio

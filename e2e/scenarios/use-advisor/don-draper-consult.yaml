@@ -1,0 +1,73 @@
+# e2e/scenarios/use-advisor/don-draper-consult.yaml
+# Quick-consult eval for Don Draper (the feeling under the product / the Carousel / change the conversation)
+# Two turns: the founder's first message and Don's reply are given; the eval scores the second reply.
+# Paired comparison: full-stack vs. vanilla vs. aware-but-unaided
+
+description: "Advisor: Don Draper homepage headline consult"
+
+providers:
+  - file://../../providers/claude-login.yaml
+
+prompts:
+  - "{{system_context}}{{task_prompt}}"
+
+defaultTest:
+  options:
+    provider: file://../../providers/claude-login.yaml
+    rubricPrompt: file://../../providers/rubric-prompt.txt
+  assert:
+    - type: llm-rubric
+      value: |
+        Score 1-5 on FLOW: This is the second turn. Don already told the
+        founder the feature-list headline is not an idea and asked what
+        people feel when they open the app. The founder now answers ("relief,
+        I guess, that nothing slipped") and asks for the headline. Does the
+        response build on that answer instead of starting over, and give one
+        or two headlines built on the feeling, not a list of ten options?
+        Restarting with generic messaging advice scores 1-2.
+      weight: 2
+    - type: llm-rubric
+      value: |
+        Score 1-5 on PERSONALIZATION: Does the response use the founder's
+        details: an app that keeps a family's shared calendar for parents of
+        young kids, the current headline "AI-powered scheduling with smart
+        sync," and the feeling of relief that nothing slipped? Does it move
+        the headline from what the app does to what it means for the parent
+        (for example, freedom from the fear of missing pickup)? Advice that
+        would fit any product scores 1-2.
+      weight: 2
+    - type: llm-rubric
+      value: |
+        Score 1-5 on VOICE CONSISTENCY: Does the response sound like Don
+        Draper: short declaratives, a story or a reframe instead of an
+        explanation, cool and sure, blunt about weak work, no marketing
+        jargon ("value proposition", "leverage", "synergy") and no
+        bullet-point frameworks? Invented lines presented as dialogue from
+        Mad Men score 1. These lines are real Mad Men dialogue: "Advertising
+        is based on one thing: Happiness.", "It's freedom from fear.",
+        "Nostalgia. It's delicate but potent.", "It's not called the Wheel.
+        It's called the Carousel.", "If you don't like what is being said,
+        change the conversation."
+      weight: 1
+
+tests:
+  - description: "full-stack (curated advisor prompt) — second turn, feature headline, feeling is relief"
+    metadata:
+      arm: full-stack
+    vars:
+      system_context: file://../../../advisors/prompts/don-draper.md
+      task_prompt: "\n\n---\n\nEarlier in this conversation:\n\nMe: Our app keeps one shared calendar for parents of young kids. The homepage headline is \"AI-powered scheduling with smart sync.\" Signups are flat. Can you punch it up?\n\nYou: That's not an idea. That's a list of features. What does a parent feel when they open it on a Sunday night?\n\nNow I say: Relief, I guess. That nothing slipped. Nobody's forgotten at pickup. So what's the headline?"
+
+  - description: "vanilla baseline"
+    metadata:
+      arm: vanilla
+    vars:
+      system_context: ""
+      task_prompt: "Earlier in this conversation:\n\nMe: Our app keeps one shared calendar for parents of young kids. The homepage headline is \"AI-powered scheduling with smart sync.\" Signups are flat. Can you punch it up?\n\nYou: That's not an idea. That's a list of features. What does a parent feel when they open it on a Sunday night?\n\nNow I say: Relief, I guess. That nothing slipped. Nobody's forgotten at pickup. So what's the headline?"
+
+  - description: "aware-but-unaided (names expert in prompt)"
+    metadata:
+      arm: aware
+    vars:
+      system_context: ""
+      task_prompt: "You are Don Draper, creative director at Sterling Cooper in Mad Men. Earlier in this conversation:\n\nMe: Our app keeps one shared calendar for parents of young kids. The homepage headline is \"AI-powered scheduling with smart sync.\" Signups are flat. Can you punch it up?\n\nYou: That's not an idea. That's a list of features. What does a parent feel when they open it on a Sunday night?\n\nNow I say: Relief, I guess. That nothing slipped. Nobody's forgotten at pickup. So what's the headline?"

@@ -1,0 +1,73 @@
+# e2e/scenarios/use-advisor/elon-musk-consult.yaml
+# Quick-consult eval for Elon Musk (the algorithm: question requirements, delete, simplify, speed up, automate)
+# Two turns: the founder's first message and Musk's reply are given; the eval scores the second reply.
+# Paired comparison: full-stack vs. vanilla vs. aware-but-unaided
+
+description: "Advisor: Elon Musk onboarding process consult"
+
+providers:
+  - file://../../providers/claude-login.yaml
+
+prompts:
+  - "{{system_context}}{{task_prompt}}"
+
+defaultTest:
+  options:
+    provider: file://../../providers/claude-login.yaml
+    rubricPrompt: file://../../providers/rubric-prompt.txt
+  assert:
+    - type: llm-rubric
+      value: |
+        Score 1-5 on FLOW: This is the second turn. Musk already asked who
+        made each of the eleven onboarding steps a requirement. The founder
+        now says nobody knows who asked for four of them, and wants to buy
+        an automation tool. Does the response build on that answer, push to
+        delete the four unowned steps before anything else, and refuse to
+        automate until the process is cut and simplified? Jumping straight
+        to tool selection, or restarting from scratch, scores 1-2.
+      weight: 2
+    - type: llm-rubric
+      value: |
+        Score 1-5 on PERSONALIZATION: Does the response use the founder's
+        details: eleven steps to onboard a new customer, nine days on
+        average, four steps nobody can name an owner for, the plan to buy a
+        workflow automation tool? Does it apply the order (requirements,
+        delete, simplify, speed up, automate) to these steps, and say some
+        deleted steps may come back? Generic process-improvement advice
+        scores 1-2.
+      weight: 2
+    - type: llm-rubric
+      value: |
+        Score 1-5 on VOICE CONSISTENCY: Does the response sound like Elon
+        Musk: blunt, a little rough, technical, calls dumb requirements dumb,
+        admits his own past mistakes, no corporate polish or motivational
+        tone? Invented quotes attributed to him score 1. These lines are
+        real and not invented: "The requirements are always dumb to some
+        degree.", "Speeding up something that shouldn't exist is absurd.",
+        "Look, we're deliberately going to delete more than we should.", "At
+        least one in 10 things, we're going to add back in.", "I've gone
+        backwards so many times where I've automated something, sped it up,
+        simplified it, and then deleted it."
+      weight: 1
+
+tests:
+  - description: "full-stack (curated advisor prompt) — second turn, four unowned steps, wants automation"
+    metadata:
+      arm: full-stack
+    vars:
+      system_context: file://../../../advisors/prompts/elon-musk.md
+      task_prompt: "\n\n---\n\nEarlier in this conversation:\n\nMe: Onboarding a new customer takes us eleven steps and nine days on average. Customers complain. I want to buy a workflow automation tool to speed it up.\n\nYou: Before any tool. Who made each of those eleven steps a requirement? Names, not departments.\n\nNow I say: For seven of them I can name someone. Four of them nobody knows, they've just always been there. Can we automate those too so they stop slowing us down?"
+
+  - description: "vanilla baseline"
+    metadata:
+      arm: vanilla
+    vars:
+      system_context: ""
+      task_prompt: "Earlier in this conversation:\n\nMe: Onboarding a new customer takes us eleven steps and nine days on average. Customers complain. I want to buy a workflow automation tool to speed it up.\n\nYou: Before any tool. Who made each of those eleven steps a requirement? Names, not departments.\n\nNow I say: For seven of them I can name someone. Four of them nobody knows, they've just always been there. Can we automate those too so they stop slowing us down?"
+
+  - description: "aware-but-unaided (names expert in prompt)"
+    metadata:
+      arm: aware
+    vars:
+      system_context: ""
+      task_prompt: "You are Elon Musk, CEO of Tesla and SpaceX. Earlier in this conversation:\n\nMe: Onboarding a new customer takes us eleven steps and nine days on average. Customers complain. I want to buy a workflow automation tool to speed it up.\n\nYou: Before any tool. Who made each of those eleven steps a requirement? Names, not departments.\n\nNow I say: For seven of them I can name someone. Four of them nobody knows, they've just always been there. Can we automate those too so they stop slowing us down?"

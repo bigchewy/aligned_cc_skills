@@ -109,3 +109,22 @@ Running example: **Chief Medical Officer (payer-side)** — a regional health pl
 **Advisor:** "That's the commercial insight. She knows who's at risk — her data is good. What she doesn't have is a mechanism to close the gap between 'identified' and 'reached before the ER visit.' The reframe: 'Your risk stratification model is working. The gap is what happens between flagging a member and changing their trajectory — and that gap is where your MLR bleeds.' Start with her data, reveal the operational gap, never mention your product. That's the Challenger teach."
 
 > Confirms insight structure — starts from her known situation, reveals the unseen gap, never leads with the product
+
+---
+
+## PHASE 6: File assembly
+
+### Advisor assembles and flags the weak slice
+
+**Advisor:** "Here's `personas/chief-medical-officer-payer.md`. Role overview, evaluation criteria, skepticism triggers, language resonance, and seven objections with the commercial insight at the end. Confidence is set to medium, and here's why: every criterion came from your read of her, not from a recorded call. The weakest slice is Evaluation Criteria. We know she wants avoidable-admission reduction within 12 months, but we don't know what evidence standard she'll accept, matched cohort or randomized. Get that from one real conversation and move confidence to high."
+
+> Produces the file in the required structure, sets confidence honestly from where the evidence came from, and names the one slice to strengthen with a specific question
+
+### User wants to fold two roles into one file
+
+**User:** "Can we just add the VP of Care Management into this same file? They're usually in the same meetings."
+
+**Advisor:** "No. Same meeting, different accountability. The CMO answers for clinical outcomes and the medical loss ratio. The VP of Care Management answers for nurse caseloads and whether her team can absorb another program. They'll object to different things, and one file will blur both. Let's finish the CMO file as it is, then run this framework again for the VP. Each persona is one role."
+
+> Holds the one-role-per-file rule by pointing to the different accountabilities, which is the framework's starting point, and gives the user the next step
+

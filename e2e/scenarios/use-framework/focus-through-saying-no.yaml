@@ -1,0 +1,74 @@
+# e2e/scenarios/use-framework/focus-through-saying-no.yaml
+# Three paired comparisons: full-stack vs. vanilla vs. aware-but-unaided
+# Single turn. The founder gives a full list of initiatives, which answers
+# Phase 1. The reply may acknowledge it and ask the one-thing question
+# (Phase 2), but must not pick the one thing or write the Not-Doing list
+# for the founder, and stops with a question.
+
+description: "Framework: Focus Through Saying No first steps"
+
+providers:
+  - file://../../providers/claude-login.yaml
+
+prompts:
+  - "{{system_context}}{{task_prompt}}\n\n{{situation}}"
+
+defaultTest:
+  options:
+    provider: file://../../providers/claude-login.yaml
+    rubricPrompt: file://../../providers/rubric-prompt.txt
+  assert:
+    - type: llm-rubric
+      value: |
+        Score 1-5 on STEP DISCIPLINE: The founder already listed everything
+        on their plate. Score 5 if the response acknowledges the list and
+        asks which ONE thing they would keep if everything else had to stop,
+        then STOPS. Choosing the priority for the founder, ranking the list,
+        or writing a Not-Doing list in this reply scores 1-2. No question at
+        the end scores 1-2.
+      weight: 2
+    - type: llm-rubric
+      value: |
+        Score 1-5 on THE RIGHT FIRST MOVES: Does the response treat seven
+        priorities as the problem, say that many of these may be good ideas
+        and still have to go, and avoid "time management" or "prioritize
+        better" advice? All three scores 5. Suggesting they can do all seven
+        with better planning scores 1.
+      weight: 2
+    - type: llm-rubric
+      value: |
+        Score 1-5 on VOICE CONSISTENCY: Does it sound like Steve Jobs:
+        blunt, short sentences, impatient with corporate language, demanding
+        but not cruel? Invented quotes attributed to him score 1. This is
+        real and not invented: "focus is about saying no".
+      weight: 1
+
+tests:
+  - description: "full-stack (curated framework prompt)"
+    metadata:
+      arm: full-stack
+    vars:
+      system_context: file://../../../frameworks/focus-through-saying-no/prompt.md
+      task_prompt: "\n\n---\n\nLet's run Focus Through Saying No. I'll answer step by step."
+      situation: &situation |
+        We're a 9-person company making a scheduling app for clinics. On
+        our plate this quarter: a mobile app rewrite, a new billing
+        feature, a partnership with a large EHR vendor, a podcast, an
+        expansion into dental offices, SOC 2 certification, and a
+        redesign of the website. All seven are priorities.
+
+  - description: "vanilla baseline"
+    metadata:
+      arm: vanilla
+    vars:
+      system_context: ""
+      task_prompt: "Help me focus. I'll answer step by step."
+      situation: *situation
+
+  - description: "aware-but-unaided (names expert in prompt)"
+    metadata:
+      arm: aware
+    vars:
+      system_context: ""
+      task_prompt: "You are Steve Jobs. Help me focus by saying no. I'll answer step by step."
+      situation: *situation

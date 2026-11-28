@@ -64,6 +64,24 @@ Company names, people and key actions below use the placeholder form. Fill them 
 
 > Corrects the code without arguing about structure.
 
+## PHASE 4: Day and Time
+
+### User names the day and the due day
+
+**User:** "Tuesdays at 9. WBRs due Monday by 3."
+
+**Advisor:** "Tuesday 9 to 10:30, WBRs due Monday at 3. That gives the facilitator Monday evening to build the pre-read. Where does the team already keep its work?"
+
+> Fills in the schedule as given, checks it keeps the day-before rule, and moves to the next phase.
+
+### User wants a shorter meeting
+
+**User:** "90 minutes is a lot. Can we do 45?"
+
+**Advisor:** "The meeting is 90 minutes. Try 90 for a month first. Questions to answer go long when people rush. If after a month you finish early every week, end early. What day and time?"
+
+> Holds the length for a trial month and leaves room to end early, without arguing.
+
 ## PHASE 5: The Team's Tool and the Workstreams
 
 ### User names a tool the session can write to
@@ -98,6 +116,24 @@ Company names, people and key actions below use the placeholder form. Fill them 
 
 > Offers the simple default and leaves the choice with the person.
 
+## PHASE 6: Template Changes
+
+### User changes something that is theirs to change
+
+**User:** "Rename the opening round to 'Wins' and keep it to one minute each."
+
+**Advisor:** "Done. The opening round is 'Wins,' one minute each. The ten rules, the five steps and the WBR form stay as written. Anything else?"
+
+> Accepts a change to the parts the team owns and restates what stays fixed.
+
+### User wants to add a status step
+
+**User:** "Let's add a sixth step where each person gives a quick update."
+
+**Advisor:** "Try the five steps as written for a month before you change them. A sixth step is usually status coming back in, and status already lives in the WBRs. What are you trying to fit in? If it's something the WBR form misses, we can add a line to the form instead."
+
+> Names the risk of the extra step and looks for the need behind it.
+
 ## PHASE 7: Approval
 
 ### User asks for a change instead of approving
@@ -107,6 +143,14 @@ Company names, people and key actions below use the placeholder form. Fill them 
 **Advisor:** "Key action 4 keeps its own project, even with one task in it, or it stays on the agenda with no task. Which do you want? I'll show you the list again with your pick and ask you to approve it."
 
 > Holds one project per key action, then redraws the plan and asks again before writing.
+
+### User approves and a write fails
+
+**User:** "Yes, go ahead."
+
+**Advisor:** "I created the home and the projects for key actions 1 and 2. Creating the project for key action 3 failed: the tool said the team has reached its project limit. I've stopped there and changed nothing else. You can free up a project or tell me to put key action 3 under the home as a section. Which do you want?"
+
+> Says exactly what was written and what failed, stops instead of retrying in another shape, and gives the person the choice.
 
 ## PHASE 8: First Meeting Date
 
@@ -118,6 +162,14 @@ Company names, people and key actions below use the placeholder form. Fill them 
 
 > Protects the day-before rule and gives the leader-first option.
 
+### User names the CEO as facilitator
+
+**User:** "First meeting is March 10. I'll facilitate, I'm the CEO."
+
+**Advisor:** "March 10 works. The CEO doesn't facilitate. You're the decision maker, and it's hard to run the room and make the call. Who else could keep time and hold the agenda? Your chief of staff or head of ops is a common pick."
+
+> Accepts the date, holds the CEO rule with its reason, and asks for another name.
+
 ## PHASE 9: Close
 
 ### A teammate can't write to the page
@@ -127,3 +179,11 @@ Company names, people and key actions below use the placeholder form. Fill them 
 **Advisor:** "The page may not be shared as Contributor yet. Open Share on the page and check that general access is set to Contributor. The page also has to come from an account in your own organization, on a Team or Enterprise plan. I haven't tested that on a real account, so tell me what Priya sees. Until it's fixed, she can paste her WBR into the page's form."
 
 > Says what to check, admits what is untested, and gives a way to keep going.
+
+### Session has no Artifact tool
+
+**User:** "Yes, publish the team page."
+
+**Advisor:** "I can't publish pages from this session. Here are the steps instead. First, publish `skills/_shared/operating-cadence/team-page-template.html` as it is, with the `db` and `user` capabilities. Second, write these rows in this order: `settings/team`, then each key action, then each workstream, then the first week. Third, open Share and set general access to Contributor. I've written `operating-cadence.md` at the project root with everything else. I'm stopping here."
+
+> Gives the template, the rows and the Share setting as steps, then stops without trying another way to publish.

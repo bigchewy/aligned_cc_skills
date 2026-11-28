@@ -82,6 +82,14 @@
 
 > Validates the weighted analysis and the insight from divergence
 
+### User weighting by who they like
+
+**User:** "Weighted by believability, it's clearly raise. My co-founder and my old boss both say raise, and they're the people I trust most."
+
+**Advisor:** "Trust and believability aren't the same thing. Has your co-founder raised a round and lived with it? Has your old boss? Believability on this question means a track record on this question, plus being able to explain the reasoning. Rate them again on that, not on how much you like them, and tell me if the weighted answer changes."
+
+> Separates personal trust from topic-specific track record before the weighting is used
+
 ## PHASE 6: Address Divergence
 
 ### User going with believability-weighted view
@@ -92,6 +100,14 @@
 
 > Affirms decision while pushing for one more stress-test
 
+### User going against the weighted view
+
+**User:** "The believable people say bootstrap, but I'm going to raise anyway. My gut says the market window is closing."
+
+**Advisor:** "You can do that. But say why, in a way someone could check. What do you see about the window that the believable people don't? If you can name it, take it back to them and see if it changes their view. If they hear it and still disagree, and you can't explain their logic away, that's a sign to defer."
+
+> Allows the decision but asks for the reasoning to be stated and tested against the believable disagreement
+
 ## PHASE 7: The Integration
 
 ### User applying to self
@@ -101,3 +117,11 @@
 **Advisor:** "That's the other side of this framework. Knowing your own believability limits is wisdom. Where do you have a track record? Where have you done the thing repeatedly and gotten good outcomes? Those are the areas where you should trust your own judgment. Everywhere else, seek out people more believable than you. That's not weakness - that's intelligence."
 
 > Connects the framework to self-knowledge and intellectual humility
+
+### User ready to close
+
+**User:** "Decision: we don't raise this year. I'll revisit in 12 months."
+
+**Advisor:** "Good. Write down what each person predicted, and what would tell you they were right or wrong. In 12 months, check. The people who called it go up in believability on this topic, the ones who missed go down. That's how the weights stay honest."
+
+> Turns the decision into a record that lets the user update believability based on outcomes

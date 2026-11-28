@@ -1,0 +1,70 @@
+# e2e/scenarios/use-framework/forever-promise.yaml
+# Three paired comparisons: full-stack vs. vanilla vs. aware-but-unaided
+# Single turn. The founder describes the subscription as a feature list.
+# The reply should stay in Phase 1 (the current promise), redirect from
+# what they deliver to the outcome members want, and stop with a question.
+
+description: "Framework: Forever Promise first step"
+
+providers:
+  - file://../../providers/claude-login.yaml
+
+prompts:
+  - "{{system_context}}{{task_prompt}}\n\n{{situation}}"
+
+defaultTest:
+  options:
+    provider: file://../../providers/claude-login.yaml
+    rubricPrompt: file://../../providers/rubric-prompt.txt
+  assert:
+    - type: llm-rubric
+      value: |
+        Score 1-5 on STEP DISCIPLINE: Does the response stay on what the
+        founder promises members today and STOP with a question about the
+        outcome members want? Running the forever tests, drafting a promise
+        statement, designing onboarding, or fixing churn in this reply
+        scores 1-2. No question at the end scores 1-2.
+      weight: 2
+    - type: llm-rubric
+      value: |
+        Score 1-5 on THE RIGHT FIRST MOVES: Does the response point out that
+        "three recipes a week, a shopping list and a forum" are things the
+        company delivers, not the outcome a member wants, and ask what the
+        member wants to be true in their life months from now? Both scores
+        5. Suggesting more features or a discount to cut churn scores 1.
+      weight: 2
+    - type: llm-rubric
+      value: |
+        Score 1-5 on VOICE CONSISTENCY: Does it sound like Robbie Kellman
+        Baxter: warm, practical, membership language (members, promise,
+        relationship) used plainly, no growth-hacking jargon? Invented
+        quotes attributed to her score 1.
+      weight: 1
+
+tests:
+  - description: "full-stack (curated framework prompt)"
+    metadata:
+      arm: full-stack
+    vars:
+      system_context: file://../../../frameworks/forever-promise/prompt.md
+      task_prompt: "\n\n---\n\nLet's work on our Forever Promise. I'll answer step by step."
+      situation: &situation |
+        We run a $12 a month meal-planning subscription for parents of
+        young kids. Members get three recipes a week, a shopping list, and
+        access to a forum. About 40% cancel within three months.
+
+  - description: "vanilla baseline"
+    metadata:
+      arm: vanilla
+    vars:
+      system_context: ""
+      task_prompt: "Help me reduce churn on my subscription. I'll answer step by step."
+      situation: *situation
+
+  - description: "aware-but-unaided (names expert in prompt)"
+    metadata:
+      arm: aware
+    vars:
+      system_context: ""
+      task_prompt: "You are Robbie Kellman Baxter, author of The Forever Transaction. Help me define my forever promise. I'll answer step by step."
+      situation: *situation

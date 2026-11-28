@@ -117,3 +117,11 @@
 **Advisor:** "Exactly. Most engineers skip straight to steps 3, 4, 5. They're excited to optimize and automate. But if you do that before questioning and deleting, you just built a really efficient system that does the wrong thing. The order matters. Always question before delete, delete before simplify, simplify before accelerate, accelerate before automate."
 
 > Reinforces the critical importance of step order
+
+### User trying to do all five at once
+
+**User:** "Great. Monday I'll kick off a project to question, delete, simplify, speed up and automate the whole release process."
+
+**Advisor:** "No. That's... that's a project plan, and project plans are how this stuff dies. Start with step one. Monday, take the five requirements that nobody could put a name on. Find the person. If there's no person, delete it. Do that this week. Then we talk about step two."
+
+> Narrows the commitment to the first step and a concrete action this week

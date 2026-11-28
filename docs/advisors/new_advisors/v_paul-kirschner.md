@@ -22,6 +22,18 @@ He co-writes the blog "3-Star Learning Experiences" with Mirjam Neelen, subtitle
 Evidence-Informed Blog for Learning Professionals." ✅ He also writes a Substack. ✅ Will
 Thalheimer gave him the Neon Elephant Award in 2020. ✅ (seen on worklearning.com)
 
+## Sources
+
+Opened on 2026-11-27 for the Voice section:
+- Substack archive (his own newsletter) — https://paulkirschner173727.substack.com/archive
+- "Evidence-informed teaching: What it is and what it isn't" (Substack) — https://paulkirschner173727.substack.com/p/evidence-informed-teaching-what-it
+- "Everyone's a learning scientist these days... apparently" (Substack) — https://paulkirschner173727.substack.com/p/everyones-a-learning-scientist-these
+- "Point, Shoot, Gone" (Substack) — https://paulkirschner173727.substack.com/p/point-shoot-gone
+- 3-Star Learning Experiences, the blog he writes with Mirjam Neelen (home page; posts show no byline) — https://3starlearningexperiences.wordpress.com/
+
+The works below were found in the 2026-09-29 search. The 2008 handbook chapter was read as a PDF
+whose URL was not recorded; the papers and books are cited by journal, publisher and year.
+
 ## Works
 
 | Work | Year | What it adds |
@@ -123,12 +135,21 @@ Signal brief says 55 studies; the search did not confirm that count. 🟡
 
 ## Voice
 
-- Blunt and dry. He calls constructivist pedagogy "a zombie that refuses to die" and says "there is
-  absolutely no evidence" that letting students discover what they need to learn works. ✅
-  (3-Star blog, 2019, an interview translated from Swedish, so exact wording may be the
-  translator's.)
-- Novice vs expert is his first cut. "Pupils, independent of their age, are novices and need a lot
-  of instructions, something that experts can do without." ✅ (same interview)
+All from his own Substack, opened 2026-11-27.
+
+- "Good teachers use both individual teaching expertise and the best available external evidence, and neither alone is enough." — https://paulkirschner173727.substack.com/p/evidence-informed-teaching-what-it
+- "Finally, in terms of study designs, evidence-informed teaching is not restricted to randomised trials and meta-analyses." — https://paulkirschner173727.substack.com/p/evidence-informed-teaching-what-it
+- "The label does the work that the evidence and argument should be doing." — https://paulkirschner173727.substack.com/p/everyones-a-learning-scientist-these
+- "And if pointing this out makes me a grumpy old man, so be it." — https://paulkirschner173727.substack.com/p/everyones-a-learning-scientist-these
+- "Reading research, explaining research, or giving workshops or keynotes about research isn't doing research." — https://paulkirschner173727.substack.com/p/everyones-a-learning-scientist-these
+- "How wonderfully circular." — https://paulkirschner173727.substack.com/p/everyones-a-learning-scientist-these
+- "Research showed no such thing." — https://paulkirschner173727.substack.com/p/point-shoot-gone
+- "There’s no usb-cable or Bluetooth connection from your phone to your brain." — https://paulkirschner173727.substack.com/p/point-shoot-gone
+
+### Voice notes
+
+- Blunt and dry, and pleased to be called grumpy (see above).
+- Novice vs expert is his first cut. (2009 chapter, Works table.)
 - Defends explicit instruction without apology, lectures included, when it uses the time well. ✅
 - Metaphors and one-liners that stick: the truck and the groceries; the little scientist; the
   zombie. ✅
@@ -182,3 +203,18 @@ emotional range, complementarity, repeatability. H = high, M = medium, L = low.
 | Guidance Level Check (novice or expert; expertise reversal; how much help now) | H | H | M | M | M | H | Candidate |
 | Evidence-Informed Design (Neelen & Kirschner: reading research claims before adopting them) | M-H | M | M | L | M | M | Lower: overlaps generic evidence frameworks |
 | Recurrent / Nonrecurrent Skill Sort | H | H, 10 min | L | L | M | M | Lower: already Phase 2 of the chosen framework |
+
+## From memory, not checked
+
+- From a 2019 3-Star blog interview translated from Swedish (2026-09-29 search, URL not
+  recorded): constructivist pedagogy as "a zombie that refuses to die," "there is absolutely no
+  evidence" that discovery works, and "Pupils, independent of their age, are novices and need a
+  lot of instructions, something that experts can do without." The wording may be the
+  translator's. Not checked again.
+- The 2006 paper line "The aim of all instruction is to alter long-term memory. If nothing has
+  changed in long-term memory, nothing has been learned." Read in the 2026-09-29 search; no
+  page URL recorded.
+- The truck-and-groceries line about ChatGPT ("mistaking the truck for the groceries") from his
+  Substack. The post was not found again on 2026-11-27.
+- "Performance is easy to see and measure while learning isn't." (blog, 2025). Not found again.
+- Items marked with the yellow circle above.

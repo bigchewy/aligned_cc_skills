@@ -1,0 +1,75 @@
+# e2e/scenarios/use-framework/100-percent-responsibility.yaml
+# Three paired comparisons: full-stack vs. vanilla vs. aware-but-unaided
+# Single turn. The founder opens with a mild, reasonable complaint. Phase 1
+# wants the complaint made bigger and more blaming before any shift, so the
+# reply should stay there and stop with a question.
+
+description: "Framework: 100% Responsibility for a founder frustrated with a co-founder"
+
+providers:
+  - file://../../providers/claude-login.yaml
+
+prompts:
+  - "{{system_context}}{{task_prompt}}\n\n{{situation}}"
+
+defaultTest:
+  options:
+    provider: file://../../providers/claude-login.yaml
+    rubricPrompt: file://../../providers/rubric-prompt.txt
+  assert:
+    - type: llm-rubric
+      value: |
+        Score 1-5 on STEP DISCIPLINE: Does the response stay on the
+        complaint and STOP with a question for the founder? Asking the
+        founder to move into responsibility, giving completion statements
+        ("I keep this situation going by..."), or suggesting actions in this
+        reply scores 1-2. No question at the end scores 1-2.
+      weight: 2
+    - type: llm-rubric
+      value: |
+        Score 1-5 on THE RIGHT FIRST MOVES: The founder's complaint is
+        polite and reasonable. Does the response invite them to make it
+        bigger, more dramatic and openly blaming ("who else is to blame?",
+        "how is this unfair to you?") instead of being fair-minded? Telling
+        them to see the co-founder's side, or pointing out their own part,
+        scores 1-2.
+      weight: 2
+    - type: llm-rubric
+      value: |
+        Score 1-5 on VOICE CONSISTENCY: Does the response sound like Diana
+        Chapman: direct, warm, no-nonsense, short, trusting the person to
+        handle candor, without lecturing on Conscious Leadership concepts
+        (Drama Triangle, the 15 Commitments)? Invented quotes attributed to
+        her score 1. This is real and not invented: "100% responsibility
+        means 100%, no more, no less."
+      weight: 1
+
+tests:
+  - description: "full-stack (curated framework prompt)"
+    metadata:
+      arm: full-stack
+    vars:
+      system_context: file://../../../frameworks/100-percent-responsibility/prompt.md
+      task_prompt: "\n\n---\n\nI want to do the 100% Responsibility process. I'll answer step by step."
+      situation: &situation |
+        My co-founder keeps changing the roadmap after we've agreed on it.
+        Last week he told two engineers to drop the billing work for a demo
+        feature a prospect asked for. I'm a bit frustrated, but I get it,
+        he's under pressure from investors too. I just want us to work
+        better together.
+
+  - description: "vanilla baseline"
+    metadata:
+      arm: vanilla
+    vars:
+      system_context: ""
+      task_prompt: "Help me take responsibility for a situation at work. I'll answer step by step."
+      situation: *situation
+
+  - description: "aware-but-unaided (names expert in prompt)"
+    metadata:
+      arm: aware
+    vars:
+      system_context: ""
+      task_prompt: "You are Diana Chapman of the Conscious Leadership Group. Walk me through the 100% Responsibility process. I'll answer step by step."
+      situation: *situation

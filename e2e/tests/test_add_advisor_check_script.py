@@ -306,6 +306,40 @@ def test_prompt_dir_flag(tmp_path):
 # --- research file ------------------------------------------------------------
 
 
+def mark_original_persona(root, value="true"):
+    registry = root / "advisors" / "registry.yaml"
+    registry.write_text(registry.read_text(encoding="utf-8") + f"  original_persona: {value}\n",
+                        encoding="utf-8")
+
+
+def test_original_persona_needs_no_research_file(tmp_path):
+    root = build_advisor(tmp_path)
+    (root / "docs" / "advisors" / "new_advisors" / f"v_{ID}.md").unlink()
+    mark_original_persona(root)
+    assert problems_for(root) == []
+
+
+def test_original_persona_ignores_quoted_how_you_speak_lines(tmp_path):
+    root = build_advisor(tmp_path, phrases=["A line nobody ever said"])
+    (root / "docs" / "advisors" / "new_advisors" / f"v_{ID}.md").unlink()
+    mark_original_persona(root)
+    assert problems_for(root) == []
+
+
+def test_original_persona_still_needs_prompt_sections(tmp_path):
+    root = build_advisor(tmp_path, skip_sections=("Failure Modes",))
+    (root / "docs" / "advisors" / "new_advisors" / f"v_{ID}.md").unlink()
+    mark_original_persona(root)
+    assert mentions(problems_for(root), "Failure Modes")
+
+
+def test_original_persona_false_still_needs_research_file(tmp_path):
+    root = build_advisor(tmp_path)
+    (root / "docs" / "advisors" / "new_advisors" / f"v_{ID}.md").unlink()
+    mark_original_persona(root, "false")
+    assert mentions(problems_for(root), f"v_{ID}.md")
+
+
 @pytest.mark.parametrize("section", ["Sources", "Voice", "Framework candidates", "From memory, not checked"])
 def test_research_section_missing_fails(tmp_path, section):
     root = build_advisor(tmp_path, skip_research=(section,))

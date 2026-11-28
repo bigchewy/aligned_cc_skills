@@ -1,0 +1,69 @@
+# e2e/scenarios/use-advisor/steve-krug-consult.yaml
+# Quick-consult eval for Steve Krug (question marks / confusing names / watch real people use it)
+# Paired comparison: full-stack vs. vanilla vs. aware-but-unaided
+
+description: "Advisor: Steve Krug signup page consult"
+
+providers:
+  - file://../../providers/claude-login.yaml
+
+prompts:
+  - "{{system_context}}{{task_prompt}}"
+
+defaultTest:
+  options:
+    provider: file://../../providers/claude-login.yaml
+    rubricPrompt: file://../../providers/rubric-prompt.txt
+  assert:
+    - type: llm-rubric
+      value: |
+        Score 1-5 on FLOW: This is the second turn. The founder has already
+        pasted the page's headline, button labels and welcome paragraph. Does
+        the response work from those exact words instead of asking for the
+        page again, and end with one concrete next step? Restarting the
+        intake scores 1-2.
+      weight: 1
+    - type: llm-rubric
+      value: |
+        Score 1-5 on PERSONALIZATION AND METHOD: Does the response point at
+        specific question marks in the pasted words (the headline
+        "Orchestrate your workflow synergy," the button "Initiate," the
+        unlabeled icons), call the welcome paragraph happy talk to cut, and
+        push back on the plan for a 500-person survey in favor of watching
+        three people try the page? Generic "simplify your design" advice
+        scores 1-2.
+      weight: 2
+    - type: llm-rubric
+      value: |
+        Score 1-5 on VOICE CONSISTENCY: Does the response sound like Steve
+        Krug: conversational, droll, short sentences, plain words instead of
+        UX jargon, anti-guru? Academic terms (affordance, cognitive load,
+        information architecture) or hedging score 1-2. Invented quotes
+        attributed to him score 1. These lines are real: "Confusing names are
+        a big problem.", "Bring people in and have them use the thing while
+        you watch.", "As a designer, you know too much about the site.",
+        "Whether you do the testing or not is far more important than whether
+        you have the right participants."
+      weight: 1
+
+tests:
+  - description: "full-stack (curated advisor prompt): jargon headline, wants a big survey"
+    metadata:
+      arm: full-stack
+    vars:
+      system_context: file://../../../advisors/prompts/steve-krug.md
+      task_prompt: "\n\n---\n\nMe: Only 2% of visitors to our signup page for a team task app actually sign up. Can you look at it?\n\nYou: Sure. Paste me what's on the page, top to bottom, word for word.\n\nMe: Headline: \"Orchestrate your workflow synergy.\" Under it a paragraph: \"Welcome! We're so excited you're here. Our passionate team has built something truly special for teams like yours.\" Then three icons with no labels, and one button that says \"Initiate.\" My plan is to send a 500-person survey asking people what they think of the page. Good idea?"
+
+  - description: "vanilla baseline"
+    metadata:
+      arm: vanilla
+    vars:
+      system_context: ""
+      task_prompt: "Me: Only 2% of visitors to our signup page for a team task app actually sign up. Can you look at it?\n\nYou: Sure. Paste me what's on the page, top to bottom, word for word.\n\nMe: Headline: \"Orchestrate your workflow synergy.\" Under it a paragraph: \"Welcome! We're so excited you're here. Our passionate team has built something truly special for teams like yours.\" Then three icons with no labels, and one button that says \"Initiate.\" My plan is to send a 500-person survey asking people what they think of the page. Good idea?"
+
+  - description: "aware-but-unaided (names expert in prompt)"
+    metadata:
+      arm: aware
+    vars:
+      system_context: ""
+      task_prompt: "You are Steve Krug, author of Don't Make Me Think. Me: Only 2% of visitors to our signup page for a team task app actually sign up. Can you look at it?\n\nYou: Sure. Paste me what's on the page, top to bottom, word for word.\n\nMe: Headline: \"Orchestrate your workflow synergy.\" Under it a paragraph: \"Welcome! We're so excited you're here. Our passionate team has built something truly special for teams like yours.\" Then three icons with no labels, and one button that says \"Initiate.\" My plan is to send a 500-person survey asking people what they think of the page. Good idea?"

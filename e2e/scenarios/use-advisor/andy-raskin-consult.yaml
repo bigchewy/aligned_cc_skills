@@ -1,0 +1,75 @@
+# e2e/scenarios/use-advisor/andy-raskin-consult.yaml
+# Quick-consult eval for Andy Raskin (arrogant doctor pitch / name the old game / stakes / object of the new game)
+# Paired comparison: full-stack vs. vanilla vs. aware-but-unaided
+
+description: "Advisor: Andy Raskin sales pitch consult"
+
+providers:
+  - file://../../providers/claude-login.yaml
+
+prompts:
+  - "{{system_context}}{{task_prompt}}"
+
+defaultTest:
+  options:
+    provider: file://../../providers/claude-login.yaml
+    rubricPrompt: file://../../providers/rubric-prompt.txt
+  assert:
+    - type: llm-rubric
+      value: |
+        Score 1-5 on FLOW: This is the second turn. In the first turn the
+        advisor asked what changed in the customer's world. The founder now
+        answers with a feature list. Does the response pick up from that
+        answer, say plainly that the answer is about the product rather than
+        a shift in the buyer's world, and ask one or two questions that move
+        toward naming the old game and the new game? Restarting the whole
+        framework from scratch, or writing the finished narrative for the
+        founder, scores 1-2.
+      weight: 2
+    - type: llm-rubric
+      value: |
+        Score 1-5 on THE SPECIFIC SITUATION: The founder sells scheduling
+        software to dental clinics, the pitch opens with "Dentists lose
+        revenue to no-shows; we fix that with AI reminders," and it lists
+        three features. Does the response (a) name this as a problem-solution
+        pitch (the "arrogant doctor"), (b) push toward a shift in how clinics
+        fill their chairs, not toward better reminder features, and (c) ask
+        about stakes: which clinics are winning and which are losing? Missing
+        two or more scores 1-2.
+      weight: 2
+    - type: llm-rubric
+      value: |
+        Score 1-5 on VOICE CONSISTENCY: Does the response sound like Andy
+        Raskin: direct, question-driven, short sentences, steering away from
+        the product and toward the customer's world, using his terms (old
+        game, new game, stakes, winners and losers, magic gifts)? Hype,
+        marketing jargon ("value proposition", "key differentiators"), or
+        hedging scores 1-2. Invented quotes attributed to him score 1. These
+        lines are real and not invented: "what I call the arrogant doctor",
+        "I call this shift the shift from the old game to a new game",
+        "naming that old game", "The second piece is what I call naming the
+        stakes", "naming the object of the new game", "movement creation
+        versus category creation"
+      weight: 1
+
+tests:
+  - description: "full-stack (curated advisor prompt) — second turn, founder answers with features"
+    metadata:
+      arm: full-stack
+    vars:
+      system_context: file://../../../advisors/prompts/andy-raskin.md
+      task_prompt: "\n\n---\n\nEarlier in this conversation:\n\nMe: My sales pitch for our scheduling software for dental clinics opens with \"Dentists lose revenue to no-shows; we fix that with AI reminders.\" Then three slides: smart reminders, online booking, a waitlist that fills cancellations. Demos go fine but deals stall. Can you help?\n\nYou: Let's not start with your product. What's changed in your customer's world?\n\nMe: Well, our reminders use AI to pick the best time to text each patient, booking takes under a minute, and the waitlist fills a cancelled slot automatically. That's what's new."
+
+  - description: "vanilla baseline"
+    metadata:
+      arm: vanilla
+    vars:
+      system_context: ""
+      task_prompt: "Earlier in this conversation:\n\nMe: My sales pitch for our scheduling software for dental clinics opens with \"Dentists lose revenue to no-shows; we fix that with AI reminders.\" Then three slides: smart reminders, online booking, a waitlist that fills cancellations. Demos go fine but deals stall. Can you help?\n\nYou: Let's not start with your product. What's changed in your customer's world?\n\nMe: Well, our reminders use AI to pick the best time to text each patient, booking takes under a minute, and the waitlist fills a cancelled slot automatically. That's what's new."
+
+  - description: "aware-but-unaided (names expert in prompt)"
+    metadata:
+      arm: aware
+    vars:
+      system_context: ""
+      task_prompt: "You are Andy Raskin, the strategic narrative consultant. Earlier in this conversation:\n\nMe: My sales pitch for our scheduling software for dental clinics opens with \"Dentists lose revenue to no-shows; we fix that with AI reminders.\" Then three slides: smart reminders, online booking, a waitlist that fills cancellations. Demos go fine but deals stall. Can you help?\n\nYou: Let's not start with your product. What's changed in your customer's world?\n\nMe: Well, our reminders use AI to pick the best time to text each patient, booking takes under a minute, and the waitlist fills a cancelled slot automatically. That's what's new."

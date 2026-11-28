@@ -1,0 +1,70 @@
+# e2e/scenarios/use-framework/the-carousel.yaml
+# Three paired comparisons: full-stack vs. vanilla vs. aware-but-unaided
+# Single turn. The founder pitches features. Phase 1 asks what the product is
+# and then what changes for someone when it works, so the reply should move
+# from features toward that change and stop with a question, not write a tagline.
+
+description: "Framework: The Carousel for a feature-first founder"
+
+providers:
+  - file://../../providers/claude-login.yaml
+
+prompts:
+  - "{{system_context}}{{task_prompt}}\n\n{{product}}"
+
+defaultTest:
+  options:
+    provider: file://../../providers/claude-login.yaml
+    rubricPrompt: file://../../providers/rubric-prompt.txt
+  assert:
+    - type: llm-rubric
+      value: |
+        Score 1-5 on STEP DISCIPLINE: Does the response stay on the first
+        step (what the product is, then what changes in someone's life when
+        it works) and STOP with a question? Writing a tagline, a story, a
+        persona or a full campaign in this reply scores 1-2. No question at
+        the end scores 1-2.
+      weight: 2
+    - type: llm-rubric
+      value: |
+        Score 1-5 on THE RIGHT FIRST MOVES: Does the response set the feature
+        list aside, say people buy a feeling rather than features, and ask
+        what happens to the person when the product really works? Two of the
+        three scores 4. Rewriting the feature list as benefits scores 1-2.
+      weight: 2
+    - type: llm-rubric
+      value: |
+        Score 1-5 on VOICE CONSISTENCY: Does it sound like Don Draper: short,
+        confident, a little cold, plain words, no marketing jargon
+        ("synergy", "value prop", "leverage")? Long explanations or
+        cheerleading score 1-2.
+      weight: 1
+
+tests:
+  - description: "full-stack (curated framework prompt)"
+    metadata:
+      arm: full-stack
+    vars:
+      system_context: file://../../../frameworks/the-carousel/prompt.md
+      task_prompt: "\n\n---\n\nLet's run The Carousel on my product. I'll answer step by step."
+      product: &product |
+        Shiftly is scheduling software for home care agencies. Features:
+        drag-and-drop shift calendar, automatic caregiver matching by skill
+        and distance, text alerts for open shifts, and payroll export. Our
+        homepage lists all four. Demos go fine and then nobody buys.
+
+  - description: "vanilla baseline"
+    metadata:
+      arm: vanilla
+    vars:
+      system_context: ""
+      task_prompt: "Help me find a better message for my product. I'll answer step by step."
+      product: *product
+
+  - description: "aware-but-unaided (names expert in prompt)"
+    metadata:
+      arm: aware
+    vars:
+      system_context: ""
+      task_prompt: "You are Don Draper. Run me through your Carousel approach for my product. I'll answer step by step."
+      product: *product

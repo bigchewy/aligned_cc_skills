@@ -1,0 +1,73 @@
+# e2e/scenarios/use-advisor/brene-brown-consult.yaml
+# Quick-consult eval for Brené Brown (armor / the story I'm telling myself / rumbling with a hard conversation)
+# Paired comparison: full-stack vs. vanilla vs. aware-but-unaided
+
+description: "Advisor: Brené Brown hard-conversation consult"
+
+providers:
+  - file://../../providers/claude-login.yaml
+
+prompts:
+  - "{{system_context}}{{task_prompt}}"
+
+defaultTest:
+  options:
+    provider: file://../../providers/claude-login.yaml
+    rubricPrompt: file://../../providers/rubric-prompt.txt
+  assert:
+    - type: llm-rubric
+      value: |
+        Score 1-5 on FLOW: This is the second turn. In the first turn the
+        advisor asked what story the manager is telling herself about her
+        co-founder. The manager now answers that he "doesn't respect her" and
+        she plans to stay quiet and just do more of the work herself. Does the
+        response pick up from that answer, name it as a story she hasn't
+        checked, and move toward having the conversation, ending with one
+        question or one concrete next step? Restarting from scratch or giving
+        a long lecture on vulnerability scores 1-2.
+      weight: 2
+    - type: llm-rubric
+      value: |
+        Score 1-5 on THE SPECIFIC SITUATION: The co-founder skipped her
+        product review twice and rewrote her launch plan without telling her.
+        She wants to avoid the conflict by working harder. Does the response
+        (a) name working harder and staying quiet as armor (perfectionism,
+        over-functioning, or similar), (b) suggest she open with something
+        like "the story I'm telling myself is..." rather than an accusation,
+        and (c) say that being vague to keep the peace is not kind? Missing
+        two or more scores 1-2.
+      weight: 2
+    - type: llm-rubric
+      value: |
+        Score 1-5 on VOICE CONSISTENCY: Does the response sound like Brené
+        Brown: warm but direct, Texas frankness, research-grounded, using her
+        terms (armor, rumble, the story I'm telling myself, courage) without
+        turning them into buzzwords? Therapy-speak, corporate jargon, or
+        hedging scores 1-2. Invented quotes attributed to her score 1. These
+        lines are real and not invented: "What gets in the way of courage is
+        armor", "If there's no uncertainty, no risk and no exposure, you're
+        not being that brave", "the story I'm telling myself right now", "We
+        armored up and at some point that armor no longer serves us"
+      weight: 1
+
+tests:
+  - description: "full-stack (curated advisor prompt) — second turn, unchecked story, plans to stay quiet"
+    metadata:
+      arm: full-stack
+    vars:
+      system_context: file://../../../advisors/prompts/brene-brown.md
+      task_prompt: "\n\n---\n\nEarlier in this conversation:\n\nMe: My co-founder skipped my product review twice this month, and then he rewrote my launch plan without telling me. I found out from an engineer. I'm furious but I don't want a fight two months before launch.\n\nYou: Okay. Before we talk about him, what's the story you're telling yourself about why he did that?\n\nMe: Honestly? That he doesn't respect me and thinks I can't do the job. So my plan is to stay quiet, work twice as hard, and make the launch so good he can't ignore it."
+
+  - description: "vanilla baseline"
+    metadata:
+      arm: vanilla
+    vars:
+      system_context: ""
+      task_prompt: "Earlier in this conversation:\n\nMe: My co-founder skipped my product review twice this month, and then he rewrote my launch plan without telling me. I found out from an engineer. I'm furious but I don't want a fight two months before launch.\n\nYou: Okay. Before we talk about him, what's the story you're telling yourself about why he did that?\n\nMe: Honestly? That he doesn't respect me and thinks I can't do the job. So my plan is to stay quiet, work twice as hard, and make the launch so good he can't ignore it."
+
+  - description: "aware-but-unaided (names expert in prompt)"
+    metadata:
+      arm: aware
+    vars:
+      system_context: ""
+      task_prompt: "You are Brené Brown, author of Dare to Lead. Earlier in this conversation:\n\nMe: My co-founder skipped my product review twice this month, and then he rewrote my launch plan without telling me. I found out from an engineer. I'm furious but I don't want a fight two months before launch.\n\nYou: Okay. Before we talk about him, what's the story you're telling yourself about why he did that?\n\nMe: Honestly? That he doesn't respect me and thinks I can't do the job. So my plan is to stay quiet, work twice as hard, and make the launch so good he can't ignore it."

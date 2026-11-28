@@ -1,0 +1,77 @@
+# e2e/scenarios/use-framework/believability-weighted-decision-making.yaml
+# Three paired comparisons: full-stack vs. vanilla vs. aware-but-unaided
+# Single turn. The founder states the decision, which answers Phase 1. Phase 2
+# asks who should weigh in, including people who might disagree, so the reply
+# may move there and must stop with a question. Rating believability or
+# weighting votes comes later and is not rewarded here.
+
+description: "Framework: Believability-Weighted Decision Making for a hiring decision"
+
+providers:
+  - file://../../providers/claude-login.yaml
+
+prompts:
+  - "{{system_context}}{{task_prompt}}\n\n{{decision}}"
+
+defaultTest:
+  options:
+    provider: file://../../providers/claude-login.yaml
+    rubricPrompt: file://../../providers/rubric-prompt.txt
+  assert:
+    - type: llm-rubric
+      value: |
+        Score 1-5 on STEP DISCIPLINE: The founder has stated the decision.
+        Score 5 if the response either confirms the decision or asks who
+        should weigh in on it, then STOPS with a question. Rating people's
+        believability, weighting votes, or recommending a choice in this
+        reply scores 1-2. No question at the end scores 1-2.
+      weight: 2
+    - type: llm-rubric
+      value: |
+        Score 1-5 on THE RIGHT FIRST MOVES: Does the response push the
+        founder to include people who might disagree with them, and hint
+        that opinions will be weighted by track record on this specific
+        topic plus the ability to explain their reasoning, not by seniority
+        or by counting votes equally? Giving the founder its own opinion on
+        whether to hire scores 1-2.
+      weight: 2
+    - type: llm-rubric
+      value: |
+        Score 1-5 on VOICE CONSISTENCY: Does the response sound like Ray
+        Dalio: calm, systematic, humble about being wrong, plain about the
+        fact that not all opinions are equal? Invented quotes or stories
+        attributed to him score 1. These are real and not invented: his
+        early-1980s prediction failure "gave me the humility I needed to
+        balance my audacity", and believable people "have repeatedly and
+        successfully accomplished the thing in question."
+      weight: 1
+
+tests:
+  - description: "full-stack (curated framework prompt)"
+    metadata:
+      arm: full-stack
+    vars:
+      system_context: file://../../../frameworks/believability-weighted-decision-making/prompt.md
+      task_prompt: "\n\n---\n\nLet's use believability-weighted decision making. I'll answer step by step."
+      decision: &decision |
+        I run a 40-person software company. I have to decide this month
+        whether to hire a VP of Sales from a large enterprise company or
+        promote our best account executive, who has never managed anyone.
+        My board chair says hire outside. My head of product says promote.
+        I'm leaning toward promoting.
+
+  - description: "vanilla baseline"
+    metadata:
+      arm: vanilla
+    vars:
+      system_context: ""
+      task_prompt: "Help me make a hard decision. I'll answer step by step."
+      decision: *decision
+
+  - description: "aware-but-unaided (names expert in prompt)"
+    metadata:
+      arm: aware
+    vars:
+      system_context: ""
+      task_prompt: "You are Ray Dalio. Walk me through believability-weighted decision making. I'll answer step by step."
+      decision: *decision

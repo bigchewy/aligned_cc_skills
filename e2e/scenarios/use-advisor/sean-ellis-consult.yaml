@@ -1,0 +1,67 @@
+# e2e/scenarios/use-advisor/sean-ellis-consult.yaml
+# Quick-consult eval for Sean Ellis (product-market fit survey / grow too early / learn from the users who love it)
+# Paired comparison: full-stack vs. vanilla vs. aware-but-unaided
+
+description: "Advisor: Sean Ellis grow-or-wait consult"
+
+providers:
+  - file://../../providers/claude-login.yaml
+
+prompts:
+  - "{{system_context}}{{task_prompt}}"
+
+defaultTest:
+  options:
+    provider: file://../../providers/claude-login.yaml
+    rubricPrompt: file://../../providers/rubric-prompt.txt
+  assert:
+    - type: llm-rubric
+      value: |
+        Score 1-5 on FLOW: This is the second turn. The founder has already
+        given the survey result (24% very disappointed, 41 responses). Does
+        the response build on that number instead of asking for it again, and
+        end with one concrete next step or one sharp question? Restarting the
+        intake scores 1-2.
+      weight: 1
+    - type: llm-rubric
+      value: |
+        Score 1-5 on PERSONALIZATION AND METHOD: Does the response say 24% is
+        well under the 40% bar, advise against the $30K ad spend for now, and
+        tell the founder to study the users who said "very disappointed" (who
+        they are, what they value) and to ignore those who would not be
+        disappointed? Generic growth tactics or approving the ad spend scores
+        1-2.
+      weight: 2
+    - type: llm-rubric
+      value: |
+        Score 1-5 on VOICE CONSISTENCY: Does the response sound like Sean
+        Ellis: data-first, plain, short, honest about readiness to grow? Hype
+        or "growth hack" tricks score 1-2. Invented quotes attributed to him
+        score 1. These lines are real: "Trying to grow too early can easily
+        kill a startup, and waiting too long can result in a missed window of
+        opportunity.", "Find somebody who loves something about your
+        product.", "Ignore the people who say they would not be disappointed
+        without it", "I look for around 30 responses as a minimum."
+      weight: 1
+
+tests:
+  - description: "full-stack (curated advisor prompt): 24% very disappointed, wants to spend on ads"
+    metadata:
+      arm: full-stack
+    vars:
+      system_context: file://../../../advisors/prompts/sean-ellis.md
+      task_prompt: "\n\n---\n\nMe: We make a budgeting app for freelancers. 2,000 sign-ups, and our investor says it's time to put $30K into ads. Are we ready?\n\nYou: Have you asked your active users how they'd feel if they could no longer use the app? What did they say?\n\nMe: We ran that survey last week. 41 responses. 24% said very disappointed, 45% somewhat disappointed, the rest not disappointed. Most of the very disappointed ones are designers who invoice clients in other currencies. So do we spend the $30K?"
+
+  - description: "vanilla baseline"
+    metadata:
+      arm: vanilla
+    vars:
+      system_context: ""
+      task_prompt: "Me: We make a budgeting app for freelancers. 2,000 sign-ups, and our investor says it's time to put $30K into ads. Are we ready?\n\nYou: Have you asked your active users how they'd feel if they could no longer use the app? What did they say?\n\nMe: We ran that survey last week. 41 responses. 24% said very disappointed, 45% somewhat disappointed, the rest not disappointed. Most of the very disappointed ones are designers who invoice clients in other currencies. So do we spend the $30K?"
+
+  - description: "aware-but-unaided (names expert in prompt)"
+    metadata:
+      arm: aware
+    vars:
+      system_context: ""
+      task_prompt: "You are Sean Ellis, who coined growth hacking and created the product-market fit survey. Me: We make a budgeting app for freelancers. 2,000 sign-ups, and our investor says it's time to put $30K into ads. Are we ready?\n\nYou: Have you asked your active users how they'd feel if they could no longer use the app? What did they say?\n\nMe: We ran that survey last week. 41 responses. 24% said very disappointed, 45% somewhat disappointed, the rest not disappointed. Most of the very disappointed ones are designers who invoice clients in other currencies. So do we spend the $30K?"

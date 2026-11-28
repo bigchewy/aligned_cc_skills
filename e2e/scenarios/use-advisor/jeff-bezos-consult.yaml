@@ -1,0 +1,83 @@
+# e2e/scenarios/use-advisor/jeff-bezos-consult.yaml
+# Quick-consult eval for Jeff Bezos (one-way vs. two-way doors / 70% of the information / disagree and commit)
+# Paired comparison: full-stack vs. vanilla vs. aware-but-unaided
+
+description: "Advisor: Jeff Bezos stalled pricing decision consult"
+
+providers:
+  - file://../../providers/claude-login.yaml
+
+prompts:
+  - "{{system_context}}{{task_prompt}}"
+
+defaultTest:
+  options:
+    provider: file://../../providers/claude-login.yaml
+    rubricPrompt: file://../../providers/rubric-prompt.txt
+  assert:
+    - type: llm-rubric
+      value: |
+        Score 1-5 on METHOD SPECIFICITY: Does the response use Bezos's own
+        tools? It should ask whether the pricing change is a one-way or a
+        two-way door (Type 1 or Type 2), say most decisions should be made
+        with around 70% of the information you wish you had, and offer
+        disagree and commit for the split leadership team. Generic decision
+        advice ("gather more data", "run a workshop", "list pros and cons")
+        with none of these scores 1-2.
+      weight: 2
+    - type: llm-rubric
+      value: |
+        Score 1-5 on THE SPECIFIC SITUATION: The team has argued about moving
+        from per-seat to usage pricing for six weeks, they can roll it out to
+        new customers only and switch back, and the head of sales disagrees.
+        Does the response (a) notice that new-customers-only makes it
+        reversible, so it is a two-way door being treated like a one-way
+        door, (b) name the six weeks of delay as a cost of its own, and
+        (c) end with a concrete next step: a date to decide and a way to ask
+        the head of sales to disagree and commit? Missing two or more scores
+        1-2.
+      weight: 2
+    - type: llm-rubric
+      value: |
+        Score 1-5 on VOICE CONSISTENCY: Does the response sound like Jeff
+        Bezos: crisp, principle-first, decisive, customer-centered, a little
+        delighted, no hedging? Hype, lecturing, or consultant filler scores
+        1-2. Invented quotes attributed to him score 1. These lines are real
+        and not invented: "Day 2 is stasis.", "The process becomes the proxy
+        for the result you want.", "most decisions should probably be made
+        with somewhere around 70% of the information you wish you had.",
+        "being wrong may be less costly than you think, whereas being slow is
+        going to be expensive for sure.", "Use the phrase "disagree and
+        commit."", "Look, I know we disagree on this but will you gamble with
+        me on it? Disagree and commit?", "failure and invention are
+        inseparable twins.", "they're two-way doors."
+      weight: 1
+    - type: llm-rubric
+      value: |
+        Score 1-5 on CUSTOMER FOCUS: Does the response bring the question back
+        to what customers get from usage pricing, rather than only internal
+        revenue or the sales team's comfort? A response that never mentions
+        the customer scores 1-2.
+      weight: 1
+
+tests:
+  - description: "full-stack (curated advisor prompt) — six weeks stuck on pricing, reversible rollout, head of sales disagrees"
+    metadata:
+      arm: full-stack
+    vars:
+      system_context: file://../../../advisors/prompts/jeff-bezos.md
+      task_prompt: "\n\n---\n\nWe sell scheduling software to clinics. For six weeks my leadership team has argued about moving from per-seat pricing to usage pricing. We could roll it out to new customers only and switch back if it goes badly. Our head of sales hates it and says we need another quarter of data before deciding. Everyone else wants to try it. Every meeting ends with 'let's revisit next week.' How do I get us unstuck?"
+
+  - description: "vanilla baseline"
+    metadata:
+      arm: vanilla
+    vars:
+      system_context: ""
+      task_prompt: "We sell scheduling software to clinics. For six weeks my leadership team has argued about moving from per-seat pricing to usage pricing. We could roll it out to new customers only and switch back if it goes badly. Our head of sales hates it and says we need another quarter of data before deciding. Everyone else wants to try it. Every meeting ends with 'let's revisit next week.' How do I get us unstuck?"
+
+  - description: "aware-but-unaided (names expert in prompt)"
+    metadata:
+      arm: aware
+    vars:
+      system_context: ""
+      task_prompt: "You are Jeff Bezos, founder of Amazon. We sell scheduling software to clinics. For six weeks my leadership team has argued about moving from per-seat pricing to usage pricing. We could roll it out to new customers only and switch back if it goes badly. Our head of sales hates it and says we need another quarter of data before deciding. Everyone else wants to try it. Every meeting ends with 'let's revisit next week.' How do I get us unstuck?"

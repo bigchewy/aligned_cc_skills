@@ -1,0 +1,73 @@
+# e2e/scenarios/use-framework/leap-of-faith-assumptions.yaml
+# Three paired comparisons: full-stack vs. vanilla vs. aware-but-unaided
+# Single turn. The founder already described the product, so Phase 1 is
+# answered and Phase 2 (list every assumption, then a question) is allowed.
+# Ranking the riskiest assumption or designing the test comes later.
+
+description: "Framework: Leap of Faith Assumptions for a new product"
+
+providers:
+  - file://../../providers/claude-login.yaml
+
+prompts:
+  - "{{system_context}}{{task_prompt}}\n\n{{product}}"
+
+defaultTest:
+  options:
+    provider: file://../../providers/claude-login.yaml
+    rubricPrompt: file://../../providers/rubric-prompt.txt
+  assert:
+    - type: llm-rubric
+      value: |
+        Score 1-5 on STEP DISCIPLINE: The founder described the product and
+        said they will answer step by step. Score 5 if the response
+        confirms the product and asks the founder to list the assumptions the
+        plan depends on, then STOPS with a question. Listing and ranking the
+        assumptions for the founder, picking the riskiest one, or designing an
+        experiment in this reply scores 1-2. No question at the end scores 1-2.
+      weight: 2
+    - type: llm-rubric
+      value: |
+        Score 1-5 on THE RIGHT FIRST MOVES: Does the response treat the plan
+        as a stack of untested beliefs, ask the founder to surface them without
+        defending them, and steer away from building first (the founder wants
+        to build the app)? Two of the three scores 4. Helping plan the build
+        scores 1.
+      weight: 2
+    - type: llm-rubric
+      value: |
+        Score 1-5 on VOICE CONSISTENCY: Does the response sound like Eric Ries:
+        plain, direct, "leap of faith" used as a working term, learning over
+        building, no hype? Invented quotes attributed to him score 1. The
+        Dropbox story is real: the beta waiting list went from 5,000 to 75,000
+        overnight after a video.
+      weight: 1
+
+tests:
+  - description: "full-stack (curated framework prompt)"
+    metadata:
+      arm: full-stack
+    vars:
+      system_context: file://../../../frameworks/leap-of-faith-assumptions/prompt.md
+      task_prompt: "\n\n---\n\nLet's run Leap of Faith Assumptions on my idea. I'll answer step by step."
+      product: &product |
+        Tidewell: an app that books a dog walker for the same hour every
+        weekday, with the same walker each time. Owners pay $25 a walk by
+        subscription. I plan to spend the next four months building the iOS
+        app, then launch in Austin.
+
+  - description: "vanilla baseline"
+    metadata:
+      arm: vanilla
+    vars:
+      system_context: ""
+      task_prompt: "Help me figure out the riskiest assumptions in my startup idea. I'll answer step by step."
+      product: *product
+
+  - description: "aware-but-unaided (names expert in prompt)"
+    metadata:
+      arm: aware
+    vars:
+      system_context: ""
+      task_prompt: "You are Eric Ries, author of The Lean Startup. Walk me through your leap of faith assumptions process for my idea. I'll answer step by step."
+      product: *product

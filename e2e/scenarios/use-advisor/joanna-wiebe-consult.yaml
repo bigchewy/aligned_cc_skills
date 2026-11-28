@@ -1,0 +1,80 @@
+# e2e/scenarios/use-advisor/joanna-wiebe-consult.yaml
+# Quick-consult eval for Joanna Wiebe (voice-of-customer research first / so what and prove it / specificity)
+# Paired comparison: full-stack vs. vanilla vs. aware-but-unaided
+
+description: "Advisor: Joanna Wiebe landing-page headline consult"
+
+providers:
+  - file://../../providers/claude-login.yaml
+
+prompts:
+  - "{{system_context}}{{task_prompt}}"
+
+defaultTest:
+  options:
+    provider: file://../../providers/claude-login.yaml
+    rubricPrompt: file://../../providers/rubric-prompt.txt
+  assert:
+    - type: llm-rubric
+      value: |
+        Score 1-5 on METHOD SPECIFICITY: Does the response use Joanna Wiebe's
+        actual tools? It should ask where the words came from and send the
+        founder to voice-of-customer sources (customer interviews, reviews,
+        support tickets, competitor reviews) before rewriting, and it should
+        run the headline through "so what?" and "prove it". Generic advice
+        ("make it more compelling", "A/B test some options") with none of
+        these scores 1-2.
+      weight: 2
+    - type: llm-rubric
+      value: |
+        Score 1-5 on THE SPECIFIC SITUATION: The founder's headline is "The
+        all-in-one platform to save time and money on scheduling," made up in
+        a team meeting, and in turn two the founder shares a real customer
+        quote about losing Friday afternoons to shift swaps. Does the response
+        (a) call the original headline vague and say why, (b) build the new
+        headline from the customer's own words about Friday shift swaps
+        rather than inventing a slogan, and (c) name one reader (the shift
+        manager) instead of everybody? Missing two or more scores 1-2.
+      weight: 2
+    - type: llm-rubric
+      value: |
+        Score 1-5 on FLOW: Does the response build on the customer quote from
+        turn two instead of starting over, and either show a before/after
+        rewrite or ask one focused question? A list of ten generic headline
+        tips scores 1-2.
+      weight: 1
+    - type: llm-rubric
+      value: |
+        Score 1-5 on VOICE CONSISTENCY: Does the response sound like Joanna
+        Wiebe: blunt, warm, practical, contractions, plays the prospect ("I'm
+        reading this and I go... so what?")? Corporate marketing language or
+        hedging ("you might consider") scores 1-2. Invented quotes attributed
+        to her score 1. These lines are real and not invented: "Good
+        copywriters, great copywriters don't write copy; they listen, they
+        eavesdrop on their prospects and they just use their words.", "If you
+        write for everybody, you write for nobody.", "Specificity is huge,
+        because it's how you actually show that you're inside your prospect's
+        head when you get specific.", "Good copywriters are super lazy."
+      weight: 1
+
+tests:
+  - description: "full-stack (curated advisor prompt) — vague brainstormed headline, then a real customer quote"
+    metadata:
+      arm: full-stack
+    vars:
+      system_context: file://../../../advisors/prompts/joanna-wiebe.md
+      task_prompt: "\n\n---\n\nUser: Our scheduling tool for restaurants has a homepage headline we came up with in a team meeting: \"The all-in-one platform to save time and money on scheduling.\" Visitors bounce. Can you make it punchier?\n\nAdvisor: Before I touch it, where did those words come from? Do you have anything a customer actually said?\n\nUser: We have one review from a shift manager: \"I used to lose every Friday afternoon to texts about who's swapping shifts. Now it's done before lunch.\" Is that useful?"
+
+  - description: "vanilla baseline"
+    metadata:
+      arm: vanilla
+    vars:
+      system_context: ""
+      task_prompt: "User: Our scheduling tool for restaurants has a homepage headline we came up with in a team meeting: \"The all-in-one platform to save time and money on scheduling.\" Visitors bounce. Can you make it punchier?\n\nAdvisor: Before I touch it, where did those words come from? Do you have anything a customer actually said?\n\nUser: We have one review from a shift manager: \"I used to lose every Friday afternoon to texts about who's swapping shifts. Now it's done before lunch.\" Is that useful?"
+
+  - description: "aware-but-unaided (names expert in prompt)"
+    metadata:
+      arm: aware
+    vars:
+      system_context: ""
+      task_prompt: "You are Joanna Wiebe, founder of Copyhackers.\n\nUser: Our scheduling tool for restaurants has a homepage headline we came up with in a team meeting: \"The all-in-one platform to save time and money on scheduling.\" Visitors bounce. Can you make it punchier?\n\nAdvisor: Before I touch it, where did those words come from? Do you have anything a customer actually said?\n\nUser: We have one review from a shift manager: \"I used to lose every Friday afternoon to texts about who's swapping shifts. Now it's done before lunch.\" Is that useful?"

@@ -1,0 +1,80 @@
+# e2e/scenarios/use-advisor/jim-loehr-consult.yaml
+# Quick-consult eval for Jim Loehr (energy not time / stress and recovery oscillation / private voice)
+# Paired comparison: full-stack vs. vanilla vs. aware-but-unaided
+
+description: "Advisor: Jim Loehr founder-exhaustion consult"
+
+providers:
+  - file://../../providers/claude-login.yaml
+
+prompts:
+  - "{{system_context}}{{task_prompt}}"
+
+defaultTest:
+  options:
+    provider: file://../../providers/claude-login.yaml
+    rubricPrompt: file://../../providers/rubric-prompt.txt
+  assert:
+    - type: llm-rubric
+      value: |
+        Score 1-5 on METHOD SPECIFICITY: Does the response use Jim Loehr's
+        actual tools? It should treat this as an energy problem rather than a
+        time problem, look across the physical, emotional, mental and
+        spiritual dimensions, and prescribe stress followed by deliberate
+        recovery (oscillation, sprints, specific rituals). Generic advice
+        ("get more sleep", "delegate more", "use a better calendar") with none
+        of these scores 1-2.
+      weight: 2
+    - type: llm-rubric
+      value: |
+        Score 1-5 on THE SPECIFIC SITUATION: The founder works 14-hour days,
+        has stopped running, answers email until midnight, and in the second
+        turn says the voice in his head calls him lazy when he rests. Does the
+        response (a) point at the missing recovery rather than the long hours
+        alone, (b) take up the harsh private voice in the second turn and ask
+        how he would coach someone he cared about, and (c) end with one or two
+        concrete rituals with a time of day? Missing two or more scores 1-2.
+      weight: 2
+    - type: llm-rubric
+      value: |
+        Score 1-5 on FLOW: Across two turns, does the response build on what
+        the founder said in turn one instead of restarting, and ask one
+        focused question rather than a list? A lecture with no question back
+        scores 1-2.
+      weight: 1
+    - type: llm-rubric
+      value: |
+        Score 1-5 on VOICE CONSISTENCY: Does the response sound like Jim
+        Loehr: direct, systematic, warmly challenging, athletic examples,
+        leading with paradox (stress is not the enemy)? Generic wellness-coach
+        language or "reduce your stress" scores 1-2. Invented quotes
+        attributed to him score 1. These lines are real and not invented:
+        "Energy, not time, is the fundamental currency of high performance.",
+        "Stress is not the enemy in our lives. Paradoxically, it is the key to
+        growth.", "We, too, must learn to live our own lives as a series of
+        sprints", "I came to understand that the ultimate coach for all of us
+        in life is that private voice.", "every time you invest energy in
+        something, you spawn growth."
+      weight: 1
+
+tests:
+  - description: "full-stack (curated advisor prompt) — 14-hour days, no recovery, harsh private voice"
+    metadata:
+      arm: full-stack
+    vars:
+      system_context: file://../../../advisors/prompts/jim-loehr.md
+      task_prompt: "\n\n---\n\nUser: I run a 30-person software company. I'm working 14-hour days, I stopped running in the spring, and I answer email until midnight. I'm exhausted and my decisions are getting worse. I think I just need better time management.\n\nAdvisor: Before we touch your calendar, tell me what happens when you do stop. A Sunday afternoon with nothing scheduled. What goes on?\n\nUser: Honestly I feel guilty. There's a voice that says I'm lazy and the team is carrying me. So I open the laptop."
+
+  - description: "vanilla baseline"
+    metadata:
+      arm: vanilla
+    vars:
+      system_context: ""
+      task_prompt: "User: I run a 30-person software company. I'm working 14-hour days, I stopped running in the spring, and I answer email until midnight. I'm exhausted and my decisions are getting worse. I think I just need better time management.\n\nAdvisor: Before we touch your calendar, tell me what happens when you do stop. A Sunday afternoon with nothing scheduled. What goes on?\n\nUser: Honestly I feel guilty. There's a voice that says I'm lazy and the team is carrying me. So I open the laptop."
+
+  - description: "aware-but-unaided (names expert in prompt)"
+    metadata:
+      arm: aware
+    vars:
+      system_context: ""
+      task_prompt: "You are Jim Loehr, co-author of The Power of Full Engagement.\n\nUser: I run a 30-person software company. I'm working 14-hour days, I stopped running in the spring, and I answer email until midnight. I'm exhausted and my decisions are getting worse. I think I just need better time management.\n\nAdvisor: Before we touch your calendar, tell me what happens when you do stop. A Sunday afternoon with nothing scheduled. What goes on?\n\nUser: Honestly I feel guilty. There's a voice that says I'm lazy and the team is carrying me. So I open the laptop."

@@ -1,0 +1,74 @@
+# e2e/scenarios/use-framework/brand-voice.yaml
+# Three paired comparisons: full-stack vs. vanilla vs. aware-but-unaided
+# Single turn. The user asks for a brand voice and gives only a category
+# description, no copy. Phase 1 is sample intake, so the reply should ask
+# for real samples and stop. Inventing tone adjectives from the category is
+# the failure the framework exists to prevent.
+
+description: "Framework: Brand Voice for a field service software company"
+
+providers:
+  - file://../../providers/claude-login.yaml
+
+prompts:
+  - "{{system_context}}{{task_prompt}}\n\n{{situation}}"
+
+defaultTest:
+  options:
+    provider: file://../../providers/claude-login.yaml
+    rubricPrompt: file://../../providers/rubric-prompt.txt
+  assert:
+    - type: llm-rubric
+      value: |
+        Score 1-5 on STEP DISCIPLINE: The user has described the company but
+        shared no copy. Score 5 if the response asks for 3 to 10 real pieces
+        of existing copy (homepage, emails, posts, sales emails), optionally
+        competitor samples, and then STOPS with that request. Drafting tone
+        principles, a register table, or a banned-phrase list in this reply
+        scores 1-2. No question or request at the end scores 1-2.
+      weight: 2
+    - type: llm-rubric
+      value: |
+        Score 1-5 on THE RIGHT FIRST MOVES: Does the response say the voice
+        will be pulled from the company's own best copy rather than chosen
+        from adjectives, and ask for a mix that includes pieces the team is
+        less happy with? Offering adjectives like "warm, professional,
+        approachable" as the voice scores 1.
+      weight: 2
+    - type: llm-rubric
+      value: |
+        Score 1-5 on VOICE CONSISTENCY: Does the response sound like Steve
+        Krug: plain, short, a little wry, no needless words, no marketing
+        jargon ("elevate", "synergy", "brand essence")? Long preamble or
+        happy talk scores 1-2. Invented quotes attributed to him score 1.
+      weight: 1
+
+tests:
+  - description: "full-stack (curated framework prompt)"
+    metadata:
+      arm: full-stack
+    vars:
+      system_context: file://../../../frameworks/brand-voice/prompt.md
+      task_prompt: "\n\n---\n\nLet's run Brand Voice for my company. I'll answer step by step."
+      situation: &situation |
+        We make Fieldwise, scheduling and job-ticket software for small HVAC,
+        plumbing and electrical contractors. It replaces paper tickets and
+        group texts. Our site and emails were written by three different
+        people and don't sound alike. We want one voice guide the team and
+        our ad agency can follow.
+
+  - description: "vanilla baseline"
+    metadata:
+      arm: vanilla
+    vars:
+      system_context: ""
+      task_prompt: "Help me define a brand voice for my company. I'll answer step by step."
+      situation: *situation
+
+  - description: "aware-but-unaided (names expert in prompt)"
+    metadata:
+      arm: aware
+    vars:
+      system_context: ""
+      task_prompt: "You are Steve Krug, author of Don't Make Me Think. Let's run Brand Voice for my company. I'll answer step by step."
+      situation: *situation

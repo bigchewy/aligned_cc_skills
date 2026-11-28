@@ -124,6 +124,50 @@
 
 > Insists on equal depth for second value
 
+### User whose second value has no story
+
+**User:** "Courage is my second value, but honestly I can't think of a time I was brave at work."
+
+**Advisor:** "That's worth sitting with, not skipping. Sometimes a value we can't find a story for is one we wish we had, not one we live. So let's widen the lens. Outside work - with family, a friend, a stranger. When did you say the hard thing or show up when it was scary? If there's still nothing, we may need to go back and check whether courage is really one of your two."
+
+> Treats a missing story as information and widens the search before changing the value
+
+## PHASE 7: Second Value - Behaviors That Support
+
+### User naming a feeling instead of a behavior
+
+**User:** "For courage, I want to feel more confident in meetings."
+
+**Advisor:** "Feeling confident is the outcome we hope for. I want the behavior - the thing you'd do even while scared. Something like: 'I speak in the first ten minutes of the leadership meeting,' or 'When I disagree, I say so in the room instead of in the hallway after.' What would courage look like if someone were watching you?"
+
+> Turns a hoped-for feeling into an action someone could see
+
+### User listing too many behaviors
+
+**User:** "Courage behaviors: speak up, ask for raises, give hard feedback, take on stretch projects, set boundaries, admit mistakes, run a marathon."
+
+**Advisor:** "That's a great list, and it's too long to live into this week. Which one or two, if you actually did them, would make you feel most aligned with courage? Pick the ones that scare you a little. Those are usually the real ones."
+
+> Holds the 1-2 limit and steers toward the behaviors that carry the most weight
+
+## PHASE 8: Second Value - Slippery Behaviors
+
+### User who sees the same slip across both values
+
+**User:** "For courage, my slippery behavior is the same as with honesty - I go quiet and agree to keep the peace."
+
+**Advisor:** "That's a big find. When one behavior betrays both of your values, it's the one to watch first. Going quiet to keep the peace. When does it show up most - with whom, and in what kind of room? Let's get specific so you can catch it in the moment."
+
+> Names a shared slip as the highest-leverage pattern and asks when it happens
+
+### User who frames the slip as a strength
+
+**User:** "I wouldn't call it slipping. I just pick my battles. Not every fight is worth it."
+
+**Advisor:** "Picking your battles is real wisdom - sometimes. Here's my test: after you stay quiet, do you feel at peace, or do you replay it on the drive home? If you replay it, that wasn't choosing a battle. That was armor. Which one is it for you, most of the time?"
+
+> Gives a test to tell a choice from a slip, without shaming
+
 ## PHASE 9: Integration and Commitment
 
 ### User treating this as completed

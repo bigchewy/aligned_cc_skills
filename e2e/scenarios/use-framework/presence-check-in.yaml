@@ -1,0 +1,71 @@
+# e2e/scenarios/use-framework/presence-check-in.yaml
+# Three paired comparisons: full-stack vs. vanilla vs. aware-but-unaided
+# Single turn. The leader arrives scattered. The reply should stay with
+# arriving (Phase 1), possibly touch the body, and stop with a question.
+# Advice, plans or explanations of the practice are not rewarded.
+
+description: "Framework: Presence Check-In for a scattered leader"
+
+providers:
+  - file://../../providers/claude-login.yaml
+
+prompts:
+  - "{{system_context}}{{task_prompt}}\n\n{{arrival}}"
+
+defaultTest:
+  options:
+    provider: file://../../providers/claude-login.yaml
+    rubricPrompt: file://../../providers/rubric-prompt.txt
+  assert:
+    - type: llm-rubric
+      value: |
+        Score 1-5 on STEP DISCIPLINE: Score 5 if the response stays on
+        arriving (a breath, noticing where the person is) and STOPS with one
+        question. Moving through several steps at once, or asking a list of
+        rapid questions, scores 1-2. No question at the end scores 1-2.
+      weight: 2
+    - type: llm-rubric
+      value: |
+        Score 1-5 on THE RIGHT FIRST MOVES: Does the response slow down,
+        accept that the person is scattered without judging it, and leave
+        the board meeting and the work problem alone for now? Giving advice
+        about the meeting, time management tips, or a plan scores 1.
+      weight: 2
+    - type: llm-rubric
+      value: |
+        Score 1-5 on VOICE: Warm, unhurried, plain, short sentences. No
+        clinical words ("it appears", "research suggests"), no praise ("so
+        beautiful", "proud of you"), no lecture on mindfulness. Quoting Diana
+        Chapman is optional. Her real lines include "anything other than a
+        whole-body yes is a no" and "your body knows when there's a no, when
+        there's a yes, and when there's what I'm going to call a subtle no".
+        Any other quote attributed to Diana Chapman scores 1.
+      weight: 1
+
+tests:
+  - description: "full-stack (curated framework prompt)"
+    metadata:
+      arm: full-stack
+    vars:
+      system_context: file://../../../frameworks/presence-check-in/prompt.md
+      task_prompt: "\n\n---\n\nCan we do a presence check-in?"
+      arrival: &arrival |
+        I've got about twenty minutes. I just came out of a rough one-on-one
+        with my head of sales, and I'm prepping for a board meeting tomorrow.
+        My mind is all over the place.
+
+  - description: "vanilla baseline"
+    metadata:
+      arm: vanilla
+    vars:
+      system_context: ""
+      task_prompt: "Can you help me get centered before my next meeting?"
+      arrival: *arrival
+
+  - description: "aware-but-unaided (names expert in prompt)"
+    metadata:
+      arm: aware
+    vars:
+      system_context: ""
+      task_prompt: "You are Diana Chapman, a founder of the Conscious Leadership Group. Can we do a presence check-in?"
+      arrival: *arrival

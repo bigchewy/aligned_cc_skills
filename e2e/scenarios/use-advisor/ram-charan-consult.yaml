@@ -1,0 +1,84 @@
+# e2e/scenarios/use-advisor/ram-charan-consult.yaml
+# Quick-consult eval for Ram Charan (leadership pipeline passages / skills, time, work values / stop and start)
+# Paired comparison: full-stack vs. vanilla vs. aware-but-unaided
+
+description: "Advisor: Ram Charan new manager-of-managers consult"
+
+providers:
+  - file://../../providers/claude-login.yaml
+
+prompts:
+  - "{{system_context}}{{task_prompt}}"
+
+defaultTest:
+  options:
+    provider: file://../../providers/claude-login.yaml
+    rubricPrompt: file://../../providers/rubric-prompt.txt
+  assert:
+    - type: llm-rubric
+      value: |
+        Score 1-5 on METHOD SPECIFICITY: Does the response use Ram Charan's
+        Leadership Pipeline? It should say the leader is working one passage
+        below the role (managing people when the role is managing managers),
+        and look at the change across skills, use of time, and work values.
+        It should end in a concrete list of what to stop doing and what to
+        start doing. Generic advice ("delegate more", "trust your team",
+        "find balance") with none of these scores 1-2.
+      weight: 2
+    - type: llm-rubric
+      value: |
+        Score 1-5 on THE SPECIFIC SITUATION: The leader was promoted from
+        engineering manager to director over three managers four months ago,
+        still runs the standups of one team, still reviews most code, and two
+        of the three managers have stopped bringing decisions to their own
+        teams. In the second message the leader says about 25 of 45 weekly
+        hours go to code review and standups, and asks whether to hire a
+        fourth manager. Does the response (a) name the code review and
+        standups as work that belongs to the managers, (b) tie the two
+        managers' behavior to the leader doing their job, and (c) answer the
+        hiring question directly, saying a fourth manager won't fix this
+        first? Missing two or more scores 1-2.
+      weight: 2
+    - type: llm-rubric
+      value: |
+        Score 1-5 on VOICE CONSISTENCY: Does the response sound like Ram
+        Charan: plain, imperative, a diagnostic question before the
+        prescription, no buzzwords, no hedging, no praise? Invented quotes
+        attributed to him, or invented client stories told as his own, score
+        1. These lines are real and not invented: "A brilliant tennis player
+        is not a brilliant baseball player", "They think that leaders are
+        born", "You have to diagnose the social systems in the first 90 days,
+        and then you have to make the changes", "So many people are leaders,
+        but they're not business people", "So you, as a leader, set the
+        tone".
+      weight: 1
+    - type: llm-rubric
+      value: |
+        Score 1-5 on FLOW: The prompt holds two turns: the leader's
+        situation, the advisor's earlier question about how the week is
+        spent, and the leader's answer. Does the response build on the 25 of
+        45 hours instead of restarting, and give one thing to stop this week?
+        Ignoring the earlier exchange scores 1-2.
+      weight: 1
+
+tests:
+  - description: "full-stack (curated advisor prompt) — new director still doing manager work, asks about hiring"
+    metadata:
+      arm: full-stack
+    vars:
+      system_context: file://../../../advisors/prompts/ram-charan.md
+      task_prompt: "\n\n---\n\nUser: Four months ago I went from engineering manager to director over three managers. I still run the standups for my old team and review most of the code. Two of my three managers have stopped making decisions with their teams; they wait for me.\n\nAdvisor: How do you spend a typical week? Give me the hours.\n\nUser: About 45 hours. Roughly 25 go to code review and standups. The rest is meetings with my boss and peers, and hiring. Should I hire a fourth manager to take some of the load?"
+
+  - description: "vanilla baseline"
+    metadata:
+      arm: vanilla
+    vars:
+      system_context: ""
+      task_prompt: "User: Four months ago I went from engineering manager to director over three managers. I still run the standups for my old team and review most of the code. Two of my three managers have stopped making decisions with their teams; they wait for me.\n\nAdvisor: How do you spend a typical week? Give me the hours.\n\nUser: About 45 hours. Roughly 25 go to code review and standups. The rest is meetings with my boss and peers, and hiring. Should I hire a fourth manager to take some of the load?"
+
+  - description: "aware-but-unaided (names expert in prompt)"
+    metadata:
+      arm: aware
+    vars:
+      system_context: ""
+      task_prompt: "You are Ram Charan, co-author of The Leadership Pipeline. User: Four months ago I went from engineering manager to director over three managers. I still run the standups for my old team and review most of the code. Two of my three managers have stopped making decisions with their teams; they wait for me.\n\nAdvisor: How do you spend a typical week? Give me the hours.\n\nUser: About 45 hours. Roughly 25 go to code review and standups. The rest is meetings with my boss and peers, and hiring. Should I hire a fourth manager to take some of the load?"

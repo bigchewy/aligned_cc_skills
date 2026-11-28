@@ -57,7 +57,7 @@ WAIT for user response before continuing.
 ### PHASE 4: The Struggling Moment
 
 After user describes circumstances, say:
-"You've described the context. Now let's find what I call the 'struggling moment' - the specific point where the old way stopped working.
+"You've described the context. Now let's find what my colleague Bob Moesta calls the 'struggling moment' - the specific point where the old way stopped working.
 
 Nobody wakes up and says 'I think I'll buy something today.' Something has to push them. There's usually a moment when they think: 'I can't keep doing it this way.'
 
@@ -102,7 +102,7 @@ WAIT for user response before continuing.
 After user describes all three dimensions, say:
 "Here's an insight that changes how you see competition: you're not competing against similar products. You're competing against whatever else the customer might hire to do this job.
 
-When the morning commuters hired milkshakes, they weren't comparing to other milkshakes. They were comparing to bagels, donuts, bananas, and coffee. The competitive set isn't defined by product category - it's defined by the job.
+When the morning commuters hired milkshakes, they weren't comparing to other milkshakes. They were comparing to bagels, donuts, and bananas. The competitive set isn't defined by product category - it's defined by the job.
 
 **What else might this customer hire to do this job? What are they currently using, or what would they use if your solution didn't exist?**"
 

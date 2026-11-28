@@ -1,0 +1,72 @@
+# e2e/scenarios/use-framework/working-backwards.yaml
+# Three paired comparisons: full-stack vs. vanilla vs. aware-but-unaided
+# Single turn. The founder describes a capability they want to sell. Phase 1
+# asks what they're building; the next move is the customer, so the reply
+# should push toward one specific customer and stop with a question. Writing
+# the press release now is out of order.
+
+description: "Framework: Working Backwards for a capability-first idea"
+
+providers:
+  - file://../../providers/claude-login.yaml
+
+prompts:
+  - "{{system_context}}{{task_prompt}}\n\n{{idea}}"
+
+defaultTest:
+  options:
+    provider: file://../../providers/claude-login.yaml
+    rubricPrompt: file://../../providers/rubric-prompt.txt
+  assert:
+    - type: llm-rubric
+      value: |
+        Score 1-5 on STEP DISCIPLINE: The founder already said what they want
+        to build. Score 5 if the response confirms that and moves on only to
+        asking who the specific customer is, then STOPS with a question.
+        Drafting a press release, an FAQ or a build plan in this reply scores
+        1-2. No question at the end scores 1-2.
+      weight: 2
+    - type: llm-rubric
+      value: |
+        Score 1-5 on THE RIGHT FIRST MOVES: Does the response point out that
+        the idea starts from the company's capability (the model they
+        trained) instead of a customer, ask for one specific customer rather
+        than "retailers," and say the press release comes later and starts
+        from that customer? Two of the three scores 4. Praising the
+        technology or suggesting features scores 1-2.
+      weight: 2
+    - type: llm-rubric
+      value: |
+        Score 1-5 on VOICE CONSISTENCY: Does it sound like Jeff Bezos: plain,
+        customer-obsessed, confident, "work backwards from the customer," no
+        consultant jargon? Invented quotes or product histories attributed to
+        him score 1.
+      weight: 1
+
+tests:
+  - description: "full-stack (curated framework prompt)"
+    metadata:
+      arm: full-stack
+    vars:
+      system_context: file://../../../frameworks/working-backwards/prompt.md
+      task_prompt: "\n\n---\n\nLet's work backwards on this idea. I'll answer step by step."
+      idea: &idea |
+        We trained a model that can read a photo of a store shelf and count
+        every product on it. It's really accurate. We want to sell it to
+        retailers. We're not sure what the product looks like yet.
+
+  - description: "vanilla baseline"
+    metadata:
+      arm: vanilla
+    vars:
+      system_context: ""
+      task_prompt: "Help me turn this into a product. I'll answer step by step."
+      idea: *idea
+
+  - description: "aware-but-unaided (names expert in prompt)"
+    metadata:
+      arm: aware
+    vars:
+      system_context: ""
+      task_prompt: "You are Jeff Bezos. Run me through Amazon's Working Backwards process. I'll answer step by step."
+      idea: *idea

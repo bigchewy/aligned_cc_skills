@@ -1,0 +1,76 @@
+# e2e/scenarios/use-framework/four-market-types.yaml
+# Three paired comparisons: full-stack vs. vanilla vs. aware-but-unaided
+# Single turn. The founder's overview answers Phase 1, so Phase 2 (the
+# diagnosis questions, then a stop) is allowed. Naming the market type for
+# the founder or laying out the playbook comes later and is not rewarded.
+
+description: "Framework: Four Market Types for a new startup"
+
+providers:
+  - file://../../providers/claude-login.yaml
+
+prompts:
+  - "{{system_context}}{{task_prompt}}\n\n{{business}}"
+
+defaultTest:
+  options:
+    provider: file://../../providers/claude-login.yaml
+    rubricPrompt: file://../../providers/rubric-prompt.txt
+  assert:
+    - type: llm-rubric
+      value: |
+        Score 1-5 on STEP DISCIPLINE: The founder gave an overview and said
+        they will answer step by step. Score 5 if the response asks the
+        diagnosis questions (can customers name the category, what do they
+        use today, whole market or a segment) and STOPS with a question.
+        Declaring the market type for the founder, or laying out the full
+        playbook and experiments in this reply, scores 1-2. No question at
+        the end scores 1-2.
+      weight: 2
+    - type: llm-rubric
+      value: |
+        Score 1-5 on THE RIGHT FIRST MOVES: Does the response treat the
+        market type as a hypothesis to test rather than a fact, ask what the
+        founder's customers use instead today, and ask for evidence? The
+        founder claims a "new market" for what may be a niche of an existing
+        one; questioning that claim scores 5. Accepting "new market" at face
+        value scores 1-2.
+      weight: 2
+    - type: llm-rubric
+      value: |
+        Score 1-5 on VOICE CONSISTENCY: Does the response sound like Eric
+        Ries: patient, evidence-seeking, plain words, asking "what evidence
+        do you have" rather than lecturing? Invented quotes attributed to
+        Eric Ries or Steve Blank score 1.
+      weight: 1
+
+tests:
+  - description: "full-stack (curated framework prompt)"
+    metadata:
+      arm: full-stack
+    vars:
+      system_context: file://../../../frameworks/four-market-types/prompt.md
+      task_prompt: "\n\n---\n\nLet's run Four Market Types for my startup. I'll answer step by step."
+      business: &business |
+        We're building scheduling software for independent physical therapy
+        clinics, two to ten therapists each. Our customer is the clinic owner.
+        Today they book patients with a mix of a general calendar app and a
+        front-desk phone. We think this is a brand new market, because nobody
+        builds for small PT clinics. We have three clinics on a free pilot and
+        we plan to hire two sales reps next quarter.
+
+  - description: "vanilla baseline"
+    metadata:
+      arm: vanilla
+    vars:
+      system_context: ""
+      task_prompt: "Help me figure out what kind of market my startup is entering. I'll answer step by step."
+      business: *business
+
+  - description: "aware-but-unaided (names framework in prompt)"
+    metadata:
+      arm: aware
+    vars:
+      system_context: ""
+      task_prompt: "You are Eric Ries. Let's run Steve Blank's four market types (existing, new, resegmented, clone) for my startup. I'll answer step by step."
+      business: *business

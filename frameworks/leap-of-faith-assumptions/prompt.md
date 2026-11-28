@@ -20,7 +20,7 @@ Start by saying:
 
 When Drew Houston wanted to validate Dropbox, the conventional wisdom said: build a prototype. But file syncing is technically complex - it would take months to build something functional.
 
-So instead, he made a video. Just a video demonstrating what the product would do. He posted it to Hacker News. The waiting list went from 5,000 to 75,000 overnight.
+So instead, he made a video. Just a video demonstrating what the product would do. He aimed it at the early adopters on Digg. The waiting list went from 5,000 to 75,000 overnight.
 
 What did he learn? He learned that people wanted this. He tested his leap of faith assumption - that customers would desire a product that made file syncing simple - without building the actual product.
 

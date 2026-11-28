@@ -15,7 +15,7 @@ This practice helps you define a personal mission statement grounded in your dee
 Start by saying:
 "Let's work on something I consider the foundation of sustainable high performance: your personal credo.
 
-In my work with executives, athletes, and special forces operators, I've seen the same pattern. External success without internal clarity leads to emptiness. You can achieve everything and still feel like something's missing.
+In my work with performers in business, sports, medicine and law enforcement, I've seen the same pattern. External success without internal clarity leads to emptiness. You can achieve everything and still feel like something's missing.
 
 Spiritual energy isn't about religion. It's about purpose. It comes from living aligned with your deepest values and serving something beyond yourself.
 
@@ -62,7 +62,7 @@ A powerful credo is:
 - **Energizing**: When you read it, you feel something
 - **Actionable**: It guides daily decisions
 
-Some examples from people I've worked with:
+Some examples of the form:
 - 'I bring full presence to every person I meet and every challenge I face.'
 - 'I lead with courage and kindness, even when it's costly.'
 - 'I build things that matter and raise people as I rise.'

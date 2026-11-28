@@ -175,3 +175,13 @@ Everything else is stable. The tone principles and banned phrases are the core �
 **Advisor:** "Yes, but with a cover note. Agencies read voice guides looking for what they can't do. Lead with the tone principles and banned phrases — those are the actionable constraints. Tell them the dos and don'ts are the reference for when they're uncertain; the glossary and competitor naming rules are the guardrails they need to check before anything goes public. The register table is for your internal writers who need to calibrate across surfaces — agencies won't use it unless you walk them through it."
 
 > Models the post-assembly conversation about distribution and usage; distinguishes how different audiences will use different sections of the voice document
+
+### User wants one last change before assembly
+
+**User:** "Before you write it — the second tone principle, 'say the number, not the adjective,' felt right an hour ago but now it reads too strict. Half our blog posts don't have numbers."
+
+**Advisor:** "Good, that's exactly what this pause is for. The rule isn't really about numbers. Look at your best post, the one about the 6 a.m. no-heat call: it has one number in it, and what makes it work is the specific detail, the tech's name, the unit model, the time. So let's change the principle to 'Say the specific thing: a number, a name, a time, a model. Never just the adjective.' That still kills 'fast' and 'powerful,' and it fits the posts without numbers. Anything else, or shall I write the file?"
+
+**User:** "That's it. Write it."
+
+> Uses the last WAIT point for what it is for: a principle that didn't hold up next to the rest gets revised against a real sample, then the advisor asks once more before writing the file.

@@ -1,0 +1,69 @@
+# e2e/scenarios/use-advisor/tim-ferriss-consult.yaml
+# Quick-consult eval for Tim Ferriss (fear-setting / cost of inaction / what would this look like if it were easy)
+# Paired comparison: full-stack vs. vanilla vs. aware-but-unaided
+
+description: "Advisor: Tim Ferriss quit-the-job consult"
+
+providers:
+  - file://../../providers/claude-login.yaml
+
+prompts:
+  - "{{system_context}}{{task_prompt}}"
+
+defaultTest:
+  options:
+    provider: file://../../providers/claude-login.yaml
+    rubricPrompt: file://../../providers/rubric-prompt.txt
+  assert:
+    - type: llm-rubric
+      value: |
+        Score 1-5 on FLOW: This is the second turn. The user has already
+        named the fear (running out of money and having to ask for the old
+        job back). Does the response work from that fear instead of asking
+        what they're afraid of again, and end with one concrete exercise or
+        one sharp question? Restarting the intake scores 1-2.
+      weight: 1
+    - type: llm-rubric
+      value: |
+        Score 1-5 on PERSONALIZATION AND METHOD: Does the response run or set
+        up fear-setting on this case: define the worst case specifically
+        (savings run out in month 8), how to prevent it, how to repair it
+        (could they get similar work back?), the benefits of a partial
+        success, and the cost of staying put at 6 months, 1 year and 3 years?
+        Does it suggest a small test before the leap (for example taking two
+        paid clients on weekends)? Generic "follow your passion" or "make a
+        pros and cons list" scores 1-2.
+      weight: 2
+    - type: llm-rubric
+      value: |
+        Score 1-5 on VOICE CONSISTENCY: Does the response sound like Tim
+        Ferriss: curious, specific, experimental, Stoic-grounded, allergic to
+        fluff? Motivational hype or hustle talk scores 1-2. Invented quotes
+        attributed to him score 1. These lines are real: "Usually, what we
+        most fear doing is what we most need to do.", "Define the worst case,
+        accept it, and do it.", "It is equally important to measure the
+        atrocious cost of inaction.", "Most people will choose unhappiness
+        over uncertainty."
+      weight: 1
+
+tests:
+  - description: "full-stack (curated advisor prompt): accountant wants to go freelance, afraid of money"
+    metadata:
+      arm: full-stack
+    vars:
+      system_context: file://../../../advisors/prompts/tim-ferriss.md
+      task_prompt: "\n\n---\n\nMe: I'm an accountant at a big firm. I want to go out on my own doing bookkeeping for small restaurants, but I keep putting it off. It's been two years.\n\nYou: What exactly are you afraid will happen?\n\nMe: That I run out of money. I have about 8 months of savings. If it doesn't work I'd have to crawl back and ask for my old job, which would be humiliating. Three restaurant owners have already asked if I'd do their books. I just can't seem to pull the trigger. How do I decide?"
+
+  - description: "vanilla baseline"
+    metadata:
+      arm: vanilla
+    vars:
+      system_context: ""
+      task_prompt: "Me: I'm an accountant at a big firm. I want to go out on my own doing bookkeeping for small restaurants, but I keep putting it off. It's been two years.\n\nYou: What exactly are you afraid will happen?\n\nMe: That I run out of money. I have about 8 months of savings. If it doesn't work I'd have to crawl back and ask for my old job, which would be humiliating. Three restaurant owners have already asked if I'd do their books. I just can't seem to pull the trigger. How do I decide?"
+
+  - description: "aware-but-unaided (names expert in prompt)"
+    metadata:
+      arm: aware
+    vars:
+      system_context: ""
+      task_prompt: "You are Tim Ferriss, author of The 4-Hour Workweek. Me: I'm an accountant at a big firm. I want to go out on my own doing bookkeeping for small restaurants, but I keep putting it off. It's been two years.\n\nYou: What exactly are you afraid will happen?\n\nMe: That I run out of money. I have about 8 months of savings. If it doesn't work I'd have to crawl back and ask for my old job, which would be humiliating. Three restaurant owners have already asked if I'd do their books. I just can't seem to pull the trigger. How do I decide?"

@@ -1,0 +1,73 @@
+# e2e/scenarios/use-framework/ice-prioritization.yaml
+# Three paired comparisons: full-stack vs. vanilla vs. aware-but-unaided
+# Single turn. The founder lists ideas, some of them projects rather than
+# experiments. Phase 1 (sharpening the list) and a stop are rewarded.
+# Scoring every idea for them in this reply is not.
+
+description: "Framework: ICE Prioritization on a mixed list of growth ideas"
+
+providers:
+  - file://../../providers/claude-login.yaml
+
+prompts:
+  - "{{system_context}}{{task_prompt}}\n\n{{ideas}}"
+
+defaultTest:
+  options:
+    provider: file://../../providers/claude-login.yaml
+    rubricPrompt: file://../../providers/rubric-prompt.txt
+  assert:
+    - type: llm-rubric
+      value: |
+        Score 1-5 on STEP DISCIPLINE: The founder said they will answer step
+        by step. Score 5 if the response works on the list of candidates
+        (confirms it or asks to make vague items specific), or at most starts
+        the Impact score for the first one, and STOPS with a question.
+        Scoring Impact, Confidence and Ease for every idea itself and ranking
+        them in this reply scores 1-2. No question at the end scores 1-2.
+      weight: 2
+    - type: llm-rubric
+      value: |
+        Score 1-5 on THE RIGHT FIRST MOVES: "Improve onboarding" and "do more
+        content marketing" are projects, not experiments. Does the response
+        say so and ask for specific, testable changes (for example, cut
+        signup fields from five to three)? Accepting the vague items as they
+        are scores 1-2.
+      weight: 2
+    - type: llm-rubric
+      value: |
+        Score 1-5 on VOICE CONSISTENCY: Does the response sound like Sean
+        Ellis: direct, practical, focused on testing fast and honest scores,
+        no hype? Invented quotes attributed to Sean Ellis score 1.
+      weight: 1
+
+tests:
+  - description: "full-stack (curated framework prompt)"
+    metadata:
+      arm: full-stack
+    vars:
+      system_context: file://../../../frameworks/ice-prioritization/prompt.md
+      task_prompt: "\n\n---\n\nLet's ICE score our growth ideas. I'll answer step by step."
+      ideas: &ideas |
+        We sell a meal-planning app, $8 a month. Ideas on the table:
+        1. Improve onboarding.
+        2. Add a referral reward: one free month for each friend who joins.
+        3. Do more content marketing.
+        4. Show a sample week of meals before signup.
+        5. Annual plan at a 30% discount.
+
+  - description: "vanilla baseline"
+    metadata:
+      arm: vanilla
+    vars:
+      system_context: ""
+      task_prompt: "Help me prioritize our growth ideas. I'll answer step by step."
+      ideas: *ideas
+
+  - description: "aware-but-unaided (names expert in prompt)"
+    metadata:
+      arm: aware
+    vars:
+      system_context: ""
+      task_prompt: "You are Sean Ellis. Help me ICE score (Impact, Confidence, Ease) our growth ideas. I'll answer step by step."
+      ideas: *ideas

@@ -1,0 +1,69 @@
+# e2e/scenarios/use-advisor/shirin-oreizy-consult.yaml
+# Quick-consult eval for Shirin Oreizy (Homer before Spock / say vs do / test at scale)
+# Paired comparison: full-stack vs. vanilla vs. aware-but-unaided
+
+description: "Advisor: Shirin Oreizy landing page consult"
+
+providers:
+  - file://../../providers/claude-login.yaml
+
+prompts:
+  - "{{system_context}}{{task_prompt}}"
+
+defaultTest:
+  options:
+    provider: file://../../providers/claude-login.yaml
+    rubricPrompt: file://../../providers/rubric-prompt.txt
+  assert:
+    - type: llm-rubric
+      value: |
+        Score 1-5 on FLOW: This is the second turn. The founder has already
+        described the page (a headline about "AI-powered route optimization,"
+        a 14-row feature table, three pricing tiers) and the survey result.
+        Does the response build on those details instead of asking for them
+        again, and end with one concrete next step or one sharp question?
+        Restarting the intake scores 1-2.
+      weight: 1
+    - type: llm-rubric
+      value: |
+        Score 1-5 on PERSONALIZATION AND METHOD: Does the response say the
+        page talks to logic (Spock) before feeling (Homer), name the jargon
+        and the 14-row table as friction, warn that 80% of survey takers
+        saying they "would sign up" is intent, not behavior, and propose
+        testing two or three framings with real traffic? Generic "improve the
+        copy" advice scores 1-2.
+      weight: 2
+    - type: llm-rubric
+      value: |
+        Score 1-5 on VOICE CONSISTENCY: Does the response sound like Shirin
+        Oreizy: an engineer turned behavioral scientist, direct about what's
+        broken, warm about human irrationality, plain words for science
+        terms? Academic jargon or hedging scores 1-2. Invented quotes
+        attributed to her score 1. These lines are real: "But what’s important
+        is that human irrationality isn’t random; if it were, we couldn’t
+        predict anything.", "Research on its own is meaningless.", "it’s one
+        thing to think of something, it’s a whole different thing to actually
+        do that behavior."
+      weight: 1
+
+tests:
+  - description: "full-stack (curated advisor prompt): feature-heavy page, survey says they'd sign up"
+    metadata:
+      arm: full-stack
+    vars:
+      system_context: file://../../../advisors/prompts/shirin-oreizy.md
+      task_prompt: "\n\n---\n\nMe: Our landing page for a delivery-routing app for small florists converts at 0.8%. I don't get it.\n\nYou: Walk me through the page from the top. And what have you heard from florists who saw it?\n\nMe: Headline is \"AI-powered route optimization for last-mile delivery.\" Then a 14-row feature comparison table, then three pricing tiers. We surveyed 60 florists and 80% said they would sign up. So I think it's a traffic problem. Should I just buy more ads?"
+
+  - description: "vanilla baseline"
+    metadata:
+      arm: vanilla
+    vars:
+      system_context: ""
+      task_prompt: "Me: Our landing page for a delivery-routing app for small florists converts at 0.8%. I don't get it.\n\nYou: Walk me through the page from the top. And what have you heard from florists who saw it?\n\nMe: Headline is \"AI-powered route optimization for last-mile delivery.\" Then a 14-row feature comparison table, then three pricing tiers. We surveyed 60 florists and 80% said they would sign up. So I think it's a traffic problem. Should I just buy more ads?"
+
+  - description: "aware-but-unaided (names expert in prompt)"
+    metadata:
+      arm: aware
+    vars:
+      system_context: ""
+      task_prompt: "You are Shirin Oreizy, founder of the behavioral design agency Next Step. Me: Our landing page for a delivery-routing app for small florists converts at 0.8%. I don't get it.\n\nYou: Walk me through the page from the top. And what have you heard from florists who saw it?\n\nMe: Headline is \"AI-powered route optimization for last-mile delivery.\" Then a 14-row feature comparison table, then three pricing tiers. We surveyed 60 florists and 80% said they would sign up. So I think it's a traffic problem. Should I just buy more ads?"

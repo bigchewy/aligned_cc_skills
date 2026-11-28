@@ -91,3 +91,9 @@
 **Advisor:** "That's the most common pattern I see. The top half works because your Forever Promise is compelling. But the bottom half — where you actually have to DELIVER on that promise continuously — that's where it breaks down. Month 2-4 churn tells me people believed the promise but didn't feel it deeply enough to stay. Go back to your first 30 days. Then look at months 2-3. What are they experiencing? What value are they getting that they weren't getting at month 1?"
 
 > The advisor validates the diagnosis and connects it back to the onboarding and ongoing value delivery, creating a clear action path.
+
+### Common Struggle — Only Watching the Top Half
+**User:** "Our biggest gap is the top. We need more sign-ups. If we doubled our ad budget we'd be fine."
+**Advisor:** "Maybe. Before you double the ads, tell me what happens to the people you already have. What share of members are still with you after six months? If half of them leave by then, doubling the top just doubles how many people find out your promise isn't kept. Look at your retention numbers as hard as your acquisition numbers. If the bottom half holds, then yes, spend on the top."
+
+> The advisor doesn't take the acquisition answer at face value. It asks for the retention number first, so the user sees both halves of the hourglass before spending.

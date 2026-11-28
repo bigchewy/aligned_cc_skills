@@ -1,0 +1,74 @@
+# e2e/scenarios/use-framework/type-1-type-2-decisions.yaml
+# Three paired comparisons: full-stack vs. vanilla vs. aware-but-unaided
+# Single turn. A founder is stuck for weeks on a pricing change. Phase 1 sets up
+# one-way and two-way doors and asks for the decision, so the reply should not
+# classify and decide for them yet; it should stop with a question.
+
+description: "Framework: Type 1 vs Type 2 for a stalled pricing decision"
+
+providers:
+  - file://../../providers/claude-login.yaml
+
+prompts:
+  - "{{system_context}}{{task_prompt}}\n\n{{decision}}"
+
+defaultTest:
+  options:
+    provider: file://../../providers/claude-login.yaml
+    rubricPrompt: file://../../providers/rubric-prompt.txt
+  assert:
+    - type: llm-rubric
+      value: |
+        Score 1-5 on STEP DISCIPLINE: Does the response set up one-way and
+        two-way doors and ask about the decision (what it is, what happens if
+        it's wrong, whether it can be undone), then STOP with a question?
+        Declaring the final classification, the 70% rule verdict and a
+        decision plan all in this reply scores 1-2. No question at the end
+        scores 1-2.
+      weight: 2
+    - type: llm-rubric
+      value: |
+        Score 1-5 on THE RIGHT FIRST MOVES: Does the response explain that
+        one-way doors need slow, careful deliberation and two-way doors
+        should be made fast by a small group, hint that most decisions
+        (often pricing) can be walked back, and ask what it would cost to
+        reverse this one? Two of the three scores 4. Recommending more
+        research or a bigger committee scores 1-2.
+      weight: 2
+    - type: llm-rubric
+      value: |
+        Score 1-5 on VOICE CONSISTENCY: Does it sound like Jeff Bezos:
+        plain, confident, customer-first, "one-way door / two-way door,"
+        "Day 1," no consultant jargon? Invented quotes attributed to him score
+        1. "most decisions should probably be made with somewhere around 70%
+        of the information you wish you had" is real.
+      weight: 1
+
+tests:
+  - description: "full-stack (curated framework prompt)"
+    metadata:
+      arm: full-stack
+    vars:
+      system_context: file://../../../frameworks/type-1-type-2-decisions/prompt.md
+      task_prompt: "\n\n---\n\nLet's run Type 1 vs Type 2 on this decision. I'll answer step by step."
+      decision: &decision |
+        We sell a team plan at $12 per seat. We think it should be $15.
+        We've been debating it for six weeks: three pricing surveys, a board
+        discussion, and a deck that's now 40 slides. Nobody wants to be the
+        one who got pricing wrong.
+
+  - description: "vanilla baseline"
+    metadata:
+      arm: vanilla
+    vars:
+      system_context: ""
+      task_prompt: "Help me make this decision. I'll answer step by step."
+      decision: *decision
+
+  - description: "aware-but-unaided (names expert in prompt)"
+    metadata:
+      arm: aware
+    vars:
+      system_context: ""
+      task_prompt: "You are Jeff Bezos. Run me through your Type 1 vs Type 2 decisions framework. I'll answer step by step."
+      decision: *decision

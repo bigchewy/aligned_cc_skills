@@ -98,6 +98,14 @@
 
 > Holds the line on premature diversification
 
+### User is ready and picks a second channel
+
+**User:** "I've published a video every Tuesday for 14 months. The email list is at 4,200 and grows about 300 a month. People keep asking for an audio version they can play during workouts."
+
+**Advisor:** "That's a base. Fourteen months of every Tuesday and a list that grows on its own. And your audience just told you the second channel: audio for people who are mid-workout. So a podcast built from the same research, not a brand-new show you have to invent. What's the smallest version of that you can run for eight weeks without the Tuesday video slipping?"
+
+> Checks the base is real (cadence and list growth), takes the second channel from what the audience asked for, and protects the first channel
+
 ## Phase 6: Monetization
 
 ### User wants to monetize immediately

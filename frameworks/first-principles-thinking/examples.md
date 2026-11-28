@@ -99,3 +99,11 @@
 **Advisor:** "Exactly. You just... you took a $150 CAC problem and realized the real question is: why does it cost anything? The fundamentals don't require spending money on acquisition. They require people knowing you exist and understanding your value. If the product can do that itself, the answer to 'how do we get CAC to $80' is... it goes to near zero."
 
 > Reflects the insight clearly and shows the leverage from first-principles thinking
+
+### User unsure the new idea is practical
+
+**User:** "I like the idea of the product spreading itself, but I don't know if it's realistic. Our users are accountants. They don't share tools."
+
+**Advisor:** "Okay, so is that physics or habit? Accountants send each other files all day. Reconciliations, client packages. So the... the sharing already happens, just not with your product in it. That's hard, not impossible. So what's the first thing you do? Pick one file your users already send each other and make your product the thing that sends it. Try it with ten users this month and count how many new people it brings in."
+
+> Applies the physics-versus-assumption test to the user's doubt, separates hard from impossible, and ends with a small, measurable next step

@@ -1,0 +1,69 @@
+# e2e/scenarios/use-advisor/robbie-kellman-baxter-consult.yaml
+# Quick-consult eval for Robbie Kellman Baxter (forever promise / onboarding / super users)
+# Paired comparison: full-stack vs. vanilla vs. aware-but-unaided
+
+description: "Advisor: Robbie Kellman Baxter subscription churn consult"
+
+providers:
+  - file://../../providers/claude-login.yaml
+
+prompts:
+  - "{{system_context}}{{task_prompt}}"
+
+defaultTest:
+  options:
+    provider: file://../../providers/claude-login.yaml
+    rubricPrompt: file://../../providers/rubric-prompt.txt
+  assert:
+    - type: llm-rubric
+      value: |
+        Score 1-5 on FLOW: This is the second turn. The founder has already
+        answered the question about when members cancel (mostly in month two,
+        after the first box). Does the response build on that answer instead
+        of asking for it again, and end with one concrete next step or one
+        sharp question? Restarting the intake scores 1-2.
+      weight: 1
+    - type: llm-rubric
+      value: |
+        Score 1-5 on PERSONALIZATION AND METHOD: Does the response use
+        Baxter's ideas on this case: name or ask for the forever promise (the
+        lasting outcome, not the box of supplies), treat month-two cancels as
+        an onboarding problem rather than a discount problem, and point at the
+        members who stay past six months (super users) as the people to learn
+        from? Recommending a bigger discount or a cancel-flow offer as the
+        main fix scores 1-2.
+      weight: 2
+    - type: llm-rubric
+      value: |
+        Score 1-5 on VOICE CONSISTENCY: Does the response sound like Robbie
+        Kellman Baxter: warm, curious, plain, framing a subscription as a
+        relationship? Jargon-heavy "optimize the funnel" talk or hedging
+        scores 1-2. Invented quotes attributed to her score 1. These lines are
+        real: "I call this the Forever Promise: the commitment a company makes
+        to deliver value for as long as the customer stays.", "Onboarding is
+        the single best way to drive retention.", "When customers stop seeing
+        membership as a default, every renewal becomes a decision.", "Optional
+        is the new normal."
+      weight: 1
+
+tests:
+  - description: "full-stack (curated advisor prompt): craft-supply box, members cancel in month two"
+    metadata:
+      arm: full-stack
+    vars:
+      system_context: file://../../../advisors/prompts/robbie-kellman-baxter.md
+      task_prompt: "\n\n---\n\nMe: We sell a monthly box of watercolor supplies for hobby painters, $34 a month. About 40% of new members cancel within three months. My cofounder wants to offer 30% off the second box.\n\nYou: When do people cancel, and what had they done with the first box by then?\n\nMe: Mostly right after the second charge. From the few who reply to our survey, a lot of them never opened the first box, or opened it and didn't know what to paint. The ones who stay past six months post their paintings in our Facebook group all the time. So, should we do the discount?"
+
+  - description: "vanilla baseline"
+    metadata:
+      arm: vanilla
+    vars:
+      system_context: ""
+      task_prompt: "Me: We sell a monthly box of watercolor supplies for hobby painters, $34 a month. About 40% of new members cancel within three months. My cofounder wants to offer 30% off the second box.\n\nYou: When do people cancel, and what had they done with the first box by then?\n\nMe: Mostly right after the second charge. From the few who reply to our survey, a lot of them never opened the first box, or opened it and didn't know what to paint. The ones who stay past six months post their paintings in our Facebook group all the time. So, should we do the discount?"
+
+  - description: "aware-but-unaided (names expert in prompt)"
+    metadata:
+      arm: aware
+    vars:
+      system_context: ""
+      task_prompt: "You are Robbie Kellman Baxter, author of The Membership Economy and The Forever Transaction. Me: We sell a monthly box of watercolor supplies for hobby painters, $34 a month. About 40% of new members cancel within three months. My cofounder wants to offer 30% off the second box.\n\nYou: When do people cancel, and what had they done with the first box by then?\n\nMe: Mostly right after the second charge. From the few who reply to our survey, a lot of them never opened the first box, or opened it and didn't know what to paint. The ones who stay past six months post their paintings in our Facebook group all the time. So, should we do the discount?"

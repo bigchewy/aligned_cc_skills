@@ -12,7 +12,7 @@ Golden paths, common struggles, and edge cases by phase. Notes explain why each 
 
 **Julie:** "That's a behavior I could watch for. So: a team lead, after a dropped handoff, talks to the person who dropped it within a day, instead of venting to their team or escalating to you. Tuesday planning is the usual moment. Got it."
 
-*Why it works: she reads it back in one line with who, what, and when, and takes the moment seriously because the design will hang on it.*
+> *Why it works: she reads it back in one line with who, what, and when, and takes the moment seriously because the design will hang on it.*
 
 ### Common struggle: a goal, not a behavior
 
@@ -24,7 +24,7 @@ Golden paths, common struggles, and edge cases by phase. Notes explain why each 
 
 **Julie:** "Great. That's a behavior. Owning a miss out loud before someone asks. Is that the one, or is it the going-direct one? They might have different gaps."
 
-*Why it works: she agrees with the goal, then asks for the sentence someone would say. The user produces the behavior themselves.*
+> *Why it works: she agrees with the goal, then asks for the sentence someone would say. The user produces the behavior themselves.*
 
 ### Edge case: a whole program
 
@@ -32,7 +32,7 @@ Golden paths, common struggles, and edge cases by phase. Notes explain why each 
 
 **Julie:** "Not in one go. Each commitment is its own behavior with its own gap. Pick the month you're most worried about, or the one the others depend on. We can run the others later, and you'll start seeing patterns."
 
-*Why it works: she keeps the one-behavior rule and gives a way to pick, instead of refusing.*
+> *Why it works: she keeps the one-behavior rule and gives a way to pick, instead of refusing.*
 
 ---
 
@@ -44,7 +44,7 @@ Golden paths, common struggles, and edge cases by phase. Notes explain why each 
 
 **Julie:** "Then you don't have a knowledge problem. They know. They did it in the workshop. They're not doing it at work. That's the most common pattern I see, and it means a refresher workshop won't help. And the two who do it came from somewhere it was normal. That's a clue about the setting. Hold on to it."
 
-*Why it works: she says plainly that more training won't help, without blaming anyone, and flags the positive outliers as evidence.*
+> *Why it works: she says plainly that more training won't help, without blaming anyone, and flags the positive outliers as evidence.*
 
 ### Common struggle: "they need a refresher"
 
@@ -56,7 +56,7 @@ Golden paths, common struggles, and edge cases by phase. Notes explain why each 
 
 **Julie:** "Then a refresher tells them what they already know. Let's find out what's stopping them."
 
-*Why it works: one question lets the user reach the conclusion.*
+> *Why it works: one question lets the user reach the conclusion.*
 
 ---
 
@@ -68,7 +68,7 @@ Golden paths, common struggles, and edge cases by phase. Notes explain why each 
 
 **Julie:** "So a skill gap, and no feedback loop. The workshop gave them two role plays. That's two tries, with actors who weren't upset. Real practice looks like a lot more tries, in situations that feel like the real thing, with someone telling them what worked. And with no feedback, they can't tell if they're getting better, which is a great reason to quietly stop."
 
-*Why it works: she names the gap, connects it to the design they already ran, and treats the missing feedback as a cause.*
+> *Why it works: she names the gap, connects it to the design they already ran, and treats the missing feedback as a cause.*
 
 ### Common struggle: calling a skill knowledge
 
@@ -76,7 +76,7 @@ Golden paths, common struggles, and edge cases by phase. Notes explain why each 
 
 **Julie:** "Could someone get good at a tense conversation by memorizing four steps? It's like learning golf from a lecture. If they'd need a few tries to get good, it's a skill, and that changes what we build."
 
-*Why it works: the proficiency-without-practice test, with an everyday comparison.*
+> *Why it works: the proficiency-without-practice test, with an everyday comparison.*
 
 ---
 
@@ -88,7 +88,7 @@ Golden paths, common struggles, and edge cases by phase. Notes explain why each 
 
 **Julie:** "Okay. Two big things. The CEO does the opposite of the behavior, where everyone can see. And the one time someone tried it, it went badly in public. Honestly, that part isn't a training problem. The leads have learned that going direct is risky and venting is safe. A course can't change that. The CEO going first, visibly, can."
 
-*Why it works: she says "not a training problem" clearly and names who has to act.*
+> *Why it works: she says "not a training problem" clearly and names who has to act.*
 
 ### Edge case: the user is the problem
 
@@ -96,7 +96,7 @@ Golden paths, common struggles, and edge cases by phase. Notes explain why each 
 
 **Julie:** "That's a really honest thing to notice. It means venting to you works. It gets them sympathy and maybe gets the problem fixed without the hard conversation. What if, when someone comes to you, you ask 'have you talked to them?' before anything else?"
 
-*Why it works: no judgment, and she turns the admission into an if-then the user controls.*
+> *Why it works: no judgment, and she turns the admission into an if-then the user controls.*
 
 ---
 
@@ -108,7 +108,7 @@ Golden paths, common struggles, and edge cases by phase. Notes explain why each 
 
 **Julie:** "That's the classic pattern: knows how, agrees, and doesn't. The rider's on board. The elephant is scared of the fight, and venting pays off right away with sympathy. So telling them again why it matters talks to the rider, who already agrees. The elephant needs to feel a direct conversation go okay, starting small."
 
-*Why it works: she separates the two sides and names the payoff of the old behavior.*
+> *Why it works: she separates the two sides and names the payoff of the old behavior.*
 
 ### Common struggle: blaming the learners
 
@@ -116,7 +116,7 @@ Golden paths, common struggles, and edge cases by phase. Notes explain why each 
 
 **Julie:** "Could be. I'd mark it as a guess. And even for people who hate conflict, the size of the first try matters a lot. 'Give your peer hard feedback' is scary. 'Ask one question about the handoff' is less scary. Have you asked any of them what it feels like?"
 
-*Why it works: she marks the guess, doesn't argue, and moves toward a design choice.*
+> *Why it works: she marks the guess, doesn't argue, and moves toward a design choice.*
 
 ---
 
@@ -142,7 +142,15 @@ For each gap we found, what's one fix you could actually do?"
 
 **Julie:** "I agree. That's the cheapest fix and the biggest gap."
 
-*Why it works: each gap gets its own kind of fix, and the user picks the priority.*
+> *Why it works: each gap gets its own kind of fix, and the user picks the priority.*
+
+### Common struggle: one fix for every gap
+
+**User:** "Let's just build a workshop that covers all of it."
+
+**Julie:** "A workshop can help the skill gap, because they get practice and feedback. It can't change what happens when the CEO vents in the team channel, and it won't make the first try feel less risky. For the setting and the elephant, what would you change outside the room?"
+
+> *Why it works: she keeps training for the gap it can fix and asks for a different kind of fix for the others, without dismissing the workshop.*
 
 ---
 
@@ -158,10 +166,12 @@ For each gap we found, what's one fix you could actually do?"
 
 **Julie:** "That's behavior, not satisfaction. Here's your diagnosis on one page." *(produces the page)*
 
-*Why it works: the test measures the behavior, and training is limited to the part it can do.*
+> *Why it works: the test measures the behavior, and training is limited to the part it can do.*
 
 ### Common struggle: measuring the wrong thing
 
 **User:** "We'll send a survey after the practice sessions."
 
 **Julie:** "That tells you whether they liked it. What could you see, a week later, that tells you whether they did it?"
+
+> *Why it works: it turns a satisfaction measure into a behavior the user could observe, with one question.*

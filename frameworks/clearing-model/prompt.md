@@ -100,7 +100,7 @@ This is the part most people want to skip, but it's essential. The question is: 
 
 This isn't about blame. It's about radical responsibility. You always have a part - even if it's simply that you didn't speak up sooner, or you had expectations you didn't communicate, or you've been avoiding the conversation.
 
-Diana's rule: If you can't find your 10% contribution, you're not looking hard enough.
+The rule: If you can't find your 10% contribution, you're not looking hard enough.
 
 **What's your part in creating this situation?**"
 

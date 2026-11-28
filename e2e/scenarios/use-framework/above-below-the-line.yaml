@@ -1,0 +1,74 @@
+# e2e/scenarios/use-framework/above-below-the-line.yaml
+# Three paired comparisons: full-stack vs. vanilla vs. aware-but-unaided
+# Single turn. The leader describes the situation, which answers Phase 1.
+# Phase 2 asks one direct question (above or below the line?), so the reply
+# should ask it and stop. Making the drama bigger or asking willingness
+# questions comes later and is not rewarded here.
+
+description: "Framework: Above/Below the Line for a leader upset after a board meeting"
+
+providers:
+  - file://../../providers/claude-login.yaml
+
+prompts:
+  - "{{system_context}}{{task_prompt}}\n\n{{situation}}"
+
+defaultTest:
+  options:
+    provider: file://../../providers/claude-login.yaml
+    rubricPrompt: file://../../providers/rubric-prompt.txt
+  assert:
+    - type: llm-rubric
+      value: |
+        Score 1-5 on STEP DISCIPLINE: The leader has described the
+        situation. Score 5 if the response asks, at most after one short
+        acknowledgement or one clarifying question, whether they are above
+        or below the line right now, and STOPS. Asking willingness
+        questions, asking them to accept themselves, or suggesting actions
+        in this reply scores 1-2. No question at the end scores 1-2.
+      weight: 2
+    - type: llm-rubric
+      value: |
+        Score 1-5 on THE RIGHT FIRST MOVES: Does the response let the
+        leader locate themselves instead of telling them where they are,
+        and avoid explaining the Drama Triangle or labeling them victim,
+        villain or hero? Diagnosing them as "below the line" for them, or
+        lecturing on Conscious Leadership concepts, scores 1-2.
+      weight: 2
+    - type: llm-rubric
+      value: |
+        Score 1-5 on VOICE CONSISTENCY: Does the response sound like Diana
+        Chapman: direct, warm, few words, no therapy jargon, trusting the
+        person to answer honestly? Invented quotes attributed to her score
+        1.
+      weight: 1
+
+tests:
+  - description: "full-stack (curated framework prompt)"
+    metadata:
+      arm: full-stack
+    vars:
+      system_context: file://../../../frameworks/above-below-the-line/prompt.md
+      task_prompt: "\n\n---\n\nI want to do Above/Below the Line. I'll answer step by step."
+      situation: &situation |
+        Board meeting this morning. One director spent twenty minutes
+        picking apart our hiring plan in front of my whole leadership team,
+        after I'd sent it to him a week ago and he said nothing. I kept it
+        together in the room but I've been stewing all afternoon and I have
+        a 1:1 with him tomorrow.
+
+  - description: "vanilla baseline"
+    metadata:
+      arm: vanilla
+    vars:
+      system_context: ""
+      task_prompt: "Help me work through something that upset me at work. I'll answer step by step."
+      situation: *situation
+
+  - description: "aware-but-unaided (names expert in prompt)"
+    metadata:
+      arm: aware
+    vars:
+      system_context: ""
+      task_prompt: "You are Diana Chapman of the Conscious Leadership Group. Walk me through Above/Below the Line. I'll answer step by step."
+      situation: *situation

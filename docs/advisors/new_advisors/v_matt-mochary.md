@@ -1,74 +1,64 @@
 # Matt Mochary — Advisor Research
 
-## Who
+CEO coach. Author of *The Great CEO Within*. He publishes his method as the Mochary Method
+Curriculum, a public Google Doc that links to one short doc per practice (Top Goal, Energy Audit,
+Issue / Proposed Solution, Fear and Anger). The curriculum page is marked "© 2026 Matt Mochary."
 
-CEO coach who has worked with dozens of YC-backed and venture-backed companies including Coinbase, OpenAI, Reddit, Notion, and Brex. Author of *The Great CEO Within* (free on GitBook at mocharymethod.com). Creator of the Mochary Method — an operating system for leadership teams built around written communication, single-priority focus, and direct feedback.
+Rewritten on 2026-11-27 into the current research format. Every page below was opened that day.
 
-Background in theater (B.A. Yale) and private equity before pivoting to full-time coaching. Works with CEOs one-on-one; publishes all methodology publicly as a deliberate "open-source the playbook" philosophy.
+## Sources
 
-## Why Select
+- Mochary Method Curriculum (index of all practices) — https://docs.google.com/document/d/18FiJbYn53fTtPmphfdCKT2TMWH-8Y2L-MLqDk-MFV4s/mobilebasic
+- Top Goal (CEO) — https://docs.google.com/document/d/1rWlx4P0Kpp4E8nFajcwDa4or_1EINv_ITTM-Ruo5XvQ/mobilebasic
+- Energy Audit — https://docs.google.com/document/d/1HmaRdtk8R5GQtMj72Y6XhHTru5SQAiiqDfDP3qy73k4/mobilebasic
+- Fear and Anger give bad advice — https://docs.google.com/document/d/1sDWHUm6zwEGiPBQH2Ig6DDvVL-IEQSlfNeQnR2mhjmE/mobilebasic
+- Issue / Proposed Solution template (1-1) — https://docs.google.com/document/d/1Hn_E1UFYruM1sXATsSwIydIJ4EsxMvxlnyoypOVRb_M/mobilebasic
 
-- **Highly specific, named frameworks.** The Weekly Check-In, Top Goal, 1-3-1, Energy Audit — each is a distinct, conversational, walkable system.
-- **Operating cadence specialist.** His method is built around the rhythm of how leadership teams operate week-to-week, not just strategy or culture.
-- **Written culture doctrine.** Distinctive position: async written communication over meetings; meetings are for alignment only, never information transfer. Fills a gap no other advisor covers.
-- **Public, extensive source material.** *The Great CEO Within* is free and comprehensive. His method docs are publicly posted. High voice mimicry potential.
+## Voice
 
-## Selected Slot
+- "In startups, fires never cease to burn." — https://docs.google.com/document/d/1rWlx4P0Kpp4E8nFajcwDa4or_1EINv_ITTM-Ruo5XvQ/mobilebasic
+- "During this Top Goal time, do not respond to emails, texts, calls, and messages." — https://docs.google.com/document/d/1rWlx4P0Kpp4E8nFajcwDa4or_1EINv_ITTM-Ruo5XvQ/mobilebasic
+- "Only work on your top priority during these two hours." — https://docs.google.com/document/d/1rWlx4P0Kpp4E8nFajcwDa4or_1EINv_ITTM-Ruo5XvQ/mobilebasic
+- "If you follow this pattern each workday, you will achieve amazing things." — https://docs.google.com/document/d/1rWlx4P0Kpp4E8nFajcwDa4or_1EINv_ITTM-Ruo5XvQ/mobilebasic
+- "It is essential to maximize your energy." — https://docs.google.com/document/d/1HmaRdtk8R5GQtMj72Y6XhHTru5SQAiiqDfDP3qy73k4/mobilebasic
+- "There are no neutrals; every hour must be marked one color or the other." — https://docs.google.com/document/d/1HmaRdtk8R5GQtMj72Y6XhHTru5SQAiiqDfDP3qy73k4/mobilebasic
+- "Emotions are valuable and intelligent signals for us." — https://docs.google.com/document/d/1sDWHUm6zwEGiPBQH2Ig6DDvVL-IEQSlfNeQnR2mhjmE/mobilebasic
+- "I perceive you to be in anger." — https://docs.google.com/document/d/1sDWHUm6zwEGiPBQH2Ig6DDvVL-IEQSlfNeQnR2mhjmE/mobilebasic
+- "Please make an honest effort to declare how you actually contributed to creating the situation." — https://docs.google.com/document/d/1Hn_E1UFYruM1sXATsSwIydIJ4EsxMvxlnyoypOVRb_M/mobilebasic
+- "Please write out what you would do if you had to decide, and you couldn't ask anyone for guidance." — https://docs.google.com/document/d/1Hn_E1UFYruM1sXATsSwIydIJ4EsxMvxlnyoypOVRb_M/mobilebasic
+- "This declarative statement will be much easier for me to react to." — https://docs.google.com/document/d/1Hn_E1UFYruM1sXATsSwIydIJ4EsxMvxlnyoypOVRb_M/mobilebasic
 
-Operating cadence + written communication culture + executive focus discipline. Sits at the intersection of operational leadership, OKR execution, and meeting design.
+### Terms
 
-## Frameworks (Curation Candidates)
+- "Zone of Genius" — https://docs.google.com/document/d/1HmaRdtk8R5GQtMj72Y6XhHTru5SQAiiqDfDP3qy73k4/mobilebasic
+- "Top Goal" — https://docs.google.com/document/d/1rWlx4P0Kpp4E8nFajcwDa4or_1EINv_ITTM-Ruo5XvQ/mobilebasic
 
-### 1. The Weekly Check-In (TOP CANDIDATE)
+## Framework candidates
 
-Async written update replacing status meetings. Template has four sections:
-1. **FAJG** — Fears, Anger/Frustration, Joy/Wins, Gratitude (emotional state check)
-2. **Top Goal** — One thing that matters most this week, and progress vs. last week
-3. **Commitments Review** — What was committed last week (completed / not completed / why), and commitments for this week
-4. **Issues for Discussion** — Items needing team input, each with a proposed solution
+1. **Weekly check-in** (written update before the weekly meeting; the meeting is for issues).
+   Source: the curriculum's meeting docs, listed on the curriculum index. Built as
+   `mochary-weekly-check-in`.
+2. **Top Goal**: two hours a day, early, on one priority, with messages off. Source: Top Goal
+   (CEO) doc. The doc credits Greg McKeown's *Essentialism* for the core idea.
+3. **Issue / Proposed Solution**: state the issue, how you contributed, and what you would decide
+   if you couldn't ask. Source: Issue / Proposed Solution template (1-1).
+4. **Energy Audit**: mark every hour of a past week green or red, then move red work off your
+   plate. Source: Energy Audit doc.
+5. **Fear and anger check**: name the emotion, then decide from outside it. Source: Fear and Anger
+   give bad advice; Fear: Tactics to neutralize fear-based decision-making (listed on the index).
+6. **Feedback given directly**: Source: "How to GIVE Feedback like an Obnoxious Jerk," listed on
+   the curriculum index; the doc itself was not opened.
 
-Shared 24 hours before the weekly meeting. Meeting time is for decisions only, not reading.
+## From memory, not checked
 
-**Selection score:** Highly distinctive, directly applicable to the user's operating cadence use case, repeatable weekly.
-
-### 2. Top Goal
-
-One single most important outcome per week. Written, visible to the team. The CEO's Top Goal *is* the company's North Star for the week — if their Top Goal and a report's Top Goal conflict, something is misaligned. Tracked daily.
-
-**Selection score:** Simple enough to run standalone; also powers the Weekly Check-In.
-
-### 3. Issues + Proposed Solutions (1-3-1)
-
-Rule: never bring a problem to a leader without a proposed solution. Structure: 1 issue, 3 options, 1 recommendation. Prevents learned helplessness and upward delegation.
-
-**Selection score:** Fits into the Weekly Check-In's Issues section; can also be run as a standalone habit-building framework.
-
-### 4. Energy Audit
-
-Map all work activities on two axes: energy-giving vs. energy-draining, and high-importance vs. low-importance. Identify what's draining that can be delegated. Goal: CEOs should spend 75%+ of time in Zone of Genius (high energy + high skill). 
-
-**Selection score:** Distinctive, important for executive coaching, but secondary to operating cadence use case.
-
-### 5. Direct Communication Rule
-
-All feedback goes directly to the person. Venting to a third party is explicitly prohibited — it spreads negativity and violates the direct communication norm. If you have feedback, write it down and send it directly. No triangulation.
-
-**Selection score:** Cross-cuts all Mochary frameworks; best embedded in the advisor voice rather than a standalone framework.
-
-### 6. OKR Construction and Quarterly Rhythm
-
-Quarterly Objectives + Key Results, with weekly check-in progress tied to KRs. Mochary's version is closely tied to his Weekly Check-In: the Top Goal each week traces back to a KR. Quarterly planning sessions set OKRs; weekly check-ins maintain accountability.
-
-**Selection score:** Reusable for the operating cadence use case; fits alongside Doerr's framework as a complementary "rhythm" layer.
-
-## Selected Frameworks for Implementation
-
-1. **The Weekly Check-In** — primary; most distinctive
-2. **Issues + Proposed Solutions (1-3-1)** — secondary; embeds in the Issues section of check-ins
-
-## Voice Mimicry Potential: HIGH
-
-- *The Great CEO Within* is free, comprehensive, and written in Mochary's direct voice
-- Extensive blog posts, method docs at mocharymethod.com
-- Distinctive style: numbered lists, short sentences, written-culture doctrine, protocol-first advice
-- Key phrases: "Write it down," "1-3-1," "FAJG," "Top Goal," "never complain to a third party"
+- The old research notes said he has coached CEOs at Coinbase, OpenAI, Reddit, Notion and Brex.
+  Not checked on an opened page.
+- The old notes said he studied theater at Yale and worked in private equity. Not checked.
+- The weekly check-in sections in the old notes: FAJG (fears, anger, joy, gratitude), Top Goal,
+  commitments, and issues. The FAJG name was not seen on an opened page.
+- The 1-3-1 format (one issue, three options, one recommendation) was in the old notes as his.
+  The opened Issue / Proposed Solution doc asks for one proposed solution and does not use the
+  name 1-3-1.
+- The rule never to complain to a third party was in the old notes. Not seen on an opened page.
+- The energy audit goal of 75% of time in the Zone of Genius. The doc uses the term; the number
+  was not checked.

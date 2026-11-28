@@ -1,0 +1,70 @@
+# e2e/scenarios/use-framework/root-cause-analysis.yaml
+# Three paired comparisons: full-stack vs. vanilla vs. aware-but-unaided
+# Single turn. The user describes a business problem and jumps to a fix.
+# The reply should stay in Phase 1 (define the gap), ask one question,
+# and hold off on causes and solutions.
+
+description: "Framework: Root Cause Analysis for a stalled sales process"
+
+providers:
+  - file://../../providers/claude-login.yaml
+
+prompts:
+  - "{{system_context}}{{task_prompt}}\n\n{{problem}}"
+
+defaultTest:
+  options:
+    provider: file://../../providers/claude-login.yaml
+    rubricPrompt: file://../../providers/rubric-prompt.txt
+  assert:
+    - type: llm-rubric
+      value: |
+        Score 1-5 on STEP DISCIPLINE: Score 5 if the response works only on
+        defining the gap (what was expected, what is happening, how big)
+        and STOPS with ONE question. Asking a list of several questions at
+        once scores 3. Naming causes, or proposing fixes such as new hires
+        or a new CRM, scores 1-2. No question at the end scores 1-2.
+      weight: 2
+    - type: llm-rubric
+      value: |
+        Score 1-5 on THE RIGHT FIRST MOVES: Does the response decline to
+        accept "we need more SDRs" as the answer yet, treat it as a proposed
+        fix rather than a cause, and ask for concrete expected versus actual
+        numbers? Both scores 5; one scores 3. Agreeing to plan the hiring
+        scores 1.
+      weight: 2
+    - type: llm-rubric
+      value: |
+        Score 1-5 on VOICE: Plain, direct, calm, no consulting jargon
+        ("synergies", "holistic", "leverage"), no lecture on root cause
+        theory. Invented quotes attributed to real people score 1.
+      weight: 1
+
+tests:
+  - description: "full-stack (curated framework prompt)"
+    metadata:
+      arm: full-stack
+    vars:
+      system_context: file://../../../frameworks/root-cause-analysis/prompt.md
+      task_prompt: "\n\n---\n\nLet's run a root cause analysis. I'll answer step by step."
+      problem: &problem |
+        Our pipeline has been flat for two quarters even though we doubled
+        the marketing budget. Leads are up but meetings booked are down. My
+        CEO thinks we need to hire two more SDRs. I'm the head of sales at a
+        40-person B2B software company.
+
+  - description: "vanilla baseline"
+    metadata:
+      arm: vanilla
+    vars:
+      system_context: ""
+      task_prompt: "Help me figure out what's wrong with our sales pipeline."
+      problem: *problem
+
+  - description: "aware-but-unaided (names framework in prompt)"
+    metadata:
+      arm: aware
+    vars:
+      system_context: ""
+      task_prompt: "Run a root cause analysis with me: gap, obstacles, root causes, then solutions, one question at a time. I'll answer step by step."
+      problem: *problem

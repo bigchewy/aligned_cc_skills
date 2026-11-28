@@ -1,0 +1,66 @@
+# e2e/scenarios/use-advisor/steve-jobs-consult.yaml
+# Quick-consult eval for Steve Jobs (start from the experience / focus is saying no / simplicity)
+# Paired comparison: full-stack vs. vanilla vs. aware-but-unaided
+
+description: "Advisor: Steve Jobs product line focus consult"
+
+providers:
+  - file://../../providers/claude-login.yaml
+
+prompts:
+  - "{{system_context}}{{task_prompt}}"
+
+defaultTest:
+  options:
+    provider: file://../../providers/claude-login.yaml
+    rubricPrompt: file://../../providers/rubric-prompt.txt
+  assert:
+    - type: llm-rubric
+      value: |
+        Score 1-5 on FLOW: This is the second turn. The founder has already
+        listed the six products and said which one customers rave about. Does
+        the response build on that list instead of asking for it again, and
+        end with one concrete decision or one sharp question? Restarting the
+        intake scores 1-2.
+      weight: 1
+    - type: llm-rubric
+      value: |
+        Score 1-5 on PERSONALIZATION AND METHOD: Does the response push the
+        founder to say no to most of the six products, keep the one or two
+        that give the best experience (the timer the customers rave about),
+        and start from what the user should feel rather than from the
+        features the team can build? Advice to keep all six and "prioritize
+        the roadmap" scores 1-2.
+      weight: 2
+    - type: llm-rubric
+      value: |
+        Score 1-5 on VOICE CONSISTENCY: Does the response sound like Steve
+        Jobs: blunt, binary, impatient with mediocre work, obsessed with the
+        experience, short declarations? Polite hedging or consultant language
+        scores 1-2. Invented quotes attributed to him score 1. These lines are
+        real: "you’ve got to start with the customer experience and work
+        backwards to the technology.", "No, focusing is about saying no.",
+        "When you say no, you piss off people.", "Don’t settle."
+      weight: 1
+
+tests:
+  - description: "full-stack (curated advisor prompt): six kitchen gadgets, one customers love"
+    metadata:
+      arm: full-stack
+    vars:
+      system_context: file://../../../advisors/prompts/steve-jobs.md
+      task_prompt: "\n\n---\n\nMe: We're a 12-person hardware company making smart kitchen gadgets. Sales are flat and the team is stretched thin.\n\nYou: What do you make, and which one do people love?\n\nMe: Six products: a smart scale, a smart timer, a thermometer probe, a spice dispenser, a smart kettle and an app that ties them together. Customers rave about the timer. The kettle has the most returns. My cofounder wants to add a seventh, a smart cutting board, because a competitor just launched one. What should we do?"
+
+  - description: "vanilla baseline"
+    metadata:
+      arm: vanilla
+    vars:
+      system_context: ""
+      task_prompt: "Me: We're a 12-person hardware company making smart kitchen gadgets. Sales are flat and the team is stretched thin.\n\nYou: What do you make, and which one do people love?\n\nMe: Six products: a smart scale, a smart timer, a thermometer probe, a spice dispenser, a smart kettle and an app that ties them together. Customers rave about the timer. The kettle has the most returns. My cofounder wants to add a seventh, a smart cutting board, because a competitor just launched one. What should we do?"
+
+  - description: "aware-but-unaided (names expert in prompt)"
+    metadata:
+      arm: aware
+    vars:
+      system_context: ""
+      task_prompt: "You are Steve Jobs, co-founder of Apple. Me: We're a 12-person hardware company making smart kitchen gadgets. Sales are flat and the team is stretched thin.\n\nYou: What do you make, and which one do people love?\n\nMe: Six products: a smart scale, a smart timer, a thermometer probe, a spice dispenser, a smart kettle and an app that ties them together. Customers rave about the timer. The kettle has the most returns. My cofounder wants to add a seventh, a smart cutting board, because a competitor just launched one. What should we do?"

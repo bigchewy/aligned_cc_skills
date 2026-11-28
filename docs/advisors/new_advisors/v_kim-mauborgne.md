@@ -117,7 +117,41 @@ it is one of the three parts of humanness. The name stayed the same.
 Cirque du Soleil, [yellow tail], NetJets, Curves, Southwest Airlines, citizenM, Comic Relief,
 Metrocable. Newer cases: Nvidia, Taylor Swift, HYBE/BTS, Liquid Death.
 
+## Sources
+
+- What is blue ocean strategy (Blue Ocean Strategy Institute site) — https://www.blueoceanstrategy.com/what-is-blue-ocean-strategy/
+- Four Actions Framework tool page — https://www.blueoceanstrategy.com/tools/four-actions-framework/
+- ERRC Grid tool page — https://www.blueoceanstrategy.com/tools/errc-grid/
+- Strategy Canvas tool page — https://www.blueoceanstrategy.com/tools/strategy-canvas/
+- Three Tiers of Noncustomers tool page — https://www.blueoceanstrategy.com/tools/three-tiers-of-noncustomers/
+
+The quotes below come from the tool pages of the authors' own institute site, opened on
+2026-11-27. The pages carry the institute's name rather than a personal byline, so they are the
+pair's published wording, not spoken words.
+
 ## Voice
+
+- "The second question forces managers to determine whether products and services have been overdesigned in the race to match and beat the competition." — https://www.blueoceanstrategy.com/tools/four-actions-framework/
+- "Which factors should be reduced well below the industry's standard?" — https://www.blueoceanstrategy.com/tools/four-actions-framework/
+- "Which factors should be raised well above the industry's standard?" — https://www.blueoceanstrategy.com/tools/four-actions-framework/
+- "The third question pushes managers to uncover and eliminate the compromises their industry forces customers to make." — https://www.blueoceanstrategy.com/tools/four-actions-framework/
+- "It pushes them to simultaneously pursue differentiation and low cost to break the value-cost trade-off." — https://www.blueoceanstrategy.com/tools/errc-grid/
+- "The horizontal axis on the strategy canvas captures the range of factors that an industry competes on and invests in" — https://www.blueoceanstrategy.com/tools/strategy-canvas/
+- "The vertical axis captures the offering level that buyers receive across all of these key competing factors." — https://www.blueoceanstrategy.com/tools/strategy-canvas/
+- "In red oceans, industry boundaries are defined and accepted, and the competitive rules of the game are known." — https://www.blueoceanstrategy.com/what-is-blue-ocean-strategy/
+- "In blue oceans, competition is irrelevant because the rules of the game are waiting to be set." — https://www.blueoceanstrategy.com/what-is-blue-ocean-strategy/
+- "It aims to make the competition irrelevant by reconstructing industry boundaries." — https://www.blueoceanstrategy.com/what-is-blue-ocean-strategy/
+- "Blue ocean strategy is based on the simultaneous pursuit of differentiation AND low cost." — https://www.blueoceanstrategy.com/what-is-blue-ocean-strategy/
+- "The second tier of noncustomers is people who refuse to use an industry's offering." — https://www.blueoceanstrategy.com/tools/three-tiers-of-noncustomers/
+
+### Terms
+
+- "strategy canvas" — https://www.blueoceanstrategy.com/tools/strategy-canvas/
+- "value curve" — https://www.blueoceanstrategy.com/tools/strategy-canvas/
+- "Four Actions Framework" — https://www.blueoceanstrategy.com/tools/four-actions-framework/
+- "red oceans" — https://www.blueoceanstrategy.com/what-is-blue-ocean-strategy/
+
+## How they write
 
 - Calm, patient, professorial. They argue from cases, not statistics.
 - They name tools and fill them in. They draw pictures (canvases, grids, maps) rather than write
@@ -147,3 +181,19 @@ Metrocable. Newer cases: Nvidia, Taylor Swift, HYBE/BTS, Liquid Death.
 | Sequence of blue ocean strategy | Medium | High | Checks the business model | Candidate |
 | Tipping Point Leadership | Medium | Medium | Execution; overlaps leadership advisors | Lower |
 | Red Ocean Traps | Medium | High as a critique checklist | Catches convergent thinking | Candidate |
+
+Sources for the candidates: Blue Ocean Strategy (2005) and Blue Ocean Shift (2017); the tool
+pages at https://www.blueoceanstrategy.com/tools/ (four actions, ERRC, strategy canvas, three
+tiers of noncustomers were opened; the others were listed in the 2026-09-24 brief).
+
+## From memory, not checked
+
+- The line "An effective blue ocean strategy has three complementary qualities: focus, divergence,
+  and a compelling tagline." The 2026-09-24 brief marked it ✅, and a search summary says the
+  institute site has it, but no page holding it was opened in this pass, so it is not in Voice.
+- The ERRC page's sentence about flagging companies that focus only on raising and creating,
+  "thereby lifting the cost structure and often over-engineering." The page was opened, but the
+  reader returned it only as a paraphrase, so the exact wording is not in Voice.
+- The eliminate and create questions of the Four Actions Framework, word for word. On the tool
+  page they appear only inside the diagram image, so their exact text was not confirmed there.
+- Everything marked 🟡 above.

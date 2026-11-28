@@ -1,6 +1,6 @@
 # Strategic Narrative Examples
 
-## ELEMENT 1: Name the Undeniable Change
+## PHASE 1: Name the Undeniable Change
 
 ### User leading with their product
 
@@ -26,7 +26,7 @@
 
 > Validates customer-world change that's independent of product
 
-## ELEMENT 2: Name the Stakes
+## PHASE 2: Name the Stakes
 
 ### User keeping stakes abstract
 
@@ -44,7 +44,7 @@
 
 > Affirms vivid stakes and transitions to winner picture
 
-## ELEMENT 3: Name the Promised Land
+## PHASE 3: Name the Promised Land
 
 ### User describing features as destination
 
@@ -70,7 +70,7 @@
 
 > Validates and asks for mission statement format
 
-## ELEMENT 4: Name the Obstacles
+## PHASE 4: Name the Obstacles
 
 ### User listing weak obstacles
 
@@ -88,7 +88,7 @@
 
 > Validates obstacles and connects to competitive positioning
 
-## ELEMENT 5: Magic Gifts
+## PHASE 5: Magic Gifts
 
 ### User listing random features
 
@@ -106,7 +106,7 @@
 
 > Validates proper feature-to-obstacle mapping
 
-## SYNTHESIS
+## PHASE 6: Synthesis
 
 ### Pulling it together
 

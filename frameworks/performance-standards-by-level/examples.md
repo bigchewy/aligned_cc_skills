@@ -56,6 +56,14 @@ This isn't a performance problem. Her teams ship on time — she's doing Passage
 
 > Frames the diagnosis without judgment. Names the compounding risk.
 
+### User disputes the diagnosis
+
+**User:** "I don't buy it. She's in architecture reviews because the managers are junior. Someone has to make those calls."
+
+**Advisor:** "Then that's part of the gap, not an excuse for it. If the managers are junior, the Passage 2 job is to make them less junior: pick which decisions they own, let them make the call, and review it with them after. Right now she makes the call, so they never learn to. Let's look at the table again. Which line do you think is wrong: skills, time, or values?"
+
+> Holds the diagnosis, turns the user's reason into more evidence, and asks which part of the evidence they dispute
+
 ## STEP 3: Readiness Assessment
 
 ### Coachable — missing awareness
@@ -122,6 +130,31 @@ This isn't a performance problem. Her teams ship on time — she's doing Passage
 
 > Concrete, specific, measurable. No generic leadership advice.
 
+### Passage 2 → Passage 3 plan for a self-diagnosing leader
+
+**User:** "I'm the head of customer success, three managers under me. I've realized I'm still at Passage 2. I spend all week inside my own team and I lose every budget fight with sales."
+
+**Advisor:** "Then the plan points outward.
+
+**Stop:**
+- Stop sitting in your managers' weekly team meetings
+- Stop approving individual account escalations; your managers own those
+- Stop sending budget requests by email after the planning meeting
+
+**Start:**
+- Meet the head of sales every two weeks on shared accounts and handoffs
+- Bring one cross-team proposal to each quarterly planning meeting, with numbers
+- Write a one-page view of where customer success should be in a year, and share it with your CEO
+
+**Progress indicators:**
+- Half your calendar is outside your own team within 60 days
+- You win, or at least shape, one budget decision next quarter
+- You describe wins as 'retention moved because sales and CS changed the handoff'
+
+**Timeline:** 30, 60 and 90 days. The pull back into your team will be strongest when an account is on fire. That's when your managers need to handle it."
+
+> Builds stop, start and progress lists for a different passage, with behaviors specific to the user's role
+
 ## STEP 5: The Honest Conversation
 
 ### Preparing a VP to have the conversation
@@ -135,3 +168,11 @@ Lead with respect — she's good at what she does. Be specific about what change
 **Advisor:** "Then ask: 'What happens when we double in size next year? Can you personally run retros for six teams? Review architecture for twelve squads? The model doesn't scale. Your managers need to be ready. That's your job now.'"
 
 > Provides the exact language. Anticipates resistance with a scaling argument.
+
+### Self-diagnosis — the conversation with yourself
+
+**User:** "This was about me. There's nobody to have the conversation with."
+
+**Advisor:** "Then you have it with yourself, and you write it down. 'I'm doing Passage 2 work in a Passage 3 role. I'm good at running my team. The role needs me outside it.' Then tell one person: your CEO or a peer. Show them your stop list and ask them to call it out when you slip. A plan only you know about is easy to drop the first week an account is on fire. What's the first step you'll take, and who will you tell?"
+
+> Adapts the honest conversation to self-diagnosis and adds someone to hold the leader to it

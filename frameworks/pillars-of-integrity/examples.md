@@ -96,6 +96,14 @@
 
 > Challenges minimization by naming the hidden costs
 
+### User who sees the cost clearly
+
+**User:** "Honestly? I dread Mondays. I've stopped inviting him to the planning sessions so I don't have to deal with it, and the team has noticed."
+
+**Advisor:** "So the cost is bigger than your energy. You're dreading the week, you're cutting him out instead of talking to him, and the team is watching a co-founder conflict nobody names. That's a candor crack leaking into the whole company. Does that land?"
+
+> Reflects the cost back in the user's own details and shows how it spreads past them
+
 ## PHASE 5: Willingness
 
 ### User genuinely willing
@@ -121,3 +129,21 @@
 **Advisor:** "I don't think you believe that. 'Sure, yeah, I'll work on it' is a performed yes. You're managing how you appear right now — which, by the way, is a candor issue. What's the honest answer?"
 
 > Calls out performed willingness — uses the framework to diagnose the deflection
+
+## PHASE 6: Close
+
+### User names a specific action
+
+**User:** "I'm going to message him now and ask for an hour tomorrow. I'll start with: 'I've been avoiding you, and I want to stop.'"
+
+**Advisor:** "Here's what I noticed. You came in blaming him for the tension, and you're leaving owning the part you've been hiding. That's the shift. Integrity isn't perfection. It's noticing when you've drifted and choosing to come back. That's what you just did."
+
+> Reflects where they started and where they ended, lets the user name the action, and closes without prescribing
+
+### User names something vague
+
+**User:** "I'm going to try to be more open with people."
+
+**Advisor:** "That's a direction, not an action. What's one thing you'll do differently starting now? Not someday. Now. Who's the first person, and what will you say?"
+
+> Pushes from a vague intention to one action today, without choosing it for them

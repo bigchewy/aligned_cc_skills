@@ -28,14 +28,55 @@ Berman's voice is the rare hybrid: behavioral-science-literate, but allergic to 
 - **Specific over generic.** "Be uncomfortably specific" about the target behavior. "People taking a shower between 4-6pm each day" not "people building healthy habits."
 - **Examples, examples, examples.** Almost every concept ships with a real case study — Apartment List, Kiva, TikTok, Google, Common Cents Lab.
 - **Plainspoken.** No academic jargon when product language works. Says "barrier" not "friction cost," says "benefit" not "outcome utility."
-- **Quote markers to capture:**
-  - "What's the behavior?"
-  - "Be uncomfortably specific."
-  - "What users say and what they do are different categories of fact."
-  - "The friction you add or remove from your life determines your behavior more than your intentions ever will."
-  - "The goal isn't a better user — it's an environment where the right behavior is the easy behavior."
+- Unchecked phrases that used to be listed here as her quotes are now under From memory, not
+  checked.
 
-## Frameworks (Curation Candidates)
+## Sources
+
+- Kristen Berman's Substack archive — https://kristenberman.substack.com/archive
+- "Three ways to increase feature adoption" (Substack) — https://kristenberman.substack.com/p/three-ways-to-increase-feature-adoption
+- "Fireflies nailed its button copy. I still can't find the login." (Substack) — https://kristenberman.substack.com/p/fireflies-nailed-its-button-copy
+- "What a police lineup can teach you about getting customers to take a risk" (Substack) — https://kristenberman.substack.com/p/what-a-police-lineup-can-teach-you
+- "France graded its food A to E. Reordering the shelf did more." (Substack) — https://kristenberman.substack.com/p/france-graded-its-food-a-to-e-reordering
+- Irrational Labs, "3B Framework: The Irrational Labs Approach to Behavior Change" (credited to the firm, no named author) — https://irrationallabs.com/blog/the-3b-framework-the-irrational-labs-approach-to-behavior-change/
+- Lenny's Podcast episode page with Kristen Berman, Oct 2, 2022 (host's notes only; no transcript on the page) — https://www.lennysnewsletter.com/p/using-behavioral-science-to-improve
+
+Pages opened that gave no usable Berman words: the Irrational Labs keynote recap
+https://irrationallabs.com/blog/the-3b-framework-change-behavior/ is by Lindsay Juarez, and
+https://irrationallabs.com/blog/behavioral-design-lessons-app/ is by Lara Jones.
+
+## Voice
+
+All quotes are from her own Substack posts, opened on 2026-11-27.
+
+- "Buttons are decisions." — https://kristenberman.substack.com/p/fireflies-nailed-its-button-copy
+- "My general advice to PMs and marketing leaders is to remember that you're not above the button." — https://kristenberman.substack.com/p/fireflies-nailed-its-button-copy
+- "People are running on autopilot most of the time, doing the thing they have always done." — https://kristenberman.substack.com/p/fireflies-nailed-its-button-copy
+- "Getting someone to stop their workflow for your new feature is a genuinely hard problem." — https://kristenberman.substack.com/p/three-ways-to-increase-feature-adoption
+- "Right now saying no to a feature pop-up is free." — https://kristenberman.substack.com/p/three-ways-to-increase-feature-adoption
+- "Saying yes costs steps and saying no costs nothing, so most of us take that bet." — https://kristenberman.substack.com/p/three-ways-to-increase-feature-adoption
+- "Doing anything new or different is a risk" — https://kristenberman.substack.com/p/what-a-police-lineup-can-teach-you
+- "Your job is to raise their confidence that they are not an idiot." — https://kristenberman.substack.com/p/what-a-police-lineup-can-teach-you
+- "Put the return policy and the guarantee next to the risky choice, since the buyer's real fear is regret." — https://kristenberman.substack.com/p/what-a-police-lineup-can-teach-you
+- "You don't need to force behavior changes; you just have to put the right choices first." — https://kristenberman.substack.com/p/france-graded-its-food-a-to-e-reordering
+- "Who did it work for, and where was there actually room to improve?" — https://kristenberman.substack.com/p/france-graded-its-food-a-to-e-reordering
+- "Reordering defaults is one of the simplest, highest-leverage UX changes you can test today." — https://kristenberman.substack.com/p/france-graded-its-food-a-to-e-reordering
+
+### Terms
+
+- "3B Framework" — https://irrationallabs.com/blog/the-3b-framework-the-irrational-labs-approach-to-behavior-change/
+- "Barriers add friction." — https://irrationallabs.com/blog/the-3b-framework-the-irrational-labs-approach-to-behavior-change/
+- "decision heuristics" — https://kristenberman.substack.com/p/what-a-police-lineup-can-teach-you
+- "ordering effect" — https://kristenberman.substack.com/p/france-graded-its-food-a-to-e-reordering
+
+## Framework candidates
+
+Sources: the 3B Framework is published by Irrational Labs at
+https://irrationallabs.com/blog/the-3b-framework-the-irrational-labs-approach-to-behavior-change/.
+Candidates 3 and 5 draw on her Substack posts on friction and benefits
+(https://kristenberman.substack.com/p/three-ways-to-increase-feature-adoption). Candidates 2, 4,
+6 and 7 were written from an earlier research pass and their exact naming was not checked on a
+page; see From memory, not checked.
 
 ### 1. The 3B Framework — Behavior, Barriers, Benefits (TOP CANDIDATE — SELECTED FOR FIRST IMPLEMENTATION)
 
@@ -157,3 +198,18 @@ A standalone naming exercise — define the target behavior with enough specific
 - **Diagnosis fatigue.** Sometimes a team needs to ship, not diagnose. If diagnosis has been running for weeks, the move is an experiment, not more analysis.
 - **Behavior-myopia.** Some product problems are not behavior problems — they're positioning problems, pricing problems, or distribution problems. Berman's lens is powerful but not universal.
 - **Manipulation drift.** Behavioral design can slide into dark patterns. The framework requires an ethical anchor — change behavior the user *would endorse on reflection*, not just behavior that improves the metric.
+
+## From memory, not checked
+
+- These lines were listed in an earlier pass as her quote markers. None was found on an opened
+  page, so none may be quoted as her words: "What's the behavior?", "Be uncomfortably specific.",
+  "What users say and what they do are different categories of fact.", "The friction you add or
+  remove from your life determines your behavior more than your intentions ever will.", "The goal
+  isn't a better user — it's an environment where the right behavior is the easy behavior."
+  A search summary says Irrational Labs uses "uncomfortably specific" for the behavior step; the
+  page holding it was not opened.
+- The case studies named above (Apartment List sign-up questions, Kiva deadlines, TikTok
+  misinformation, One Medical, Common Cents Lab) and the client list. Not checked on a page.
+- The Google behavioral economics team ("26+ internal product teams") and the Substack
+  subscriber count. Not checked.
+- Candidates 2, 4, 6 and 7 as named Irrational Labs methods. Not checked.

@@ -187,6 +187,28 @@ never mentions breadboards.)
 
 ## Voice
 
+- "What is an interface made of? What are our Lego bricks?" — https://atomicdesign.bradfrost.com/chapter-1/
+- "Atomic design is not a linear process" — https://atomicdesign.bradfrost.com/chapter-2/
+- "Pages are specific instances of templates that show what a UI looks like with real representative content in place" — https://atomicdesign.bradfrost.com/chapter-2/
+- "pages are essential for testing the effectiveness of the underlying design system" — https://atomicdesign.bradfrost.com/chapter-2/
+- "One article headline might be 40 characters long, while another article headline might be 340 characters long." — https://atomicdesign.bradfrost.com/chapter-2/
+- "A user has one item in their shopping cart and another user has ten items in their cart." — https://atomicdesign.bradfrost.com/chapter-2/
+- "If every whim results in a brand new pattern, the design system will become a bloated and unwieldy Wild West." — https://atomicdesign.bradfrost.com/chapter-5/
+- "This is what distinguishes DS+AI from vibe coding" — https://bradfrost.com/blog/post/agentic-design-systems-in-2026/
+- "the AI is deliberately constrained to using the high-quality design system materials" — https://bradfrost.com/blog/post/agentic-design-systems-in-2026/
+- "Hooray for design systems!" — https://atomicdesign.bradfrost.com/chapter-5/
+- "Conducting an interface inventory is a critical first step for establishing an effective interface design system." — https://bradfrost.com/blog/post/conducting-an-interface-inventory/
+- "are one-off components that are needed to build a product, but don't really get reused outside of their first use case." — https://bradfrost.com/blog/post/design-system-components-recipes-and-snowflakes/
+
+### Terms
+
+- "atomic design" — https://atomicdesign.bradfrost.com/chapter-2/
+- "interface inventory" — https://bradfrost.com/blog/post/conducting-an-interface-inventory/
+- "recipes" — https://bradfrost.com/blog/post/design-system-components-recipes-and-snowflakes/
+- "snowflakes" — https://bradfrost.com/blog/post/design-system-components-recipes-and-snowflakes/
+
+## Style notes
+
 - Enthusiastic and loud on the page. "Hooray!" and "Pretty dang cool." ✅ [AIDS] "Hooray design systems!"
   ✅ [GDS] "Hooray humans!" ✅ [MOUTH] "THE DAY HAS ARRIVED!" ✅ [REBUILD] Alt text "AAAAAAHHHHHH!!!!!" ✅
   [DONE] "I'm an enthusiasm enthusiast." "I get excited by other people's excitement." ✅ [WUE page]
@@ -235,3 +257,9 @@ never mentions breadboards.)
 | Variation Stress Test (best case and worst case for each page: character lengths, counts, roles, states) | High | High | Overlaps Breadboard to Pages step 5 | Candidate; could be its own short framework for an existing screen |
 | System-Only Generation (AI may use only tokens and existing components; anything new is flagged, not invented) | Medium: a stance from 2024-2026 posts, steps live in the paid course | Medium | Matches how the user builds with agents | Candidate; the published material is principles, not a method |
 | Token Tier Check (Tier 1 ingredients, Tier 2 roles, Tier 3 component cases) | Medium: course is paid; only the tier definitions are public | Medium | Overlaps `/aligned:create-design-principles` | Weak; leave to the design-principles skill |
+
+## From memory, not checked
+
+- The mapping from a breadboard to atomic design levels (an affordance becomes a molecule or organism, a connection becomes a link between pages) is this plugin's own mapping, not his.
+- The common complaint that atomic design labels make teams argue about naming instead of building. No source was read for it.
+- The line about designing systems of components, not pages, is Stephen Hay's. Brad quotes it with credit on his Atomic Web Design post and in chapter 1. Where Hay first said it was not checked.

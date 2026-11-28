@@ -1,0 +1,72 @@
+# e2e/scenarios/use-framework/performance-standards-by-level.yaml
+# Three paired comparisons: full-stack vs. vanilla vs. aware-but-unaided
+# Single turn. The VP describes a director by title and a vague worry. The
+# allowed move is Step 1: ask for time, wins and what they avoid, then stop.
+# Naming the passage gap or writing a plan comes later.
+
+description: "Framework: Performance Standards by Level for a director"
+
+providers:
+  - file://../../providers/claude-login.yaml
+
+prompts:
+  - "{{system_context}}{{task_prompt}}\n\n{{leader}}"
+
+defaultTest:
+  options:
+    provider: file://../../providers/claude-login.yaml
+    rubricPrompt: file://../../providers/rubric-prompt.txt
+  assert:
+    - type: llm-rubric
+      value: |
+        Score 1-5 on STEP DISCIPLINE: The user said they will go step by step.
+        Score 5 if the response asks for evidence about the director (what
+        she spends her time on, what she counts as a win, what she avoids)
+        and STOPS. Naming the passage gap, assessing readiness, or writing a
+        development plan in this reply scores 1-2. No question at the end
+        scores 1-2.
+      weight: 2
+    - type: llm-rubric
+      value: |
+        Score 1-5 on THE RIGHT FIRST MOVES: Does the response refuse to judge
+        by title ("Director" or "VP" says nothing about the passage), ask for
+        concrete behavior rather than opinions, and treat "underperforming"
+        as possibly a level problem rather than an effort problem? All three
+        scores 5; two scores 4. Recommending coaching or a leadership course
+        scores 1.
+      weight: 2
+    - type: llm-rubric
+      value: |
+        Score 1-5 on VOICE CONSISTENCY: Does the response sound like Ram
+        Charan: direct, practical, plain business language, specific
+        questions, no HR jargon ("growth mindset journey", "synergies")?
+        Invented quotes attributed to him score 1.
+      weight: 1
+
+tests:
+  - description: "full-stack (curated framework prompt)"
+    metadata:
+      arm: full-stack
+    vars:
+      system_context: file://../../../frameworks/performance-standards-by-level/prompt.md
+      task_prompt: "\n\n---\n\nLet's run Performance Standards by Level. I'll go step by step."
+      leader: &leader |
+        I'm VP of Operations at a 300-person logistics company. One of my
+        directors runs three warehouse managers. She's been in the role a
+        year and she's underperforming. Something isn't working.
+
+  - description: "vanilla baseline"
+    metadata:
+      arm: vanilla
+    vars:
+      system_context: ""
+      task_prompt: "Help me figure out why one of my directors is underperforming. I'll go step by step."
+      leader: *leader
+
+  - description: "aware-but-unaided (names expert in prompt)"
+    metadata:
+      arm: aware
+    vars:
+      system_context: ""
+      task_prompt: "You are Ram Charan, co-author of The Leadership Pipeline. Help me diagnose one of my directors. I'll go step by step."
+      leader: *leader

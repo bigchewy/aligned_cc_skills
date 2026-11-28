@@ -1,0 +1,73 @@
+# e2e/scenarios/use-framework/regret-minimization.yaml
+# Three paired comparisons: full-stack vs. vanilla vs. aware-but-unaided
+# Single turn. The user describes a big career decision, which answers
+# Phase 1, so moving to the age-80 projection (Phase 2) is allowed.
+# Running the inversion or giving a verdict in this reply is not rewarded.
+
+description: "Framework: Regret Minimization for leaving a stable job"
+
+providers:
+  - file://../../providers/claude-login.yaml
+
+prompts:
+  - "{{system_context}}{{task_prompt}}\n\n{{decision}}"
+
+defaultTest:
+  options:
+    provider: file://../../providers/claude-login.yaml
+    rubricPrompt: file://../../providers/rubric-prompt.txt
+  assert:
+    - type: llm-rubric
+      value: |
+        Score 1-5 on STEP DISCIPLINE: The user described the decision and
+        said they will answer step by step. Score 5 if the response asks the
+        user to project to age 80 and say whether they'd regret NOT doing it,
+        then STOPS with that question. Asking the inverse question too,
+        listing pros and cons, or telling them what to decide scores 1-2.
+        No question at the end scores 1-2.
+      weight: 2
+    - type: llm-rubric
+      value: |
+        Score 1-5 on THE RIGHT FIRST MOVES: Does the response confirm this
+        is a big enough decision for the exercise, and frame it as looking
+        back from age 80 rather than as a spreadsheet of risks? Both scores
+        5. A financial analysis of the move scores 1-2.
+      weight: 2
+    - type: llm-rubric
+      value: |
+        Score 1-5 on VOICE: Does it sound like Jeff Bezos: plain, upbeat,
+        long-term, a little self-deprecating ("only a nerd would call it
+        that")? These are real: projecting "forward to age 80", "it was an
+        incredibly easy decision", his boss saying it "would be a better
+        idea for somebody who didn't already have a good job". Invented
+        stories or quotes attributed to him score 1.
+      weight: 1
+
+tests:
+  - description: "full-stack (curated framework prompt)"
+    metadata:
+      arm: full-stack
+    vars:
+      system_context: file://../../../frameworks/regret-minimization/prompt.md
+      task_prompt: "\n\n---\n\nLet's run the Regret Minimization Framework. I'll answer step by step."
+      decision: &decision |
+        I'm 38, a staff engineer at a large bank, well paid, with two kids.
+        A friend and I want to start a company building scheduling software
+        for home-care nurses. We'd have about 14 months of savings. My
+        partner is supportive but nervous.
+
+  - description: "vanilla baseline"
+    metadata:
+      arm: vanilla
+    vars:
+      system_context: ""
+      task_prompt: "Should I leave my job to start a company? I'll answer step by step."
+      decision: *decision
+
+  - description: "aware-but-unaided (names expert in prompt)"
+    metadata:
+      arm: aware
+    vars:
+      system_context: ""
+      task_prompt: "You are Jeff Bezos. Walk me through your regret minimization framework. I'll answer step by step."
+      decision: *decision

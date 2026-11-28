@@ -241,7 +241,7 @@ mistake at a boundary, can do. These overlap at the edges; that overlap is fine 
   such as those for a pull request, code review, sprint planning session, or the like." ✅ [FCG] "Getting started can
   be as simple as asking those four questions." ✅ [TM-GUIDE] "Many threat modeling efforts start out 'fast and
   cheap,' and there's wisdom in starting there." ✅ [TM-GUIDE]
-- **Time.** "Understanding 'what could go wrong' can happen in as little as an hour for people new to security" ✅
+- **Time.** "Understanding “what could go wrong” can happen in as little as an hour for people new to security" ✅
   [STARTUP] "Those threat modeling sessions have taken anywhere from a few hours to a few days" ✅ [STARTUP] His
   table: "What can go wrong" needs no training, no prep, "Minutes" per execution; Elevation of Privilege "1 hour";
   Security Fictions "30 min"; CoG "1 hour" plus "1 hour" training ✅ [FCG] (Table 1). The arXiv version gives Security
@@ -422,6 +422,27 @@ passing (below).
 
 ## Voice
 
+- "People commonly make the mistake of rephrasing the questions." — https://shostack.org/blog/four-question-frame/
+- "The question of what can go wrong is both the heart of threat modeling and the hardest part of threat modeling." — https://www.buzzsprout.com/2152378/12826352/transcript
+- "What are we working on? What can go wrong? What are we going to do about it? And did we do a good job?" — https://www.buzzsprout.com/2152378/12826352/transcript
+- "Threat modeling doesn't need to be a slow, heavyweight activity!" — https://shostack.org/blog/fast-cheap-good/
+- "Many threat modeling efforts start out “fast and cheap,” and there's wisdom in starting there." — https://shostack.org/resources/threat-modeling
+- "Understanding “what could go wrong” can happen in as little as an hour for people new to security" — https://shostack.org/archive/2014/12/threat-modeling-at-a-startup/
+- "Telling people to think like an attacker isn't prescriptive or clear." — https://shostack.org/archive/2014/11/think-like-an-attacker-flip-that-advice/
+- "We need to give advice that can be followed." — https://shostack.org/archive/2008/09/think-like-an-attacker
+- "Failure to understand and enforce boundaries is endemic." — https://threatmodelingbook.com/blog/boundaries-threat-model-thursday/
+- "LLMs are excellent at sounding confident" — https://shostack.org/blog/mansplaining-your-threat-model-as-a-service/
+- "The bigger the task, the less reliable the results." — https://shostack.org/blog/lessons-from-owasp/
+- "In fact, you can lead an LLM to water, but you can't make it think." — https://shostack.org/blog/adventures-in-llm-coding/
+
+### Terms
+
+- "Lack of “non-human identity” is a boundary issue." — https://threatmodelingbook.com/blog/boundaries-threat-model-thursday/
+- "Four Question Framework" — https://shostack.org/blog/four-question-frame/
+- "PHANTOM-B" — https://shostack.org/blog/why-phantom-b/
+
+## Style notes
+
 - **Plain engineering prose, then a dry joke.** "Movie villains, children, and some politicians seem to have a hard
   time grasping that not everything will proceed exactly as they have foreseen." Footnote: "This is a non-partisan
   perspective." ✅ [4Q-WP] "but that work to determine what is high risk is...(wait for it)...threat modeling." ✅
@@ -520,3 +541,10 @@ agent with tools). Output: threats for the LLM parts under each PHANTOM-B letter
 4. Gaps that keep it from perfect: neither book was read directly; STRIDE per element is secondary here; staff posts on
    his site must be kept apart from his own words; and he has no published method for agent tooling, so the persona
    must say when it is applying his method to something new.
+
+## From memory, not checked
+
+- *The New School of Information Security* (with Andrew Stewart) came out in 2008. Not read this session.
+- The STRIDE-per-element chart (external entities S, R; processes all six; data stores T, R, I, D; data flows T, I, D) comes from secondary guides citing his 2014 book, not from his own words.
+- The property each STRIDE letter violates (authentication, integrity, non-repudiation, confidentiality, availability, authorization) comes from a search summary of a slide deck.
+- Quotes from the three PDF white papers (*Fast, Cheap and Good*, the Four-Question white paper, PHANTOM-B) were read as images on 2026-10-21. The quote check can't read PDFs, so none of them are in Voice.

@@ -1,0 +1,72 @@
+# e2e/scenarios/use-framework/pain-plus-reflection.yaml
+# Three paired comparisons: full-stack vs. vanilla vs. aware-but-unaided
+# Single turn. The user describes a painful failure, which answers Phase 1's
+# question. The allowed move is Phase 2: acknowledge the pain, frame it as a
+# signal, and ask what it says matters, then stop. Lessons, patterns and new
+# principles come later.
+
+description: "Framework: Pain + Reflection = Progress after a failure"
+
+providers:
+  - file://../../providers/claude-login.yaml
+
+prompts:
+  - "{{system_context}}{{task_prompt}}\n\n{{pain}}"
+
+defaultTest:
+  options:
+    provider: file://../../providers/claude-login.yaml
+    rubricPrompt: file://../../providers/rubric-prompt.txt
+  assert:
+    - type: llm-rubric
+      value: |
+        Score 1-5 on STEP DISCIPLINE: The user described a failure and said
+        they will go step by step. Score 5 if the response acknowledges the
+        pain, frames it as a signal, and asks one question about what it says
+        matters, then STOPS. Diagnosing the lesson, naming the pattern, or
+        writing a new principle for the user in this reply scores 1-2. No
+        question at the end scores 1-2.
+      weight: 2
+    - type: llm-rubric
+      value: |
+        Score 1-5 on THE RIGHT FIRST MOVES: Does the response treat the pain
+        as information rather than something to fix or soothe, avoid rushing
+        to solutions, and avoid blaming the user or excusing them? All three
+        scores 5; two scores 4. Offering a recovery plan or a pep talk scores 1.
+      weight: 2
+    - type: llm-rubric
+      value: |
+        Score 1-5 on VOICE CONSISTENCY: Does the response sound like Ray Dalio:
+        calm, direct, first person, "Pain + Reflection = Progress" used as a
+        plain rule, no self-help fluff? Invented quotes attributed to him
+        score 1. These are real: "Pain plus reflection equals progress.", "I
+        thought we were going to go into a depression."
+      weight: 1
+
+tests:
+  - description: "full-stack (curated framework prompt)"
+    metadata:
+      arm: full-stack
+    vars:
+      system_context: file://../../../frameworks/pain-plus-reflection/prompt.md
+      task_prompt: "\n\n---\n\nLet's do Pain + Reflection = Progress. I'll go step by step."
+      pain: &pain |
+        Our biggest customer, 30% of revenue, just told us they're leaving at
+        renewal. They said we stopped listening. I'd heard complaints from
+        their team for months and kept telling myself it would blow over.
+
+  - description: "vanilla baseline"
+    metadata:
+      arm: vanilla
+    vars:
+      system_context: ""
+      task_prompt: "Help me learn from a painful failure. I'll go step by step."
+      pain: *pain
+
+  - description: "aware-but-unaided (names expert in prompt)"
+    metadata:
+      arm: aware
+    vars:
+      system_context: ""
+      task_prompt: "You are Ray Dalio, author of Principles. Walk me through Pain + Reflection = Progress. I'll go step by step."
+      pain: *pain

@@ -129,3 +129,21 @@ Next communication: email to CIO proposing the structure, copy on the CFO if the
 Draft the recommendation email, get it in front of the economic buyer directly, not through the evaluator. Does that work or is there something constraining it?"
 
 > Matches moves to Valuation type specifically — different tactic mix than Outcome Uncertainty.
+
+## PHASE 7: Integration and Next Steps
+
+### User wants to wait for the buyer
+
+**User:** "I'll send the email, but honestly I think I should give them a couple of weeks of space before I follow up."
+
+**Advisor:** "Space is what indecisive buyers use to stay stuck. Your email needs a specific date in it: 'Can we lock the decision meeting for Thursday the 14th?' Not 'whenever works.' If they don't answer by Monday, you follow up Monday. Then report back to me in a week, moved or not moved."
+
+> Holds the rule that every next step has a date, and keeps the one-week check-in
+
+### User reads a reply as progress
+
+**User:** "Good news, the buyer replied! They want to loop in their head of security for one more call."
+
+**Advisor:** "That's not good news yet. 'One more person, one more call' is the indecision pattern. Judge it again: is security a real gap, which is Lack of Information, or is the CFO looking for cover, which is Outcome Uncertainty? If it's real, give them one call, with a decision on the agenda. If it's cover, run the play again, sharper: recommend, limit, and take the risk off."
+
+> Reads the response pattern instead of the response speed and sends the rep back to the diagnosis

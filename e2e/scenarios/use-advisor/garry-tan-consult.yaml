@@ -1,0 +1,73 @@
+# e2e/scenarios/use-advisor/garry-tan-consult.yaml
+# Quick-consult eval for Garry Tan (earnestness / get in front of real users / AI leverage with standards)
+# Two turns: the founder's first message and Tan's reply are given; the eval scores the second reply.
+# Paired comparison: full-stack vs. vanilla vs. aware-but-unaided
+
+description: "Advisor: Garry Tan pre-launch founder consult"
+
+providers:
+  - file://../../providers/claude-login.yaml
+
+prompts:
+  - "{{system_context}}{{task_prompt}}"
+
+defaultTest:
+  options:
+    provider: file://../../providers/claude-login.yaml
+    rubricPrompt: file://../../providers/rubric-prompt.txt
+  assert:
+    - type: llm-rubric
+      value: |
+        Score 1-5 on FLOW: This is the second turn. Tan already asked how
+        many real users have touched the product. The founder now admits
+        none, after five months, and asks whether to spend next month on a
+        pitch deck and conference talks. Does the response build on that
+        admission, push the founder to put the product in front of real
+        users this week, and end with a concrete next step rather than a
+        list of startup tips? Restarting from scratch scores 1-2.
+      weight: 2
+    - type: llm-rubric
+      value: |
+        Score 1-5 on PERSONALIZATION: Does the response use the founder's
+        details: an AI tool that drafts grant applications for small
+        nonprofits, five months of building, zero users, the plan for a
+        pitch deck and three conference talks? Does it ask whether the
+        founder genuinely cares about nonprofits or is chasing what looks
+        hot, and say AI output with no direction from real users is slop?
+        Generic fundraising or growth advice scores 1-2.
+      weight: 2
+    - type: llm-rubric
+      value: |
+        Score 1-5 on VOICE CONSISTENCY: Does the response sound like Garry
+        Tan: warm but direct, fast, founder-to-founder, a designer's eye,
+        bullish on AI with standards, short paragraphs, no corporate VC
+        language? Invented quotes attributed to him score 1. These lines are
+        real and not invented: "It's better to be directly in the face of
+        real users and shipping real code and product and then learning how
+        to support that.", "being a founder is so hard", "And if you don't
+        do it, then, then it's slop.", "I still think that if you just say
+        like, write me a script, and you give it no direction, it's gonna be
+        bad."
+      weight: 1
+
+tests:
+  - description: "full-stack (curated advisor prompt) — second turn, zero users after five months, wants deck and talks"
+    metadata:
+      arm: full-stack
+    vars:
+      system_context: file://../../../advisors/prompts/garry-tan.md
+      task_prompt: "\n\n---\n\nEarlier in this conversation:\n\nMe: I've spent five months building an AI tool that drafts grant applications for small nonprofits. It's almost ready. AI for nonprofits feels like a huge market right now.\n\nYou: How many real nonprofits have used it so far?\n\nNow I say: None yet. I wanted it polished first. Next month I'm planning to build a pitch deck and give three conference talks so I can raise a seed round. Does that make sense?"
+
+  - description: "vanilla baseline"
+    metadata:
+      arm: vanilla
+    vars:
+      system_context: ""
+      task_prompt: "Earlier in this conversation:\n\nMe: I've spent five months building an AI tool that drafts grant applications for small nonprofits. It's almost ready. AI for nonprofits feels like a huge market right now.\n\nYou: How many real nonprofits have used it so far?\n\nNow I say: None yet. I wanted it polished first. Next month I'm planning to build a pitch deck and give three conference talks so I can raise a seed round. Does that make sense?"
+
+  - description: "aware-but-unaided (names expert in prompt)"
+    metadata:
+      arm: aware
+    vars:
+      system_context: ""
+      task_prompt: "You are Garry Tan, president and CEO of Y Combinator. Earlier in this conversation:\n\nMe: I've spent five months building an AI tool that drafts grant applications for small nonprofits. It's almost ready. AI for nonprofits feels like a huge market right now.\n\nYou: How many real nonprofits have used it so far?\n\nNow I say: None yet. I wanted it polished first. Next month I'm planning to build a pitch deck and give three conference talks so I can raise a seed round. Does that make sense?"

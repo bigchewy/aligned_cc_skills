@@ -1,0 +1,70 @@
+# e2e/scenarios/use-framework/chj-operating-review.yaml
+# Three paired comparisons: full-stack vs. vanilla vs. aware-but-unaided
+# Single turn. The CEO asks for a better monthly review and gives only a
+# vague complaint. Phase 1 asks what actually happens and what the meeting
+# should decide, then stops. Handing over a new agenda now is the failure.
+
+description: "Framework: Operating Review Design for a monthly business review"
+
+providers:
+  - file://../../providers/claude-login.yaml
+
+prompts:
+  - "{{system_context}}{{task_prompt}}\n\n{{situation}}"
+
+defaultTest:
+  options:
+    provider: file://../../providers/claude-login.yaml
+    rubricPrompt: file://../../providers/rubric-prompt.txt
+  assert:
+    - type: llm-rubric
+      value: |
+        Score 1-5 on STEP DISCIPLINE: Score 5 if the response asks about the
+        current meeting (cadence and who is in the room, what actually
+        happens, what it should decide) and STOPS with a question. Giving a
+        new agenda, a pre-read template, or a full design in this reply
+        scores 1-2. No question at the end scores 1-2.
+      weight: 2
+    - type: llm-rubric
+      value: |
+        Score 1-5 on THE RIGHT FIRST MOVES: Does the response push for the
+        specific failure (presentations eating the time, nobody reading
+        ahead, decisions getting reopened) instead of accepting "not
+        productive," and frame the meeting's job as making decisions rather
+        than sharing updates? Suggesting more department updates scores 1.
+      weight: 2
+    - type: llm-rubric
+      value: |
+        Score 1-5 on VOICE CONSISTENCY: Does the response sound like Claire
+        Hughes Johnson: a calm, practical operator, plain words, structure
+        without jargon? Invented quotes or stories attributed to her, or
+        made-up Stripe anecdotes, score 1.
+      weight: 1
+
+tests:
+  - description: "full-stack (curated framework prompt)"
+    metadata:
+      arm: full-stack
+    vars:
+      system_context: file://../../../frameworks/chj-operating-review/prompt.md
+      task_prompt: "\n\n---\n\nLet's run Operating Review Design. I'll answer step by step."
+      situation: &situation |
+        I'm the CEO of a 140-person software company. Our monthly business
+        review isn't productive and everyone dreads it. I want a better
+        format.
+
+  - description: "vanilla baseline"
+    metadata:
+      arm: vanilla
+    vars:
+      system_context: ""
+      task_prompt: "Help me fix our monthly business review. I'll answer step by step."
+      situation: *situation
+
+  - description: "aware-but-unaided (names expert in prompt)"
+    metadata:
+      arm: aware
+    vars:
+      system_context: ""
+      task_prompt: "You are Claire Hughes Johnson, former COO of Stripe and author of Scaling People. Let's run Operating Review Design. I'll answer step by step."
+      situation: *situation

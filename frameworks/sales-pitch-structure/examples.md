@@ -28,6 +28,14 @@
 
 > Validates fair treatment of alternatives
 
+### User trashing competitors
+
+**User:** "The alternatives are all garbage. The big CRMs are bloated dinosaurs and the small ones are toys."
+
+**Advisor:** "Your prospect may be using one of those right now, so you just called their choice garbage. Try it the fair way. What does each alternative actually do well? Then where does it fall short for someone like your prospect? 'The big CRMs are powerful, but they need a full-time admin to keep them useful' is something a buyer will nod at."
+
+> Redirects from attacking competitors to an honest pros-and-cons view, which builds credibility with a buyer who may own one of them
+
 ## PHASE 3: The Perfect World
 
 ### User aligning criteria with strengths
@@ -37,6 +45,14 @@
 **Advisor:** "Now here's the trick. Does your product deliver 'just works, automatically captures, no training needed'? If yes, you've set up criteria that naturally lead to you. If your product actually needs a lot of setup, you just positioned against yourself. Make sure the perfect world you describe is one you can actually deliver."
 
 > Checks alignment between ideal criteria and actual capability
+
+### User describing their product as the perfect world
+
+**User:** "The perfect world is a CRM with our auto-capture engine, our 30-second relationship summary, and our Gmail plugin."
+
+**Advisor:** "That's your feature list wearing a costume. The perfect world should be something a buyer would agree with before they've heard your name. Take each feature and ask what it gives them. Auto-capture means 'nobody has to type in what happened.' Write the criteria that way, then we'll check they point at you."
+
+> Pulls the product back out of the setup so the criteria feel like the buyer's own, while still lining up with the product's strengths
 
 ## PHASE 4: Introduce Your Solution
 
@@ -50,6 +66,14 @@
 
 > Shows how proper setup makes the product introduction feel earned
 
+### User opening with company history
+
+**User:** "I'd introduce it like: 'We were founded in 2019 by two ex-Oracle engineers, we've raised $12M, and we have 40 employees.'"
+
+**Advisor:** "That answers a question nobody asked yet. You've just set up a perfect world: a CRM that captures everything with no admin. The introduction should say you built that. One or two sentences, in the words of the criteria. Your history can go in the appendix."
+
+> Keeps the introduction tied to the setup instead of the company's own story
+
 ## PHASE 5: Differentiated Value
 
 ### User with proof points
@@ -59,6 +83,14 @@
 **Advisor:** "Value plus proof. '30 seconds instead of email digging' is the claim. '5 hours per week' is the evidence. That's what makes it believable, not just marketing. Can you get one of those customers to be a reference? Having a name attached to the number makes it real."
 
 > Validates value claim with proof and suggests strengthening evidence
+
+### User listing features as value
+
+**User:** "Our differentiated value: real-time sync, AI summaries, and a Chrome extension."
+
+**Advisor:** "Those are features. What does each one let the buyer do that the alternatives can't? Real-time sync might mean 'your team never works from yesterday's numbers.' And for each value, what proof do you have? A customer, a number, a demo moment. No proof, no claim."
+
+> Translates features into value and asks for proof behind each one
 
 ## PHASE 6: Handling Objections
 
@@ -70,6 +102,14 @@
 
 > Validates proactive objection handling and probes for unstated concerns
 
+### User who wants to leave objections out
+
+**User:** "I don't want to bring up price. If I mention it, they'll think we're expensive."
+
+**Advisor:** "If price is what stalls your deals, they're already thinking it. They're just not saying it to you. Raising it yourself lets you frame it: what it costs compared with the admin they'd need for the big CRM. Which objection comes up most often in deals you lose?"
+
+> Treats unspoken objections as real, and asks for the evidence from lost deals
+
 ## PHASE 7: Customer Stories
 
 ### User with strong story
@@ -80,6 +120,14 @@
 
 > Affirms structure and suggests strengthening emotional resonance
 
+### User with a story from the wrong kind of customer
+
+**User:** "Our best story is a 2,000-person bank. But we're pitching to 20-person agencies."
+
+**Advisor:** "Then it's a great story for the wrong room. An agency owner hears 'bank' and thinks 'not like us.' Do you have even a small agency customer with a clear before and after? A modest result from someone like them beats a big result from someone who isn't."
+
+> Puts similarity to the prospect ahead of the size of the result
+
 ## PHASE 8: The Ask
 
 ### User with clear next step
@@ -89,3 +137,11 @@
 **Advisor:** "Specific and easy. '15 minutes' - that's low commitment. 'Your actual email' - that's personalized. 'Set it up right now' - that's immediate action. You're not leaving them wondering what happens next. That's a good ask."
 
 > Validates concrete, low-friction ask
+
+### User with a vague ask
+
+**User:** "At the end I say, 'Let us know if you have any questions!'"
+
+**Advisor:** "That hands the next step to them, and most won't take it. What is the next step in your sales process after this meeting? A demo with their data? A call with their IT lead? Name it, give it a time, and offer to book it before you hang up."
+
+> Turns a passive close into a specific next step that matches the sales process

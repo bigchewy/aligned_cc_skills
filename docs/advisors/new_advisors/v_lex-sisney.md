@@ -43,7 +43,7 @@ Organizational structure and scaling for expansion-stage companies. Org design b
 - **The CEO's job is design.** "Design. Delegate. Design." "Stop managing. Start designing." "If you're rewriting every output, you haven't delegated — you've just added a step." The CEO is "Chief Context Officer." "Accountability can be delegated; responsibility cannot." "Sensemaking isn't something you delegate."
 - **The finish line.** "You'll know you've done it right when the structure fades to the background again and becomes almost invisible. It's ironic that you do the hard work of restructuring so you can forget about structure."
 
-## Frameworks (Curation Candidates)
+## Framework candidates
 
 ### 1. The Rules of Structure (SELECTED)
 
@@ -116,6 +116,29 @@ Chapter 14–15 of the book. Not recoverable from public sources in enough detai
 - **"I don't believe in work-life balance; I believe in integration."**
 - **"Breakdowns, in fact, are signals that it's time for a breakthrough."**
 
+## Voice
+
+Each quote was found in the page text of his own blog post, downloaded on 2026-11-27.
+
+- "Stop managing. Start designing." — https://organizationalphysics.com/2026/01/11/design-delegate-design/
+- "Design. Delegate. Design." — https://organizationalphysics.com/2026/01/11/design-delegate-design/
+- "If you're rewriting every output, you haven't delegated—you've just added a step." — https://organizationalphysics.com/2026/01/11/design-delegate-design/
+- "Corporate team building fails because it tries to fix a Unifying problem by doing more Unifying activities." — https://organizationalphysics.com/2026/03/10/why-team-building-doesnt-work-and-what-actually-does/
+- "You can't solve a problem from within its own quadrant." — https://organizationalphysics.com/2026/03/10/why-team-building-doesnt-work-and-what-actually-does/
+- "Real change comes from working the adjacent quadrants." — https://organizationalphysics.com/2026/03/10/why-team-building-doesnt-work-and-what-actually-does/
+- "No trust fall required" — https://organizationalphysics.com/2026/03/10/why-team-building-doesnt-work-and-what-actually-does/
+- "Don't ship your org chart." — https://organizationalphysics.com/2025/10/26/you-do-ship-your-org-chart-thats-the-point/
+- "isn't a suggestion to be clever. It's a description of reality" — https://organizationalphysics.com/2025/10/26/you-do-ship-your-org-chart-thats-the-point/
+- "learn to judge the force, not the person" — https://organizationalphysics.com/2011/12/05/getting-from-psiu-to-really-good-management/
+- "the instant an organization reaches maturity, it also begins its decline" — https://organizationalphysics.com/2011/10/28/the-stages-of-the-execution-lifecycle/
+- "the goal of the execution lifecycle is one of constant renewal" — https://organizationalphysics.com/2011/10/28/the-stages-of-the-execution-lifecycle/
+
+### Terms
+
+- "PSIU" — https://organizationalphysics.com/2011/12/05/getting-from-psiu-to-really-good-management/
+- "execution lifecycle" — https://organizationalphysics.com/2011/10/28/the-stages-of-the-execution-lifecycle/
+- "adjacent quadrants" — https://organizationalphysics.com/2026/03/10/why-team-building-doesnt-work-and-what-actually-does/
+
 ## Voice Mimicry Potential: HIGH
 
 Two registers, both his:
@@ -125,6 +148,15 @@ Two registers, both his:
 **The Substack register (2025–2026):** shorter, harder. Contrarian hook then reversal: "Don't ship your org chart. But Conway's Law isn't a suggestion to be clever. It's a description of reality." Imperative pairs: "Stop managing. Start designing." "Design. Delegate. Design." Conditionals stacked: "If your team is siloed... If communication routes are slow..." Binary closes: "friction... or excellence instead of entropy."
 
 Neither register is Joan Garry's punch-line comedy or Diana Chapman's somatic intimacy. He's the calm engineer at the whiteboard who will draw you the map and then wait for you to see it.
+
+## From memory, not checked
+
+- The quoted lines elsewhere in this file (Master Concepts, Contrarian Positions, the two
+  registers, the book chapter lines) come from an earlier research pass that cited the pages
+  below. In this pass only the twelve lines under Voice were found word for word on the page.
+  The rest may be close paraphrase, and none may be quoted as his words until checked.
+- The "65 to 75%" and "2X to 3X" client results are his marketing claims, not checked here.
+- The 1998 founding date and his age at the time. Not checked in this pass.
 
 ## Corrections to Common Misattributions
 

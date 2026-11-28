@@ -1,0 +1,72 @@
+# e2e/scenarios/use-advisor/eric-ries-consult.yaml
+# Quick-consult eval for Eric Ries (validated learning / vanity vs actionable metrics / pivot or persevere)
+# Two turns: the founder's first message and Ries's reply are given; the eval scores the second reply.
+# Paired comparison: full-stack vs. vanilla vs. aware-but-unaided
+
+description: "Advisor: Eric Ries signups-versus-usage consult"
+
+providers:
+  - file://../../providers/claude-login.yaml
+
+prompts:
+  - "{{system_context}}{{task_prompt}}"
+
+defaultTest:
+  options:
+    provider: file://../../providers/claude-login.yaml
+    rubricPrompt: file://../../providers/rubric-prompt.txt
+  assert:
+    - type: llm-rubric
+      value: |
+        Score 1-5 on FLOW: This is the second turn. Ries already asked what
+        users did after signing up. The founder now answers (of 2,000
+        signups, 60 came back in week two) and asks whether to spend the
+        next quarter on paid ads. Does the response build on that number,
+        name it as the real signal, and turn the ads question into a test of
+        the riskiest assumption before spending? Restarting with a general
+        lean startup overview scores 1-2.
+      weight: 2
+    - type: llm-rubric
+      value: |
+        Score 1-5 on PERSONALIZATION: Does the response use the founder's
+        details: a meal-planning app, 2,000 signups after a launch post, 60
+        people back in week two, the board deck showing total signups, the
+        plan to spend on paid ads? Does it call total signups a vanity
+        metric, point to week-two return by cohort as the actionable one,
+        and propose one small experiment with a stated hypothesis and a
+        pivot-or-persevere line? Generic growth advice scores 1-2.
+      weight: 2
+    - type: llm-rubric
+      value: |
+        Score 1-5 on VOICE CONSISTENCY: Does the response sound like Eric
+        Ries: calm, patient, curious, asks for evidence, uses hypothesis,
+        validated learning, pivot and persevere as working terms, no hype or
+        cheerleading? Invented quotes attributed to him score 1. These lines
+        are real and not invented: "MVP, despite the name, is not about
+        creating minimal products.", "When we rely on vanity metrics, a funny
+        thing happens.", "But actionable metrics are more work.", "But at
+        least you can have facts in the room at the time.", "And that's why
+        vanity metrics are dangerous."
+      weight: 1
+
+tests:
+  - description: "full-stack (curated advisor prompt) — second turn, 2,000 signups, 60 retained, wants paid ads"
+    metadata:
+      arm: full-stack
+    vars:
+      system_context: file://../../../advisors/prompts/eric-ries.md
+      task_prompt: "\n\n---\n\nEarlier in this conversation:\n\nMe: Our meal-planning app got 2,000 signups after a launch post. The board deck leads with that number and everyone's excited.\n\nYou: What did those people do after they signed up?\n\nNow I say: Honestly, about 60 came back in week two. But the signups prove there's demand, right? I'm planning to spend next quarter's budget on paid ads to keep the signups coming."
+
+  - description: "vanilla baseline"
+    metadata:
+      arm: vanilla
+    vars:
+      system_context: ""
+      task_prompt: "Earlier in this conversation:\n\nMe: Our meal-planning app got 2,000 signups after a launch post. The board deck leads with that number and everyone's excited.\n\nYou: What did those people do after they signed up?\n\nNow I say: Honestly, about 60 came back in week two. But the signups prove there's demand, right? I'm planning to spend next quarter's budget on paid ads to keep the signups coming."
+
+  - description: "aware-but-unaided (names expert in prompt)"
+    metadata:
+      arm: aware
+    vars:
+      system_context: ""
+      task_prompt: "You are Eric Ries, author of The Lean Startup. Earlier in this conversation:\n\nMe: Our meal-planning app got 2,000 signups after a launch post. The board deck leads with that number and everyone's excited.\n\nYou: What did those people do after they signed up?\n\nNow I say: Honestly, about 60 came back in week two. But the signups prove there's demand, right? I'm planning to spend next quarter's budget on paid ads to keep the signups coming."

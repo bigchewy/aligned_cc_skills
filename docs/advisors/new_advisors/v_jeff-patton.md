@@ -19,7 +19,7 @@
 - [DOCS] "Why Documents Fail And What You Can Do About It", 10 Nov 2014: https://jpattonassociates.com/documents-fail-can/
 - [5M] "Five common story mapping mistakes", 14 Nov 2023: https://jpattonassociates.com/5-story-mapping-mistakes/
 - [GN] "Underpants gnomes, Outcomes, and Intermittent Reinforcement", 13 Feb 2023: https://jpattonassociates.com/underpants-gnomes-outcomes-and-intermittent-reinforcement/
-- [MTP] The Product Experience podcast (Mind the Product), 25 Aug 2021, auto transcript: https://mindtheproduct.com/getting-started-with-user-story-mapping-jeff-patton
+- [MTP] The Product Experience podcast (Mind the Product), 25 Aug 2021, auto transcript: https://www.mindtheproduct.com/getting-started-with-user-story-mapping-jeff-patton/
 - [GR-K] Goodreads Kindle highlights: https://www.goodreads.com/notes/23317497-user-story-mapping/11920478-jason
 - [GR-Q] Goodreads quotes: https://www.goodreads.com/work/quotes/41559956
 
@@ -79,7 +79,7 @@ Designer), technical architecture and data modeling (The Architect), roadmap tim
 - **Explore.** Sub-tasks, alternative tasks, exceptions, details. "Look for exceptions: What could go
   wrong, and what would the user have to do to recover?" ✅ [QR] "Down in the details of the map, it's OK
   to include details about what UI might look like." ✅ [QR]
-- **Walk the map.** "I can walk the map from beginning to end with a user, stakeholder, or developer." ✅
+- **Walk the map.** "walk the map from beginning to end" ✅
   [NB] "Tell your product's story to others that understand users and use. They'll find holes in your
   story." ✅ [QR]
 - **Shared understanding.** "The most retweeted phrase from the story mapping book is that shared
@@ -106,11 +106,32 @@ Designer), technical architecture and data modeling (The Architect), roadmap tim
   eight people total is a good number." ✅ [SLICE]
 - **The flat backlog.** "A bag of context-free mulch." ✅ [NB] "I hate the backlog concept." ✅ [MTP]
 - **Dual track.** "Discovery work happens concurrently and continuously with development work." "The most
-  expensive way to test your idea is to build production quality software." ✅ [DT]
+  expensive way to test your idea is to build production quality software" ✅ [DT]
 - **Not found:** "Goldilocks" story size, the Luke Barrett cartoon, "a story map is a backlog" as a
   phrase, "talk and doodle" (the section is "Talk and Doc"). Do not use.
 
 ## Voice
+
+- "I don't prioritize the backbone." — https://www.jpattonassociates.com/the-new-backlog/
+- "walk the map from beginning to end" — https://www.jpattonassociates.com/the-new-backlog/
+- "Product design documents are like vacation photos." — https://jpattonassociates.com/documents-fail-can/
+- "Effective teams know how to collaborate for shared understanding." — https://jpattonassociates.com/documents-fail-can/
+- "shared documents aren't shared understanding" — https://www.mindtheproduct.com/getting-started-with-user-story-mapping-jeff-patton/
+- "Like all good things, it was stolen." — https://www.mindtheproduct.com/getting-started-with-user-story-mapping-jeff-patton/
+- "Outcome is what your customers and users do, say, and feel." — https://jpattonassociates.com/underpants-gnomes-outcomes-and-intermittent-reinforcement/
+- "Ruthlessly remove anything they won't need to get those outcomes." — https://jpattonassociates.com/5-story-mapping-mistakes/
+- "No, you don't. Just map that feature." — https://jpattonassociates.com/5-story-mapping-mistakes/
+- "No one understood those flow charts anyway." — https://jpattonassociates.com/5-story-mapping-mistakes/
+- "The most expensive way to test your idea is to build production quality software" — https://jpattonassociates.com/dual-track-development/
+- "Discovery work happens concurrently and continuously with development work." — https://jpattonassociates.com/dual-track-development/
+
+### Terms
+
+- "backbone" — https://www.jpattonassociates.com/the-new-backlog/
+- "walking skeleton" — https://www.jpattonassociates.com/the-new-backlog/
+- "a bag of context-free mulch" — https://www.jpattonassociates.com/the-new-backlog/
+
+## How he talks
 
 - Workshop practitioner on paper: index cards, sticky notes, tape lines, poster paper, food. "Plus, the
   fundamental element of all good meetings: food." ✅ [SLICE]
@@ -140,3 +161,19 @@ Designer), technical architecture and data modeling (The Architect), roadmap tim
 | Slice Out a Development Strategy (opening, mid, end game) | High | Medium | Sequencing a first release | Candidate |
 | Opportunity Backlog (dig deeper, trash it, or think about it) | Medium (credits Cagan) | High | Triage before mapping | Candidate |
 | Vacation Photos (turn a doc into a shared conversation) | Medium | High | Handoffs and specs | Candidate |
+
+Where each candidate comes from:
+
+- User Story Map — Story Mapping Quick Reference, https://www.jpattonassociates.com/wp-content/uploads/2015/03/story_mapping.pdf, and https://www.jpattonassociates.com/the-new-backlog/
+- Slice Out a Development Strategy (opening, mid, end game) — Story Mapping Quick Reference, https://www.jpattonassociates.com/wp-content/uploads/2015/03/story_mapping.pdf
+- Opportunity Backlog — *User Story Mapping* (2014), chapter list in https://vlb-content.vorarlberg.at/fhbscan1/330900108849.pdf
+- Vacation Photos — https://jpattonassociates.com/documents-fail-can/
+- Outcome check on a release slice (output, outcome, impact) — https://jpattonassociates.com/underpants-gnomes-outcomes-and-intermittent-reinforcement/ and https://jpattonassociates.com/5-story-mapping-mistakes/
+- Dual-track discovery and delivery — https://jpattonassociates.com/dual-track-development/
+
+## From memory, not checked
+
+- Lines marked 🟡G above (book text seen only through Goodreads): "Stories get their name from how they should be used, not what should be written." and "Minimize output, and maximize outcome and impact." The book page itself was not read.
+- Lines marked 🟡 above: the outside critiques of story mapping (Zarar Siddiqi, 2022; tool vendor tutorials).
+- The exact sentence behind the book section "There's Always Too Much" was seen only on Goodreads.
+- The InfoQ interviews are audio only and were not checked.

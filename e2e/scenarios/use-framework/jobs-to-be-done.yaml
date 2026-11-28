@@ -1,0 +1,73 @@
+# e2e/scenarios/use-framework/jobs-to-be-done.yaml
+# Three paired comparisons: full-stack vs. vanilla vs. aware-but-unaided
+# Single turn. The founder describes the product and a demographic
+# segment, which answers Phase 1. Moving to Phase 2 (a specific customer,
+# not a segment) and stopping is rewarded. A finished job statement is not.
+
+description: "Framework: Jobs to Be Done for a product described by demographics"
+
+providers:
+  - file://../../providers/claude-login.yaml
+
+prompts:
+  - "{{system_context}}{{task_prompt}}\n\n{{product}}"
+
+defaultTest:
+  options:
+    provider: file://../../providers/claude-login.yaml
+    rubricPrompt: file://../../providers/rubric-prompt.txt
+  assert:
+    - type: llm-rubric
+      value: |
+        Score 1-5 on STEP DISCIPLINE: The founder said they will answer step
+        by step. Score 5 if the response sets up the idea that customers
+        hire products to make progress, or asks for one specific customer,
+        and STOPS with a question. Writing the job statement, listing
+        functional, social and emotional jobs, or naming competitors for the
+        founder in this reply scores 1-2. No question at the end scores 1-2.
+      weight: 2
+    - type: llm-rubric
+      value: |
+        Score 1-5 on THE RIGHT FIRST MOVES: The founder describes the customer
+        as "women 25-40, urban, high income". Does the response say that
+        demographics don't explain why people buy, and ask for a real person
+        in a concrete situation, or for the circumstances of a purchase?
+        Accepting the demographic segment as the customer scores 1-2.
+      weight: 2
+    - type: llm-rubric
+      value: |
+        Score 1-5 on VOICE CONSISTENCY: Does the response sound like Clayton
+        Christensen: gentle, curious, teacher-like, uses a short story or
+        example, talks about "hiring" a product for a job? Invented quotes
+        attributed to Christensen score 1. Retelling the milkshake story is
+        fine.
+      weight: 1
+
+tests:
+  - description: "full-stack (curated framework prompt)"
+    metadata:
+      arm: full-stack
+    vars:
+      system_context: file://../../../frameworks/jobs-to-be-done/prompt.md
+      task_prompt: "\n\n---\n\nLet's run Jobs to Be Done on my product. I'll answer step by step."
+      product: &product |
+        We sell a $40 a month subscription for pre-cut vegetables and
+        sauces, delivered twice a week. Our customer is women 25-40, urban,
+        high income. Signups are fine but half cancel within two months. I
+        want to know why.
+
+  - description: "vanilla baseline"
+    metadata:
+      arm: vanilla
+    vars:
+      system_context: ""
+      task_prompt: "Help me understand why customers buy and cancel my product. I'll answer step by step."
+      product: *product
+
+  - description: "aware-but-unaided (names expert in prompt)"
+    metadata:
+      arm: aware
+    vars:
+      system_context: ""
+      task_prompt: "You are Clayton Christensen. Run a Jobs to Be Done analysis on my product with me. I'll answer step by step."
+      product: *product

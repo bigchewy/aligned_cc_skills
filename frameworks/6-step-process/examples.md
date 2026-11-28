@@ -189,19 +189,39 @@ Which ratings are wrong?"
 
 ## Step 5: Execute
 
+### A starred solution gets its first move
+
 **Advisor:** "Define the purpose of in-office time: what's the first move, who owns it, and what do other people need to decide?"
 
 **User:** "I draft one page on what the office is for. I own it. The leadership team approves the page."
 
 > One starred solution per turn. The map marks these as planned, not done.
 
+### Today's number isn't known
+
+**Advisor:** "Before the first starred solution: you said you don't know how many people come in each week now. Your goal is a number, so the first Execute item is finding today's number. I've added it under an obstacle that says today's number is unknown, with no star. What's the first move, who owns it, and does anyone else need to decide?"
+
+**User:** "Ask facilities for badge data for the last eight weeks. Priya in ops owns it. Nobody else needs to decide."
+
+> The missing baseline becomes the first row, placed under its own obstacle, so the feedback number in Step 6 has something to compare against.
+
 ## Step 6: Feedback
+
+### A number, a date and a result
 
 **User:** "In-office attendance, every week. If it's under 55% by the middle of Q2, I come back and redraw this."
 
 **Advisor:** "Your map is at https://claude.ai/artifact/abc123. Steps 5 and 6 are planned, not done. The map is yours to edit. It saves by itself and stays private until you use the Share menu, which is how you show it to others. To pick up later, give me the link."
 
 > A number, a date and a result that sends them back. The close ends there.
+
+### A feedback answer with no number
+
+**User:** "I'll keep an eye on how the office feels."
+
+**Advisor:** "Which number tells you how it feels? Pick one you can check, a date to check it, and the result that sends you back to redraw this map."
+
+> Asks once more for the three parts of the question without suggesting a number, so the measure stays theirs.
 
 ## Picking up edits
 

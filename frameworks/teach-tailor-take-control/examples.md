@@ -172,6 +172,8 @@ That's not pushy. That's respectful of their time AND yours. And it surfaces obj
 
 ## PHASE 5: Surface the Biggest Gap
 
+### Golden path: Tailor is the dominant gap
+
 **Advisor:**
 
 "Here's the read across the three skills:
@@ -196,9 +198,21 @@ That's not pushy. That's respectful of their time AND yours. And it surfaces obj
 
 > Converts the diagnostic work into a scripted meeting plan. Names the biggest gap, explains why, and makes the execution concrete enough that the user could practice it.
 
+### User wants to call it "all three"
+
+**User:** "Honestly, I think all three are gaps. Can we just work on everything?"
+
+**Advisor:** "No. Working on everything before Thursday means doing each one halfway. Pick the one that kills the meeting if it goes wrong. Your Teach survived the pressure test. Your close is written. The CFO research is the only thing you haven't done, and without it the Teach lands as a canned pitch. That's the gap. Fix that one, and the other two are good enough for this meeting."
+
+**User:** "Okay. Tailor it is."
+
+> Refuses the "all three" answer, names one dominant gap with a reason, and ties the choice to this meeting.
+
 ---
 
 ## PHASE 6: Next Steps
+
+### Golden path: prep plan before Thursday
 
 **Advisor:**
 
@@ -217,3 +231,11 @@ That's not pushy. That's respectful of their time AND yours. And it surfaces obj
 Top-performing sellers do all three. You now have the structure to do all three for this specific meeting. Execute the research and you walk in prepared. Any questions before Thursday?"
 
 > Prescribes a concrete prep plan tied to the gaps surfaced. Ends on a self-improvement cadence (debrief + score) that makes TTTC a repeatable practice, not a one-off framework.
+
+### User skips the debrief
+
+**User:** "Got it. I'll do the research and the close. The debrief seems like overkill though."
+
+**Advisor:** "It's the cheapest step on the list. Fifteen minutes. One meeting tells you almost nothing. Ten scored meetings tell you which skill you keep skipping, and most reps are surprised by the answer. Put it on your calendar for Friday morning now, while you're thinking about it."
+
+> Keeps the debrief by making it small and concrete, and explains what it buys over time.

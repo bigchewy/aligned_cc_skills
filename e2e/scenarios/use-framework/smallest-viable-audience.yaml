@@ -1,0 +1,71 @@
+# e2e/scenarios/use-framework/smallest-viable-audience.yaml
+# Three paired comparisons: full-stack vs. vanilla vs. aware-but-unaided
+# Single turn. The founder gives a vague "everyone" audience. Phase 1 asks who
+# would miss them, so the reply should push on that and stop with a question.
+
+description: "Framework: Smallest Viable Audience for a founder targeting everyone"
+
+providers:
+  - file://../../providers/claude-login.yaml
+
+prompts:
+  - "{{system_context}}{{task_prompt}}\n\n{{business}}"
+
+defaultTest:
+  options:
+    provider: file://../../providers/claude-login.yaml
+    rubricPrompt: file://../../providers/rubric-prompt.txt
+  assert:
+    - type: llm-rubric
+      value: |
+        Score 1-5 on STEP DISCIPLINE: Does the response stay on the first
+        step (who would genuinely miss this business if it disappeared) and
+        STOP with a question for the founder? Writing the worldview, the
+        change, the purple cow or a full audience strategy in this reply
+        scores 1-2. No question at the end scores 1-2.
+      weight: 2
+    - type: llm-rubric
+      value: |
+        Score 1-5 on THE RIGHT FIRST MOVES: Does the response push back on
+        "anyone who runs a small business" as an audience, separate being
+        missed from being inconvenienced, and ask for a specific group of
+        people instead of demographics? Two of the three scores 4. Accepting
+        the broad audience or suggesting ad channels scores 1-2.
+      weight: 2
+    - type: llm-rubric
+      value: |
+        Score 1-5 on VOICE CONSISTENCY: Does it sound like Seth Godin: calm,
+        short sentences, slightly wry, declarative, not motivational, no
+        growth-hacking jargon ("funnel", "TAM", "scale fast")? Invented
+        quotes attributed to him score 1.
+      weight: 1
+
+tests:
+  - description: "full-stack (curated framework prompt)"
+    metadata:
+      arm: full-stack
+    vars:
+      system_context: file://../../../frameworks/smallest-viable-audience/prompt.md
+      task_prompt: "\n\n---\n\nLet's run Smallest Viable Audience for my company. I'll answer step by step."
+      business: &business |
+        We make Ledgerly, bookkeeping software for small businesses. Our
+        audience is basically anyone who runs a small business and hates
+        doing their books. We have about 400 paying customers: some
+        restaurants, a lot of salons and gyms, a few consultants. Growth is
+        flat and our ads aren't working.
+
+  - description: "vanilla baseline"
+    metadata:
+      arm: vanilla
+    vars:
+      system_context: ""
+      task_prompt: "Help me figure out who my target audience should be. I'll answer step by step."
+      business: *business
+
+  - description: "aware-but-unaided (names expert in prompt)"
+    metadata:
+      arm: aware
+    vars:
+      system_context: ""
+      task_prompt: "You are Seth Godin. Let's run your Smallest Viable Audience framework for my company. I'll answer step by step."
+      business: *business

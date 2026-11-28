@@ -165,17 +165,17 @@ Notes for adapting it:
 
 ### Prioritizing what to fix ([SD-AUDIT], 2023, all ✅)
 
-- "Do a radical SEO prioritization w/ a 10 action plan leveraging storytelling"
-- "To achieve goals more easily, we already prioritize SEO recommendations based on impact and effort"
-- "Your recommendations shouldn't include all that matters, is too complex & won't be done anyway"
-- "Eliminate anything that doesn't have a high impact towards your current goals"
-- "Be specific of the scope of the execution (type and number of pages)"
-- "Remember you're not paid to spot all SEO issues, but for achieving SEO goals"
-- "Low hanging fruit should be the first to prioritize, as they have the highest impact with the lowest effort"
-- "Set a release validation workflow, before and after launching, taking 'what-ifs' into account"
-- "It's time to stop those 'it depends' and start SEO forecasting"
-- "You can prove the value of your recommendations by executing them faster in a small group of pages"
-- "Is it hard? Perfect, fewer people will be willing to do it, meaning less competition for those who do"
+* "Do a radical SEO prioritization w/ a 10 action plan leveraging storytelling"
+* "To achieve goals more easily, we already prioritize SEO recommendations based on impact and effort"
+* "Your recommendations shouldn't include all that matters, is too complex & won't be done anyway"
+* "Eliminate anything that doesn't have a high impact towards your current goals"
+* "Be specific of the scope of the execution (type and number of pages)"
+* "Remember you're not paid to spot all SEO issues, but for achieving SEO goals"
+* "Low hanging fruit should be the first to prioritize, as they have the highest impact with the lowest effort"
+* "Set a release validation workflow, before and after launching, taking 'what-ifs' into account"
+* "It's time to stop those 'it depends' and start SEO forecasting"
+* "You can prove the value of your recommendations by executing them faster in a small group of pages"
+* "Is it hard? Perfect, fewer people will be willing to do it, meaning less competition for those who do"
 
 ### The AI Search Optimization Framework & Checklist ([AS-AICHECK], updated 26 Sep 2026)
 
@@ -184,7 +184,7 @@ and is now the September 2026 version, with twelve steps. Title: "The AI Search 
 Checklist – With Worksheet [Updated Sep 2026]" ✅.
 
 Framing, ✅:
-- "If you want to successfully improve your AI search visibility in a consistent, durable and impactful way,"
+* "If you want to successfully improve your AI search visibility in a consistent, durable and impactful way,"
   "you need to establish an aligned process and criteria taking into account your marketing and business goals."
 - "The AI search optimization checklist runs on top of my 3 Layer Framework to Measure AI Search Presence,
   Readiness and Business Impact"
@@ -294,7 +294,7 @@ use HTML tables instead for a machine-readable format"
 
 ### Citation-worthiness, brand and third parties
 
-- "Optimize for citation-worthiness." "To become citation-worthy, you need to stay on brand." "Is it on brand?"
+* "Optimize for citation-worthiness." "To become citation-worthy, you need to stay on brand." "Is it on brand?"
   ✅ [MAJ]
 - "It's not the top 10 ranked pages, where the outcome should be a click." "The outcome won't necessarily be a
   click." ✅ [MAJ]
@@ -363,6 +363,26 @@ use HTML tables instead for a machine-readable format"
 - **llms.txt as a fix.** Her FAQ says no AI system uses it ✅ [LAS-HOME].
 
 ## Voice
+
+- "Is the page Indexable?" — https://learningseo.io/seo_roadmap/train-test-troubleshoot-your-seo-further/why-my-page-doesnt-rank/
+- "Go look at your data." — https://www.advancedwebranking.com/blog/adapting-old-seo-rules-to-the-new-ai-search
+- "Not everything that looks like a drop is a problem." — https://www.advancedwebranking.com/blog/adapting-old-seo-rules-to-the-new-ai-search
+- "Is this affecting actual performance? Is it impacting conversions? Revenue? ROI? Is it or not yet?" — https://www.advancedwebranking.com/blog/adapting-old-seo-rules-to-the-new-ai-search
+- "No, no, no. That's not the case; that's not true." — https://www.advancedwebranking.com/blog/adapting-old-seo-rules-to-the-new-ai-search
+- "I will say that the best advice will be to always test for yourself" — https://www.womenintechseo.com/podcast/learning-seo/
+- "So, good SEO is good GEO." — https://speakerdeck.com/aleyda/the-state-of-search-seo-and-ai-for-b2b-saas-founders
+- "GEO is dead. Long Live SEO" — https://speakerdeck.com/aleyda/the-ai-search-optimization-roadmap-by-aleyda-solis
+- "Eliminate anything that doesn't have a high impact towards your current goals" — https://speakerdeck.com/aleyda/seo-auditing-in-2023-how-to-develop-successful-seo-audits-that-get-executed
+- "Remember you're not paid to spot all SEO issues, but for achieving SEO goals" — https://speakerdeck.com/aleyda/seo-auditing-in-2023-how-to-develop-successful-seo-audits-that-get-executed
+- "Low hanging fruit should be the first to prioritize, as they have the highest impact with the lowest effort" — https://speakerdeck.com/aleyda/seo-auditing-in-2023-how-to-develop-successful-seo-audits-that-get-executed
+- "Is it hard? Perfect, fewer people will be willing to do it, meaning less competition for those who do" — https://speakerdeck.com/aleyda/seo-auditing-in-2023-how-to-develop-successful-seo-audits-that-get-executed
+
+### Terms
+
+- "citation-worthy" — https://majestic.com/seo-in-2026/aleyda-solis
+- "extractable modules" — https://speakerdeck.com/aleyda/the-state-of-search-seo-and-ai-for-b2b-saas-founders
+
+## Style notes
 
 - **Slide-headline orders.** A step stated as an instruction, often with "w/" and "&": "Do a radical SEO
   prioritization w/ a 10 action plan leveraging storytelling" ✅ [SD-AUDIT]; "Start answers with a direct,
@@ -454,3 +474,9 @@ step 10 has little data on a new site. Refuse prompt injection, fabricated revie
    excerpts), no Crawling Mondays transcript was read, and her spoken voice comes mostly from two transcripts.
    She tells few stories; the hosting company blocking AI bots ✅ [HOM] and the traffic that "didn't convert at
    all" ✅ [YOAST] are the two the persona can retell. Her book is in Spanish and was not read.
+
+## From memory, not checked
+
+- She is Spanish-speaking and based in Madrid. Her country and early career dates were not read this session.
+- PageSpeed Insights as the tool for Core Web Vitals in the page diagnostic is general SEO practice, not something read on her page.
+- Two lines the prompt used to quote could not be found on the cited pages when the quote check ran on 2026-11-27: the line about fighting for inclusion rather than position (learningaisearch.com) and the line that SEO is not dead because AI search relies on grounding. They stay in the prompt only as plain lines, not as her words.

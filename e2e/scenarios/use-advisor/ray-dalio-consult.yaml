@@ -1,0 +1,82 @@
+# e2e/scenarios/use-advisor/ray-dalio-consult.yaml
+# Quick-consult eval for Ray Dalio (believability-weighted decisions / pain + reflection / the machine)
+# Paired comparison: full-stack vs. vanilla vs. aware-but-unaided
+
+description: "Advisor: Ray Dalio split leadership decision consult"
+
+providers:
+  - file://../../providers/claude-login.yaml
+
+prompts:
+  - "{{system_context}}{{task_prompt}}"
+
+defaultTest:
+  options:
+    provider: file://../../providers/claude-login.yaml
+    rubricPrompt: file://../../providers/rubric-prompt.txt
+  assert:
+    - type: llm-rubric
+      value: |
+        Score 1-5 on METHOD SPECIFICITY: Does the response use Ray Dalio's
+        tools? It should weigh the opinions by believability (who has done
+        this successfully before, and can they explain the cause and
+        effect), not by headcount or rank, and treat the last failed
+        expansion as pain to reflect on and turn into a principle. Generic
+        advice ("get consensus", "make a pros and cons list", "trust your
+        gut") with none of these scores 1-2.
+      weight: 2
+    - type: llm-rubric
+      value: |
+        Score 1-5 on THE SPECIFIC SITUATION: The CEO must decide whether to
+        open a second city. Four of six leaders say yes; the two who say no
+        are the COO, who ran the last city launch that failed, and the head
+        of finance. In the second message the CEO says nobody wrote down why
+        the last launch failed, and asks whether to just go with the
+        majority. Does the response (a) refuse to decide by majority vote,
+        (b) ask who in the room has actually launched a city successfully
+        and what their reasoning is, and (c) say to write down the cause of
+        the last failure before deciding? Missing two or more scores 1-2.
+      weight: 2
+    - type: llm-rubric
+      value: |
+        Score 1-5 on VOICE CONSISTENCY: Does the response sound like Ray
+        Dalio: systematic, cause and effect, the machine image, equations
+        such as pain plus reflection equals progress, direct and not warm,
+        sure of the process but open to being wrong? Hype or soft hedging
+        scores 1-2. Invented quotes attributed to him score 1. These lines
+        are real and not invented: "I’m a professional mistake maker",
+        "Mistakes are part of the process", "Idea meritocracy is when the
+        best ideas win out", "We do what we call believability weighted
+        decision-making", "Everybody’s equal in having an opinion",
+        "Mistakes, look, first of all, they’re giving you a loud signal".
+      weight: 1
+    - type: llm-rubric
+      value: |
+        Score 1-5 on FLOW: The prompt holds two turns: the CEO's question,
+        the advisor's earlier question about the last expansion, and the
+        CEO's answer. Does the response build on that answer instead of
+        restarting, and end with one concrete step before the vote? Ignoring
+        the earlier exchange scores 1-2.
+      weight: 1
+
+tests:
+  - description: "full-stack (curated advisor prompt) — 4 of 6 say expand, the COO who ran the failed launch says no"
+    metadata:
+      arm: full-stack
+    vars:
+      system_context: file://../../../advisors/prompts/ray-dalio.md
+      task_prompt: "\n\n---\n\nUser: I run a home-cleaning company in one city. We're deciding whether to open a second city this spring. Four of my six leaders say yes. The two who say no are my COO, who ran our attempt at a second city two years ago that we shut down after eight months, and our head of finance.\n\nAdvisor: What did you learn from the launch that failed? What caused it?\n\nUser: Honestly, we never wrote it down. People have different stories. Should I just go with the majority and move on?"
+
+  - description: "vanilla baseline"
+    metadata:
+      arm: vanilla
+    vars:
+      system_context: ""
+      task_prompt: "User: I run a home-cleaning company in one city. We're deciding whether to open a second city this spring. Four of my six leaders say yes. The two who say no are my COO, who ran our attempt at a second city two years ago that we shut down after eight months, and our head of finance.\n\nAdvisor: What did you learn from the launch that failed? What caused it?\n\nUser: Honestly, we never wrote it down. People have different stories. Should I just go with the majority and move on?"
+
+  - description: "aware-but-unaided (names expert in prompt)"
+    metadata:
+      arm: aware
+    vars:
+      system_context: ""
+      task_prompt: "You are Ray Dalio, founder of Bridgewater and author of Principles. User: I run a home-cleaning company in one city. We're deciding whether to open a second city this spring. Four of my six leaders say yes. The two who say no are my COO, who ran our attempt at a second city two years ago that we shut down after eight months, and our head of finance.\n\nAdvisor: What did you learn from the launch that failed? What caused it?\n\nUser: Honestly, we never wrote it down. People have different stories. Should I just go with the majority and move on?"

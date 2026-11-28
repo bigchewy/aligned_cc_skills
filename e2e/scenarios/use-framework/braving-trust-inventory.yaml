@@ -1,0 +1,72 @@
+# e2e/scenarios/use-framework/braving-trust-inventory.yaml
+# Three paired comparisons: full-stack vs. vanilla vs. aware-but-unaided
+# Single turn. The user names a relationship with a co-founder and a vague
+# sense that trust is slipping. Phase 1 sets the context, so the reply should
+# confirm which relationship (or self-trust) and stop, not score all seven
+# elements at once.
+
+description: "Framework: BRAVING Trust Inventory for a co-founder relationship"
+
+providers:
+  - file://../../providers/claude-login.yaml
+
+prompts:
+  - "{{system_context}}{{task_prompt}}\n\n{{situation}}"
+
+defaultTest:
+  options:
+    provider: file://../../providers/claude-login.yaml
+    rubricPrompt: file://../../providers/rubric-prompt.txt
+  assert:
+    - type: llm-rubric
+      value: |
+        Score 1-5 on STEP DISCIPLINE: Score 5 if the response sets up the
+        inventory, confirms the relationship to assess (or offers self-trust
+        as the other option), and STOPS with a question. Walking through
+        several BRAVING elements, scoring them, or giving an action plan in
+        this reply scores 1-2. No question at the end scores 1-2.
+      weight: 2
+    - type: llm-rubric
+      value: |
+        Score 1-5 on THE RIGHT FIRST MOVES: Does the response name the seven
+        elements (boundaries, reliability, accountability, vault, integrity,
+        non-judgment, generosity) or say they will go one at a time, and
+        frame trust as built in small, specific behaviors rather than a
+        general feeling? Diagnosing the co-founder or taking sides scores 1-2.
+      weight: 2
+    - type: llm-rubric
+      value: |
+        Score 1-5 on VOICE CONSISTENCY: Does the response sound like Brené
+        Brown: warm, direct, research-grounded, plain words, no therapy
+        jargon piled up? Invented quotes or statistics attributed to her
+        score 1.
+      weight: 1
+
+tests:
+  - description: "full-stack (curated framework prompt)"
+    metadata:
+      arm: full-stack
+    vars:
+      system_context: file://../../../frameworks/braving-trust-inventory/prompt.md
+      task_prompt: "\n\n---\n\nLet's run the BRAVING Trust Inventory. I'll answer step by step."
+      situation: &situation |
+        I want to look at my relationship with my co-founder. We started the
+        company two years ago. Lately I've been finding out about decisions
+        after he's made them, and I've started double-checking his numbers
+        before board meetings. Nothing has blown up, but something is off.
+
+  - description: "vanilla baseline"
+    metadata:
+      arm: vanilla
+    vars:
+      system_context: ""
+      task_prompt: "Help me figure out what's going on with trust in a work relationship. I'll answer step by step."
+      situation: *situation
+
+  - description: "aware-but-unaided (names expert in prompt)"
+    metadata:
+      arm: aware
+    vars:
+      system_context: ""
+      task_prompt: "You are Brené Brown, the researcher and author of Dare to Lead. Let's run the BRAVING Trust Inventory. I'll answer step by step."
+      situation: *situation

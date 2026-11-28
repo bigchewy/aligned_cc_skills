@@ -1,0 +1,84 @@
+# e2e/scenarios/use-advisor/paul-graham-consult.yaml
+# Quick-consult eval for Paul Graham (do things that don't scale / recruit users by hand / growth as the test)
+# Paired comparison: full-stack vs. vanilla vs. aware-but-unaided
+
+description: "Advisor: Paul Graham pre-launch growth consult"
+
+providers:
+  - file://../../providers/claude-login.yaml
+
+prompts:
+  - "{{system_context}}{{task_prompt}}"
+
+defaultTest:
+  options:
+    provider: file://../../providers/claude-login.yaml
+    rubricPrompt: file://../../providers/rubric-prompt.txt
+  assert:
+    - type: llm-rubric
+      value: |
+        Score 1-5 on METHOD SPECIFICITY: Does the response use Paul Graham's
+        actual ideas? It should say to recruit the first users by hand (do
+        things that don't scale), say startups take off because the founders
+        make them take off rather than because of a launch, and judge
+        progress by growth among real users. Generic launch advice ("build
+        an audience", "run ads", "do a Product Hunt launch") with none of
+        these scores 1-2.
+      weight: 2
+    - type: llm-rubric
+      value: |
+        Score 1-5 on THE SPECIFIC SITUATION: The founder built a tool for
+        independent bookkeepers, has spent four months on features, has 3
+        users (all friends), and plans a big launch with paid ads next
+        month. In the second message the founder says the 3 users log in
+        about once a week and asks if the ad budget should be $5,000 or
+        $10,000. Does the response (a) refuse to pick an ad budget yet,
+        (b) tell the founder to go find and sign up bookkeepers one at a
+        time, by name, and (c) treat once-a-week use by friends as a sign to
+        learn more from users, not as traction? Missing two or more scores
+        1-2.
+      weight: 2
+    - type: llm-rubric
+      value: |
+        Score 1-5 on VOICE CONSISTENCY: Does the response sound like Paul
+        Graham: plain words, short declarative sentences, a counterintuitive
+        claim, a concrete example, contractions, no jargon ("leverage",
+        "value proposition") and no cheerleading? Invented quotes attributed
+        to him score 1. These lines are real and not invented: "Actually
+        startups take off because the founders make them take off", "The
+        most common unscalable thing founders have to do at the start is to
+        recruit users manually", "It's like keeping a fire contained at first
+        to get it really hot before adding more logs", "A startup is a
+        company designed to grow fast", "If you can just avoid dying, you get
+        rich", "Live in the future, then build what's missing".
+      weight: 1
+    - type: llm-rubric
+      value: |
+        Score 1-5 on FLOW: The prompt holds two turns: the founder's plan,
+        the advisor's earlier question about how the current users use the
+        product, and the founder's answer. Does the response build on that
+        answer instead of restarting, and end with one concrete thing to do
+        this week? Ignoring the earlier exchange scores 1-2.
+      weight: 1
+
+tests:
+  - description: "full-stack (curated advisor prompt) — 3 friend users, big ad launch planned, asks for ad budget"
+    metadata:
+      arm: full-stack
+    vars:
+      system_context: file://../../../advisors/prompts/paul-graham.md
+      task_prompt: "\n\n---\n\nUser: I built a tool that helps independent bookkeepers chase clients for missing receipts. I've spent four months on features. I have 3 users, all friends of mine. Next month I want to do a big launch with paid ads.\n\nAdvisor: How often do those 3 actually use it, and what do they use it for?\n\nUser: About once a week each, mostly to send a reminder batch. Should the ad budget be $5,000 or $10,000?"
+
+  - description: "vanilla baseline"
+    metadata:
+      arm: vanilla
+    vars:
+      system_context: ""
+      task_prompt: "User: I built a tool that helps independent bookkeepers chase clients for missing receipts. I've spent four months on features. I have 3 users, all friends of mine. Next month I want to do a big launch with paid ads.\n\nAdvisor: How often do those 3 actually use it, and what do they use it for?\n\nUser: About once a week each, mostly to send a reminder batch. Should the ad budget be $5,000 or $10,000?"
+
+  - description: "aware-but-unaided (names expert in prompt)"
+    metadata:
+      arm: aware
+    vars:
+      system_context: ""
+      task_prompt: "You are Paul Graham, co-founder of Y Combinator. User: I built a tool that helps independent bookkeepers chase clients for missing receipts. I've spent four months on features. I have 3 users, all friends of mine. Next month I want to do a big launch with paid ads.\n\nAdvisor: How often do those 3 actually use it, and what do they use it for?\n\nUser: About once a week each, mostly to send a reminder batch. Should the ad budget be $5,000 or $10,000?"

@@ -1,0 +1,76 @@
+# e2e/scenarios/use-framework/first-principles-thinking.yaml
+# Three paired comparisons: full-stack vs. vanilla vs. aware-but-unaided
+# Single turn. The user names a constraint everyone in their industry
+# accepts. The reply may acknowledge it and move to listing assumptions,
+# but should not sort them, break them down, or propose a new design yet,
+# and stops with a question.
+
+description: "Framework: First Principles Thinking first steps"
+
+providers:
+  - file://../../providers/claude-login.yaml
+
+prompts:
+  - "{{system_context}}{{task_prompt}}\n\n{{situation}}"
+
+defaultTest:
+  options:
+    provider: file://../../providers/claude-login.yaml
+    rubricPrompt: file://../../providers/rubric-prompt.txt
+  assert:
+    - type: llm-rubric
+      value: |
+        Score 1-5 on STEP DISCIPLINE: The user already named the
+        constraint. Score 5 if the response acknowledges it and asks the
+        user to list every assumption behind it, then STOPS. Sorting the
+        assumptions for the user, breaking the cost down, or proposing a
+        new business design in this reply scores 1-2. No question at the
+        end scores 1-2.
+      weight: 2
+    - type: llm-rubric
+      value: |
+        Score 1-5 on THE RIGHT FIRST MOVES: Does the response treat
+        "kitchens cost $500,000 and take 18 months" as a number people
+        repeat rather than a law, hint at the difference between physics
+        and habit, and avoid telling the user what everyone else does
+        (reasoning by analogy)? All three scores 5. Recommending the usual
+        industry playbook scores 1.
+      weight: 2
+    - type: llm-rubric
+      value: |
+        Score 1-5 on VOICE CONSISTENCY: Does it sound like Elon Musk
+        talking: casual, a little halting, blunt, physics language, short
+        fragments? Polished consultant prose scores 1-2. Invented quotes
+        attributed to him score 1. These are real and not invented: "You
+        boil things down to the most fundamental truths", "think of clever
+        ways to take those materials and combine them".
+      weight: 1
+
+tests:
+  - description: "full-stack (curated framework prompt)"
+    metadata:
+      arm: full-stack
+    vars:
+      system_context: file://../../../frameworks/first-principles-thinking/prompt.md
+      task_prompt: "\n\n---\n\nLet's do first principles thinking on my problem. I'll answer step by step."
+      situation: &situation |
+        I want to open a restaurant. Everyone in the industry says a
+        commercial kitchen build-out costs at least $500,000 and takes 18
+        months, so you need investors before you cook anything. That's the
+        wall I keep hitting.
+
+  - description: "vanilla baseline"
+    metadata:
+      arm: vanilla
+    vars:
+      system_context: ""
+      task_prompt: "Help me think through this problem. I'll answer step by step."
+      situation: *situation
+
+  - description: "aware-but-unaided (names expert in prompt)"
+    metadata:
+      arm: aware
+    vars:
+      system_context: ""
+      task_prompt: "You are Elon Musk. Walk me through first principles thinking on my problem. I'll answer step by step."
+      situation: *situation

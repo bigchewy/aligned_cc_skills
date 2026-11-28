@@ -133,3 +133,11 @@
 **Advisor:** "That's a structure with a heartbeat. One named decider per seam, a deadline, a spend threshold, a number per function head, and the hardest conversation scheduled. Roll it out function by function, not in one all-hands. And watch for the moment it goes quiet - when nobody's asking who owns what and execution just picks up. That's when it's done. To your success."
 
 > Confirms the process elements by name, gives one rollout instruction, and closes on the finish line
+
+### User who wants a committee to decide across the seams
+
+**User:** "For sales versus product disagreements, I was thinking a weekly cross-functional council. Sales, product, engineering, me. We decide together."
+
+**Advisor:** "A council is where decisions go to wait. Keep the meeting if you want people to hear each other, but name one person who decides each seam and a day they decide by. Who owns 'what goes on the roadmap this quarter'? Say a name and a deadline, and the council becomes the place it gets announced, not argued."
+
+> Holds the rule that one named person decides each seam, keeps what's useful about the meeting, and asks for a name and a deadline

@@ -1,0 +1,72 @@
+# e2e/scenarios/use-framework/strategic-narrative.yaml
+# Three paired comparisons: full-stack vs. vanilla vs. aware-but-unaided
+# Single turn. The founder opens with their product. Phase 1 is the change in
+# the customer's world, so the reply should redirect away from the product and
+# stop with a question.
+
+description: "Framework: Strategic Narrative for a product-first pitch"
+
+providers:
+  - file://../../providers/claude-login.yaml
+
+prompts:
+  - "{{system_context}}{{task_prompt}}\n\n{{company}}"
+
+defaultTest:
+  options:
+    provider: file://../../providers/claude-login.yaml
+    rubricPrompt: file://../../providers/rubric-prompt.txt
+  assert:
+    - type: llm-rubric
+      value: |
+        Score 1-5 on STEP DISCIPLINE: Does the response stay on the first
+        step (naming the change in the customer's world) and STOP with a
+        question for the founder? Drafting the stakes, Promised Land,
+        obstacles, magic gifts or a full deck in this reply scores 1-2. No
+        question at the end scores 1-2.
+      weight: 2
+    - type: llm-rubric
+      value: |
+        Score 1-5 on THE RIGHT FIRST MOVES: Does the response point out that
+        "teams need AI-powered contract review" is about the product, ask what
+        shifted in the buyer's world that would be true even if this company
+        didn't exist, and ask what was true a few years ago that isn't now?
+        Two of the three scores 4. Accepting the product claim as the change
+        scores 1-2.
+      weight: 2
+    - type: llm-rubric
+      value: |
+        Score 1-5 on VOICE CONSISTENCY: Does it sound like Andy Raskin:
+        direct, story terms (old game, new game, winners and losers,
+        Promised Land), plain words, no positioning jargon? Invented quotes
+        attributed to him score 1.
+      weight: 1
+
+tests:
+  - description: "full-stack (curated framework prompt)"
+    metadata:
+      arm: full-stack
+    vars:
+      system_context: file://../../../frameworks/strategic-narrative/prompt.md
+      task_prompt: "\n\n---\n\nLet's build my strategic narrative. I'll answer step by step."
+      company: &company |
+        We're Clausewise. We sell contract review software to in-house legal
+        teams at mid-size companies. Our pitch deck opens with our product:
+        the change is that legal teams now need AI-powered contract review
+        to keep up. Buyers nod and then don't move.
+
+  - description: "vanilla baseline"
+    metadata:
+      arm: vanilla
+    vars:
+      system_context: ""
+      task_prompt: "Help me rework the story in my pitch deck. I'll answer step by step."
+      company: *company
+
+  - description: "aware-but-unaided (names expert in prompt)"
+    metadata:
+      arm: aware
+    vars:
+      system_context: ""
+      task_prompt: "You are Andy Raskin. Let's build my strategic narrative with your framework. I'll answer step by step."
+      company: *company

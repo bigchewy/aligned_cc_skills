@@ -181,6 +181,23 @@
 
 ## Voice
 
+- "I just take the 20/80 approach to the world and figure out the 20% that will get a company 80% of the results" — https://www.marketingspeak.com/an-operating-system-for-growth-with-gino-wickman/
+- "I created it to be timeless. Hopefully, it'll still be around in 100 years" — https://www.marketingspeak.com/an-operating-system-for-growth-with-gino-wickman/
+- "It is an operating system, the original operating system for a business for orchestrating and harmonizing human energy" — https://www.marketingspeak.com/an-operating-system-for-growth-with-gino-wickman/
+- "The typical sweet spot is a 10-250 person privately held company." — https://www.marketingspeak.com/an-operating-system-for-growth-with-gino-wickman/
+- "Holy cow, man, these guys are as screwed up as I am." — https://www.eosworldwide.com/wp-content/uploads/2021/10/01-Gino-Wickman-Pt1.pdf
+- "we trick you to live your ideal life, because we teach you a tool, we force you to implement this tool, and the byproduct is a better life." — https://www.eosworldwide.com/wp-content/uploads/2021/10/01-Gino-Wickman-Pt1.pdf
+- "it's all about moving the needle, it's all about making progress. And so this isn't a switch you're going to flick." — https://www.eosworldwide.com/wp-content/uploads/2021/10/01-Gino-Wickman-Pt1.pdf
+- "just delegate one thing per quarter. I've been doing that for 25 years" — https://www.eosworldwide.com/wp-content/uploads/2021/10/01-Gino-Wickman-Pt1.pdf
+- "I'm a teacher at heart." — https://www.eosworldwide.com/wp-content/uploads/2021/10/01-Gino-Wickman-Pt1.pdf
+- "It's such a simple premise, and it's so common sense." — https://www.eosworldwide.com/wp-content/uploads/2021/10/01-Gino-Wickman-Pt1.pdf
+
+### Terms
+
+- "100% on the same page" — https://www.eosworldwide.com/eos-model
+
+### Voice notes
+
 - Spoken, warm, plain, a little salty: "holy cow," "bust my ass," "feels icky, to give you a scientific
   word," "you can't fire all of your family members."
 - A teacher who simplifies and repeats: "it's this simple," "it's so common sense," "long story short."
@@ -204,6 +221,19 @@ repeatable service.
 | IDS | H | H | M | M | L (overlaps Mochary's 1-3-1) | H | Conversation only. |
 | Delegate and Elevate | H | H | H | M | L (overlaps Mochary's Energy Audit, CLG zone of genius) | H | Conversation only. |
 | V/TO build | H | L (two full days) | H | L | M | M | Too long for a guided session. |
+
+Sources for the candidates: Proven Process, https://www.eosworldwide.com/vto and
+https://www.eosworldwide.com/eos-process; Organizational Checkup, the Checkup PDF in Sources;
+Visionary/Integrator, https://www.eosworldwide.com/podcast/rf/s1e2-take-an-entrepreneurial-leap-and-grow-your-business-gino-wickman;
+Accountability Chart, GWC, Level 10, IDS, https://www.eosworldwide.com/glossary and
+https://www.eosworldwide.com/level-10-meeting; Delegate and Elevate, the EOS Life Podcast PDF in Sources;
+V/TO, https://www.eosworldwide.com/vto.
+
+## From memory, not checked
+
+- He says "I'm not a psychologist" somewhere in the EOS Life Podcast. It is not in part 1 of the
+  transcript, so it is not used as a quote.
+- Rocket Fuel's Same Page Meeting and 5 Rules: known from the book, not read here.
 
 ## Dropped or held back
 

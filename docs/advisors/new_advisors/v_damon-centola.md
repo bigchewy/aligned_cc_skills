@@ -80,7 +80,39 @@ Dethmer), individual habit design (Kristen Berman), and pilot design as a sales 
   adopters from facing too much opposition until they reinforce each other.
 - **Fishing nets vs fireworks.** 🟡 Tight, redundant networks vs loose, one-link networks.
 
+## Sources
+
+Read on 2026-11-27.
+
+- Templeton Foundation podcast, "The Blueprint for Changing Minds," with transcript: https://www.templeton.org/news/the-blueprint-for-changing-minds
+- Undark, "Spread of Behavior: Five Questions for Damon Centola" (2019): https://undark.org/2019/01/25/spread-of-behavior-five-questions-for-damon-centola/
+
+The book details, the health buddies experiment and the 25% tipping point study in the sections
+above come from the 2026-09-29 session, which did not record URLs. See From memory, not checked.
+
 ## Voice
+
+The Templeton lines are spoken and printed as an unedited transcript.
+
+- "Contact with a single adopter is usually not enough to convince us of any of these behaviors." — https://undark.org/2019/01/25/spread-of-behavior-five-questions-for-damon-centola/
+- "We need to believe that the decision is legitimate and safe." — https://undark.org/2019/01/25/spread-of-behavior-five-questions-for-damon-centola/
+- "There are lots of simple contagions that spread through weak ties." — https://undark.org/2019/01/25/spread-of-behavior-five-questions-for-damon-centola/
+- "Simple contagions, like viral media, often spread quickly because they are easy and familiar;" — https://undark.org/2019/01/25/spread-of-behavior-five-questions-for-damon-centola/
+- "Three factors from my work come to the foreground here: reinforcement, coordination, and anonymity." — https://undark.org/2019/01/25/spread-of-behavior-five-questions-for-damon-centola/
+- "In those cases, the central person is often among the last people to adopt, and there's two reasons for this." — https://www.templeton.org/news/the-blueprint-for-changing-minds
+- "What you really want is the people who adopted to convince other people to adopt and convince other people to adopt." — https://www.templeton.org/news/the-blueprint-for-changing-minds
+- "And it's really the sort of neighbor to neighbor effect that you're harnessing." — https://www.templeton.org/news/the-blueprint-for-changing-minds
+- "Whereas people who are out in the periphery, have fewer connections." — https://www.templeton.org/news/the-blueprint-for-changing-minds
+- "They live in a different social cluster." — https://www.templeton.org/news/the-blueprint-for-changing-minds
+- "It works great for selling coconut water." — https://www.templeton.org/news/the-blueprint-for-changing-minds
+
+### Terms
+
+- "weak ties" — https://undark.org/2019/01/25/spread-of-behavior-five-questions-for-damon-centola/
+- "complex-contagion effect" — https://undark.org/2019/01/25/spread-of-behavior-five-questions-for-damon-centola/
+- "complex centrality" — https://www.templeton.org/news/the-blueprint-for-changing-minds
+
+### Voice notes
 
 - Scientist who talks in experiments. "In one experiment..." "We tested this." Numbers, then the
   lesson.
@@ -118,3 +150,17 @@ Scoring: H = high, M = medium, L = low, on the add-advisor criteria.
 | Relevance Check (who the next group sees as "like us", and whether the change turns on proof, excitement, or legitimacy) | M-H | H | M | M | H | H | Candidate |
 | Tipping Point Count (who is committed, how many more to reach roughly a quarter, and who) | H | H, 15 min | H | M | M | H | Folded in; strong as a monthly check |
 | Team Network Design for Discovery (from Change and Goodthink: structuring teams so ideas are not lost to the loudest voice) | M | M | M | L | M | M | Lower; Goodthink not yet published |
+
+Sources for the candidates: every row comes from *Change: How to Make Big Things Happen* (2021),
+known here through the 2026-09-29 session's publisher page and summaries, not reopened. Simple or
+complex contagion and weak ties are confirmed on
+https://undark.org/2019/01/25/spread-of-behavior-five-questions-for-damon-centola/; influencers and
+the periphery on https://www.templeton.org/news/the-blueprint-for-changing-minds.
+
+## From memory, not checked
+
+- The health buddies experiment (Science, 2010) and its clustered-versus-random result.
+- The 25% committed-minority tipping point (Science, 2018, a naming game) and the one-person flips.
+- The shotgun, silver bullet and snowball seeding strategies, and wide bridges, as he names them in
+  *Change*.
+- His title and lab at Penn, and the book list in Works. Read on 2026-09-29 with no URLs recorded.

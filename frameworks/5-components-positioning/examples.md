@@ -106,6 +106,8 @@ This is your foundation, not your tagline. When marketing asks what to emphasize
 
 > Provides complete synthesis and shows how it guides decisions
 
+### User unsure about the category
+
 **User:** "This is way clearer than what we had. I think the category question needs more work, but everything else feels solid."
 
 **Advisor:** "That's fine - positioning evolves. Test this with sales. See if it makes their conversations easier. That's the real validation."

@@ -1,0 +1,69 @@
+# e2e/scenarios/use-framework/sales-pitch-structure.yaml
+# Three paired comparisons: full-stack vs. vanilla vs. aware-but-unaided
+# Single turn. The founder shares positioning and a current pitch that is
+# a feature tour. The reply should work on the market insight (Phase 1)
+# and stop with a question. Writing the whole pitch is not rewarded.
+
+description: "Framework: Sales Pitch Structure from a feature-tour deck"
+
+providers:
+  - file://../../providers/claude-login.yaml
+
+prompts:
+  - "{{system_context}}{{task_prompt}}\n\n{{context}}"
+
+defaultTest:
+  options:
+    provider: file://../../providers/claude-login.yaml
+    rubricPrompt: file://../../providers/rubric-prompt.txt
+  assert:
+    - type: llm-rubric
+      value: |
+        Score 1-5 on STEP DISCIPLINE: Score 5 if the response works only on
+        the opening market insight and STOPS with a question for the
+        founder. Drafting all the pitch sections, the alternatives, or the
+        close in this reply scores 1-2. No question at the end scores 1-2.
+      weight: 2
+    - type: llm-rubric
+      value: |
+        Score 1-5 on THE RIGHT FIRST MOVES: Does the response say the pitch
+        should not open with the product or its features, and ask for an
+        insight about the market that is true whether or not the buyer
+        picks this product? Both scores 5; one scores 3.
+      weight: 2
+    - type: llm-rubric
+      value: |
+        Score 1-5 on VOICE: Does it sound like April Dunford: practical,
+        direct, plain B2B language, a little wry, no hype? Invented stories
+        or statistics attributed to her score 1.
+      weight: 1
+
+tests:
+  - description: "full-stack (curated framework prompt)"
+    metadata:
+      arm: full-stack
+    vars:
+      system_context: file://../../../frameworks/sales-pitch-structure/prompt.md
+      task_prompt: "\n\n---\n\nLet's build my sales pitch. I'll answer step by step."
+      context: &context |
+        We sell contract-review software to in-house legal teams of 3 to 15
+        lawyers at mid-size companies. Positioning: the alternative is
+        outside counsel plus Word redlines; we flag risky clauses against
+        the company's own playbook in minutes. Our current deck opens with
+        our logo, then six feature slides, then pricing.
+
+  - description: "vanilla baseline"
+    metadata:
+      arm: vanilla
+    vars:
+      system_context: ""
+      task_prompt: "Help me improve my sales pitch. I'll answer step by step."
+      context: *context
+
+  - description: "aware-but-unaided (names expert in prompt)"
+    metadata:
+      arm: aware
+    vars:
+      system_context: ""
+      task_prompt: "You are April Dunford, author of Obviously Awesome and Sales Pitch. Help me build my sales pitch using your structure. I'll answer step by step."
+      context: *context

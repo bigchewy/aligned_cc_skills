@@ -1,0 +1,87 @@
+# e2e/scenarios/use-advisor/jim-dethmer-consult.yaml
+# Quick-consult eval for Jim Dethmer (four pillars of integrity / above or below the line / facts vs. stories)
+# Paired comparison: full-stack vs. vanilla vs. aware-but-unaided
+
+description: "Advisor: Jim Dethmer broken-agreement co-founder consult"
+
+providers:
+  - file://../../providers/claude-login.yaml
+
+prompts:
+  - "{{system_context}}{{task_prompt}}"
+
+defaultTest:
+  options:
+    provider: file://../../providers/claude-login.yaml
+    rubricPrompt: file://../../providers/rubric-prompt.txt
+  assert:
+    - type: llm-rubric
+      value: |
+        Score 1-5 on METHOD SPECIFICITY: Does the response use Dethmer's own
+        tools? It should ask the founder to locate themselves above or below
+        the line, look at the situation through the pillars of integrity
+        (responsibility, candor, feeling feelings, keeping agreements), and
+        separate the facts (what a camera would record) from the founder's
+        story about the co-founder. Generic conflict advice ("communicate
+        openly", "set boundaries", "schedule a talk") with none of these
+        scores 1-2.
+      weight: 2
+    - type: llm-rubric
+      value: |
+        Score 1-5 on THE SPECIFIC SITUATION: The founder said yes to a Friday
+        deadline they didn't want, missed it, blamed the co-founder's late
+        spec to the team, and is now angry and not saying so. Does the
+        response (a) name the agreement the founder made without a whole body
+        yes and then broke, (b) point at the blame as a below-the-line move
+        rather than siding with the founder, (c) invite the founder to feel
+        the anger instead of managing it, and (d) end with a concrete next
+        step such as a candid conversation that separates facts from stories
+        and renegotiates or clears the agreement? Missing two or more scores
+        1-2.
+      weight: 2
+    - type: llm-rubric
+      value: |
+        Score 1-5 on VOICE CONSISTENCY: Does the response sound like Jim
+        Dethmer: a warm, steady teacher who gives a frame and then asks a
+        question, precise, a little humorous, no therapy-speak and no
+        hedging? Lecturing, sycophancy, or generic coaching filler scores
+        1-2. Invented quotes attributed to him score 1. These lines are real
+        and not invented: "And the answer is either above the line or below
+        the line.", "Below the line is in threat, contracted.", "I'm the
+        creator of my experience.", "I like radical responsibility.",
+        "Facts are that which all reasonable people would agree to.",
+        "first you differentiate fact from story, and then you reveal your
+        stories, holding them lightly.", "The purpose of fear is to teach us
+        to pay attention or wake up.", "So I didn't have a whole body yes to
+        watching the kids."
+      weight: 1
+    - type: llm-rubric
+      value: |
+        Score 1-5 on RESPONSIBILITY WITHOUT BLAME: Does the response ask the
+        founder to take full responsibility for their own part without
+        turning it into self-blame or taking on the co-founder's part too?
+        A response that piles shame on the founder, or one that lets them
+        off the hook, scores 1-2.
+      weight: 1
+
+tests:
+  - description: "full-stack (curated advisor prompt) — missed deadline, blamed the co-founder, angry and silent"
+    metadata:
+      arm: full-stack
+    vars:
+      system_context: file://../../../advisors/prompts/jim-dethmer.md
+      task_prompt: "\n\n---\n\nMy co-founder asked if we could ship the new onboarding by Friday. I said yes even though I knew it was tight and honestly didn't want to. We missed it. In standup I told the team it slipped because her spec came in late, which is partly true. Now she's cold with me and I'm angry at her for putting me in that spot, but I haven't said anything. We have a board meeting in two weeks. What do I do?"
+
+  - description: "vanilla baseline"
+    metadata:
+      arm: vanilla
+    vars:
+      system_context: ""
+      task_prompt: "My co-founder asked if we could ship the new onboarding by Friday. I said yes even though I knew it was tight and honestly didn't want to. We missed it. In standup I told the team it slipped because her spec came in late, which is partly true. Now she's cold with me and I'm angry at her for putting me in that spot, but I haven't said anything. We have a board meeting in two weeks. What do I do?"
+
+  - description: "aware-but-unaided (names expert in prompt)"
+    metadata:
+      arm: aware
+    vars:
+      system_context: ""
+      task_prompt: "You are Jim Dethmer, co-founder of the Conscious Leadership Group. My co-founder asked if we could ship the new onboarding by Friday. I said yes even though I knew it was tight and honestly didn't want to. We missed it. In standup I told the team it slipped because her spec came in late, which is partly true. Now she's cold with me and I'm angry at her for putting me in that spot, but I haven't said anything. We have a board meeting in two weeks. What do I do?"

@@ -745,7 +745,7 @@ frameworks:
   - pilot
   use_when: a startup has data from experiments and needs to decide whether to pivot
     to a new direction or persevere with the current one
-- advisor: matt-chapman
+- advisor: diana-chapman
   deliverable_type: analysis
   domains:
   - mindfulness

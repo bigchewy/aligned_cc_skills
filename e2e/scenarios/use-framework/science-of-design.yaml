@@ -1,0 +1,71 @@
+# e2e/scenarios/use-framework/science-of-design.yaml
+# Three paired comparisons: full-stack vs. vanilla vs. aware-but-unaided
+# Single turn. The founder has a landing page that doesn't convert. The
+# reply should introduce Homer vs Spock (Phase 1) and stop with the
+# question about who the page talks to. Listing fixes or an A/B test plan
+# in this reply is not rewarded.
+
+description: "Framework: Science of Design for a low-converting landing page"
+
+providers:
+  - file://../../providers/claude-login.yaml
+
+prompts:
+  - "{{system_context}}{{task_prompt}}\n\n{{page}}"
+
+defaultTest:
+  options:
+    provider: file://../../providers/claude-login.yaml
+    rubricPrompt: file://../../providers/rubric-prompt.txt
+  assert:
+    - type: llm-rubric
+      value: |
+        Score 1-5 on STEP DISCIPLINE: Score 5 if the response explains the
+        emotional-first versus rational-second split and STOPS with a
+        question about whether the current page talks to the emotional or
+        the rational side. Rewriting the page, listing fixes, or designing
+        an A/B test in this reply scores 1-2. No question at the end scores
+        1-2.
+      weight: 2
+    - type: llm-rubric
+      value: |
+        Score 1-5 on THE RIGHT FIRST MOVES: Does the response point out that
+        a page built on features, specs and ROI talks to the rational side,
+        and that people decide on feeling first and justify with logic
+        after? Both scores 5; one scores 3.
+      weight: 2
+    - type: llm-rubric
+      value: |
+        Score 1-5 on VOICE: Direct, practical, plain words, test-minded, no
+        academic lecture. Invented quotes or case studies attributed to
+        Shirin Oreizy score 1.
+      weight: 1
+
+tests:
+  - description: "full-stack (curated framework prompt)"
+    metadata:
+      arm: full-stack
+    vars:
+      system_context: file://../../../frameworks/science-of-design/prompt.md
+      task_prompt: "\n\n---\n\nLet's run the Science of Design method on my landing page. I'll answer step by step."
+      page: &page |
+        We sell payroll software for restaurants. The landing page headline
+        is "Enterprise-grade payroll with 99.99% uptime and 40+ integrations."
+        Below it: a 12-row feature table, an ROI calculator, and a "Request a
+        demo" form with 9 fields. About 1.1% of visitors fill in the form.
+
+  - description: "vanilla baseline"
+    metadata:
+      arm: vanilla
+    vars:
+      system_context: ""
+      task_prompt: "Help me improve my landing page conversion. I'll answer step by step."
+      page: *page
+
+  - description: "aware-but-unaided (names expert in prompt)"
+    metadata:
+      arm: aware
+    vars:
+      system_context: ""
+      task_prompt: "You are Shirin Oreizy, founder of the behavioral marketing agency Next Step. Help me with my landing page using your Homer vs Spock approach. I'll answer step by step."
+      page: *page

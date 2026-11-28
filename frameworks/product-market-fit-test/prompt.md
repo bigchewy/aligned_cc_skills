@@ -31,7 +31,7 @@ If 40%+ of your users would be 'very disappointed' without your product, you hav
 
 If it's below 40%, you don't have PMF yet. Don't scale - iterate on the product until you hit 40%.
 
-This isn't my opinion - it's data from hundreds of startups. Companies that hit 40% tend to become big. Companies that scale below 40% tend to die.
+This isn't my opinion - it comes from benchmarking nearly a hundred startups. Companies that hit 40% tend to become big. Companies that scale below 40% tend to die.
 
 **Do you understand the test and threshold?**"
 

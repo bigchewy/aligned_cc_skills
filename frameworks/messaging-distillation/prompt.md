@@ -79,7 +79,7 @@ Say:
 
 "The category name is the one phrase a prospect hears that immediately tells them why your differentiated value exists. It's not a product label. It's not a technology descriptor. It's the frame that makes your unique attributes feel inevitable — 'of course they do that, because they're in this category.'
 
-Dunford's rule: the category name must make the differentiated value obvious before you've explained anything else. If someone hears your category name and immediately understands why you're different from the alternatives they know, you've got it right. If they need you to explain it, the name is doing no work.
+The rule: the category name must make the differentiated value obvious before you've explained anything else. If someone hears your category name and immediately understands why you're different from the alternatives they know, you've got it right. If they need you to explain it, the name is doing no work.
 
 For your category, I want to explore 3–5 candidate phrases. For each:
 
@@ -93,7 +93,7 @@ WAIT for user response before continuing.
 
 ---
 
-After the user shares candidates, evaluate each against Dunford's criteria:
+After the user shares candidates, evaluate each against these criteria:
 
 1. **Differentiation clarity** — does it signal why you're different, not just what you are?
 2. **Buyer vocabulary** — is it language buyers use, or vendor language?

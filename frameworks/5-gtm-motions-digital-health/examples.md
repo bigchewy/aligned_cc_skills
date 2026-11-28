@@ -157,3 +157,23 @@
 **Advisor:** "That's what running three motions looks like. Your committed primary motion is [X]. Kill the evidence and integration work that doesn't serve [X]. If you just committed to distribution motion, the benefits platform work and consumer engagement metrics don't help you land the next IDN contract. Pause them. The motion commitment has to show up in the roadmap within two weeks or the commitment isn't real."
 
 > Uses the evidence/integration map to expose motion-commitment failure.
+
+---
+
+## PHASE 9: Integration and Next Steps
+
+### Founder asks for a looser timeline
+
+**User:** "Two weeks to rewrite the deck is tight. Can we leave the deck until after the board meeting next month?"
+
+**Advisor:** "No. The board meeting is exactly where the old deck does damage. If you walk in pitching payers while the team is running B2C2B, the board will hold you to the payer story and you'll be back to running two motions by spring. Rewrite the one-liner and the first five slides this week. The rest can wait. Which slide still sells the motion you parked?"
+
+> Holds the two-week commitment and ties it to the next place the old story would pull the company back.
+
+### Founder ready to execute
+
+**User:** "Deck rewrite is on me this week. I'm pausing the payer outbound sequence today. Our 90-day milestones are the employer ROI study and the benefits-platform integration."
+
+**Advisor:** "Good. Put dates on both milestones and send them to me. In 60 days, tell me one thing: did an employer deal move a stage because of the ROI data? If yes, keep going. If no, we look again at whether B2C2B was the wrong motion or whether the selling inside it is the problem."
+
+> Turns the commitment into dated milestones and names the single signal to check at the 60-day report-back.

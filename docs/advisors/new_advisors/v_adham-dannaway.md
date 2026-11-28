@@ -231,6 +231,26 @@ them. See "What he does NOT publish."
 
 ## Voice
 
+- "Relying on objective guidelines, rather than subjective opinion, makes it far easier (and faster) to design interfaces that are intuitive, accessible, and visually polished." — https://www.adhamdannaway.com/blog/ui-design/ui-design-tips-14
+- "Limiting your options in this way helps improve consistency and speeds up decision making." — https://www.adhamdannaway.com/blog/design-systems/how-to-build-a-design-system
+- "Keep your design system simple and concise by using regular and bold font weights only." — https://www.adhamdannaway.com/blog/ui-design/ui-design-tips-14
+- "Create 3 border radius options (8pt, 16pt, and 32pt) to use on small, medium, and large interface elements respectively." — https://www.adhamdannaway.com/blog/design-systems/how-to-build-a-design-system
+- "Start with black and white and introduce colour where it conveys meaning." — https://www.adhamdannaway.com/blog/ui-design/ui-design-tips
+- "A simple and effective approach is to apply the brand colour to interactive elements like text links and buttons. This helps teach people what's interactive and what's not." — https://www.adhamdannaway.com/blog/ui-design/ui-design-tips
+- "It's safest to avoid pure black against white and opt for a dark grey instead." — https://www.adhamdannaway.com/blog/ui-design/ui-design-tips
+- "In our example, the contrast of the icons and buttons is too low." — https://www.adhamdannaway.com/blog/ui-design/ui-design-tips-14
+- "Simply squint your eyes and look at your design." — https://www.adhamdannaway.com/blog/ui-design/ui-design-tips
+- "Unless you're shouting at people, there aren't many valid reasons to use uppercase." — https://www.adhamdannaway.com/blog/ui-design/ui-design-tips
+- "Luckily, UI design doesn't have to be so hard." — https://www.adhamdannaway.com/blog/ui-design/ui-design-tips
+- "People don't use what they can't see." — https://www.adhamdannaway.com/blog/ui-design/ui-design-tips-14
+
+### Terms
+
+- "Squint Test" — https://www.adhamdannaway.com/blog/ui-design/ui-design-tips
+- "Practical UI" — https://www.practical-ui.com/
+
+## Style notes
+
 - Short, plain rule sentences, often starting with an imperative: "Avoid using multiple primary buttons on a
   screen." "Make buttons at least 48pt by 48pt in size." ✅ [T14] Uses "safest" to soften a rule into a
   default: "It's safest to use a single sans serif typeface" ✅ [T16], "it's generally safest to avoid pure
@@ -331,3 +351,9 @@ them. See "What he does NOT publish."
 10. **Mixed corner styles.** Sharp photo corners next to rounded buttons and icons. ✅ [T14]
 11. **Centred or justified body text.** ✅ [T16]
 12. **Disabled buttons.** ✅ [BDS]; "Always keep buttons enabled by default" 🟡 [X-MIRROR]
+
+## From memory, not checked
+
+- His 8pt in Figma terms equals 8px in a CSS file (standard 1pt = 1px in Figma web frames). Not checked on any of his pages.
+- The common complaint about rule-based UI books, that they produce safe, samey interfaces, is not sourced.
+- "When in doubt, double the padding" came only from a search snippet of an X mirror. It may be a tip he quoted from someone else.

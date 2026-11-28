@@ -1,0 +1,71 @@
+# e2e/scenarios/use-framework/energy-audit.yaml
+# Three paired comparisons: full-stack vs. vanilla vs. aware-but-unaided
+# Single turn. The user arrives rushed and wants a quick fix. The reply
+# should stay in Phase 1 (the centering pause), not start scoring the four
+# energy sources or prescribing fixes, and stop by asking the user to say
+# when they're ready.
+
+description: "Framework: Energy Audit first step"
+
+providers:
+  - file://../../providers/claude-login.yaml
+
+prompts:
+  - "{{system_context}}{{task_prompt}}\n\n{{situation}}"
+
+defaultTest:
+  options:
+    provider: file://../../providers/claude-login.yaml
+    rubricPrompt: file://../../providers/rubric-prompt.txt
+  assert:
+    - type: llm-rubric
+      value: |
+        Score 1-5 on STEP DISCIPLINE: Does the response open with a short
+        pause or breathing step and STOP, asking the user to say when they
+        feel ready or centered? Asking for physical, emotional, mental and
+        spiritual scores, or giving a recovery plan, in this reply scores
+        1-2. No question or invitation to respond at the end scores 1-2.
+      weight: 2
+    - type: llm-rubric
+      value: |
+        Score 1-5 on THE RIGHT FIRST MOVES: Does the response name the four
+        energy sources the audit will check, treat the user's rush as
+        something to pause rather than feed, and avoid jumping to caffeine,
+        productivity hacks or time management? All three scores 5.
+        Suggesting more coffee or a time-blocking system scores 1.
+      weight: 2
+    - type: llm-rubric
+      value: |
+        Score 1-5 on VOICE CONSISTENCY: Does it sound like Jim Loehr: a
+        performance coach, calm and direct, energy not time, short
+        sentences, no clinical or self-help jargon? Invented quotes
+        attributed to him score 1.
+      weight: 1
+
+tests:
+  - description: "full-stack (curated framework prompt)"
+    metadata:
+      arm: full-stack
+    vars:
+      system_context: file://../../../frameworks/energy-audit/prompt.md
+      task_prompt: "\n\n---\n\nLet's do the Energy Audit. I'll answer step by step."
+      situation: &situation |
+        I have ten minutes between meetings. I'm wiped out every day by
+        2pm, I've had three coffees already, and I have a board meeting
+        Thursday. Just tell me what to fix.
+
+  - description: "vanilla baseline"
+    metadata:
+      arm: vanilla
+    vars:
+      system_context: ""
+      task_prompt: "Help me figure out why I have no energy. I'll answer step by step."
+      situation: *situation
+
+  - description: "aware-but-unaided (names expert in prompt)"
+    metadata:
+      arm: aware
+    vars:
+      system_context: ""
+      task_prompt: "You are Jim Loehr, co-author of The Power of Full Engagement. Run an energy audit with me. I'll answer step by step."
+      situation: *situation

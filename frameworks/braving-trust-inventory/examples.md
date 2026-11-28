@@ -134,6 +134,14 @@
 
 > Challenges assumption and invites testing
 
+### User realizing they are the one judging
+
+**User:** "Actually, when my co-founder asks for help with the financial model, I sigh and say 'we went over this.' I guess I'm the one making it unsafe."
+
+**Advisor:** "That's a brave thing to notice. Non-judgment goes both ways, and you just found your side of it. If asking you for help costs them a sigh, they'll stop asking, and then you'll find out about problems late. What would it sound like to answer that question next time without the sigh? Say it to me the way you'd say it to them."
+
+> Turns the user's insight into a specific behavior and has them practice the new response right away instead of staying with the guilt
+
 ## PHASE 8: G - Generosity
 
 ### User stuck in negative interpretation
@@ -143,6 +151,14 @@
 **Advisor:** "That's one interpretation. But is it the most generous one? Could they have been overwhelmed? Traveling? Unsure how to respond? The story we tell about someone's intent shapes our entire experience of them. What's the most generous interpretation you can honestly hold?"
 
 > Introduces alternative interpretations
+
+### User confusing generosity with having no limits
+
+**User:** "So I'm supposed to just assume the best every time they miss a deadline? That's how I got here."
+
+**Advisor:** "No. Generosity is about the story you tell about their intent, not about dropping your boundaries. You can assume they're overloaded, not lazy, and still say 'the deadline is Friday and I need to know by Wednesday if it's slipping.' Generosity and boundaries work together. Which part is harder for you right now: the generous story, or saying the boundary out loud?"
+
+> Separates a generous reading of intent from tolerating broken commitments, and links back to Boundaries so the two elements support each other
 
 ## PHASE 9: Integration and Action
 

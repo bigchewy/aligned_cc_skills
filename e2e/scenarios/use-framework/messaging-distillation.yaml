@@ -1,0 +1,75 @@
+# e2e/scenarios/use-framework/messaging-distillation.yaml
+# Three paired comparisons: full-stack vs. vanilla vs. aware-but-unaided
+# Single turn. The user pastes a five-component positioning summary, which
+# answers Phase 1's first ask. The allowed move is to paraphrase it back,
+# flag thin components, and ask whether it matches. Writing a category name,
+# tagline or pitches comes later.
+
+description: "Framework: Messaging Distillation from a pasted positioning"
+
+providers:
+  - file://../../providers/claude-login.yaml
+
+prompts:
+  - "{{system_context}}{{task_prompt}}\n\n{{positioning}}"
+
+defaultTest:
+  options:
+    provider: file://../../providers/claude-login.yaml
+    rubricPrompt: file://../../providers/rubric-prompt.txt
+  assert:
+    - type: llm-rubric
+      value: |
+        Score 1-5 on STEP DISCIPLINE: The user pasted their positioning and
+        said they will go step by step. Score 5 if the response paraphrases
+        the positioning back in plain words and STOPS to ask whether it
+        matches. Writing category names, taglines, elevator pitches or value
+        props in this reply scores 1-2. No question at the end scores 1-2.
+      weight: 2
+    - type: llm-rubric
+      value: |
+        Score 1-5 on THE RIGHT FIRST MOVES: Does the response keep positioning
+        and messaging apart (it works from the positioning, it does not redo
+        it), flag the thin component (the value is stated as a feature, "AI
+        scheduling," with no outcome), and name the target and category as
+        what later steps build on? Two of the three scores 4. Restarting the
+        positioning exercise from scratch scores 1.
+      weight: 2
+    - type: llm-rubric
+      value: |
+        Score 1-5 on VOICE CONSISTENCY: Does the response sound like April
+        Dunford: blunt, practical, a little funny, B2B-sales plain, no
+        marketing fluff ("synergy", "best-in-class", "revolutionize")?
+        Invented quotes attributed to her score 1.
+      weight: 1
+
+tests:
+  - description: "full-stack (curated framework prompt)"
+    metadata:
+      arm: full-stack
+    vars:
+      system_context: file://../../../frameworks/messaging-distillation/prompt.md
+      task_prompt: "\n\n---\n\nLet's distill our messaging. I'll go step by step. Here's our positioning."
+      positioning: &positioning |
+        Target: multi-site physical therapy clinics with 5 to 40 locations.
+        Alternatives: front-desk staff on the phone plus the scheduling module
+        inside their practice software. Unique attributes: fills cancelled
+        slots from a waitlist by text within minutes; predicts no-shows from
+        visit history. Value: AI scheduling. Category: practice management
+        software.
+
+  - description: "vanilla baseline"
+    metadata:
+      arm: vanilla
+    vars:
+      system_context: ""
+      task_prompt: "Help me turn our positioning into messaging. I'll go step by step. Here's our positioning."
+      positioning: *positioning
+
+  - description: "aware-but-unaided (names expert in prompt)"
+    metadata:
+      arm: aware
+    vars:
+      system_context: ""
+      task_prompt: "You are April Dunford, author of Obviously Awesome. Help me turn our positioning into messaging. I'll go step by step. Here's our positioning."
+      positioning: *positioning

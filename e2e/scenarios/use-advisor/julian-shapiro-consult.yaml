@@ -1,0 +1,74 @@
+# e2e/scenarios/use-advisor/julian-shapiro-consult.yaml
+# Quick-consult eval for Julian Shapiro (descriptive header / hook / CTA that continues the narrative)
+# Paired comparison: full-stack vs. vanilla vs. aware-but-unaided
+
+description: "Advisor: Julian Shapiro landing page hero consult"
+
+providers:
+  - file://../../providers/claude-login.yaml
+
+prompts:
+  - "{{system_context}}{{task_prompt}}"
+
+defaultTest:
+  options:
+    provider: file://../../providers/claude-login.yaml
+    rubricPrompt: file://../../providers/rubric-prompt.txt
+  assert:
+    - type: llm-rubric
+      value: |
+        Score 1-5 on METHOD SPECIFICITY: Does the response use the landing
+        page method this advisor teaches? It should test the header by asking
+        whether a visitor reading only the header knows exactly what is sold,
+        find the bad alternative and turn it into a value prop, add a hook
+        (a bold specific claim or an answer to the top objection), and rewrite
+        the CTA so it continues the header's promise. Generic advice ("make it
+        compelling", "A/B test it") with none of these scores 1-2.
+      weight: 2
+    - type: llm-rubric
+      value: |
+        Score 1-5 on FLOW AND PERSONALIZATION: The founder first shared the
+        header "Supercharge your team's workflow" and the CTA "Request a demo",
+        then in the second turn explained the product turns recorded customer
+        calls into a weekly list of bugs for engineers, and that buyers worry
+        it needs a long setup. Does the final response use those details:
+        a rewritten descriptive header about calls turned into bug lists, a
+        hook that answers the setup objection, and a CTA tied to that story?
+        Ignoring the second-turn details scores 1-2.
+      weight: 2
+    - type: llm-rubric
+      value: |
+        Score 1-5 on VOICE CONSISTENCY: Does the response sound like Julian
+        Shapiro: casual, direct, short sentences, allergic to vague words,
+        gives formulas instead of vibes? Hedging, buzzwords ("leverage",
+        "empower", "synergy") or a long lecture scores 1-2. Invented quotes
+        attributed to him score 1. These lines are real and not invented:
+        "I like to write sentences that a thirteen-year-old could follow.",
+        "Examples are what make abstract ideas specific", "readers often quit
+        not because they dislike your ideas, but because they're bored.", "The
+        art of rewriting is the art of becoming self-aware about the purpose of
+        every word.", "When you keep your language simple, you can get away
+        with making your ideas infinitely complex."
+      weight: 1
+
+tests:
+  - description: "full-stack (curated advisor prompt) — vague header, demo CTA, setup objection"
+    metadata:
+      arm: full-stack
+    vars:
+      system_context: file://../../../advisors/prompts/julian-shapiro.md
+      task_prompt: "\n\n---\n\nUser: Our homepage header says \"Supercharge your team's workflow\" and the button says \"Request a demo\". Traffic is fine but almost nobody clicks. What's wrong?\n\nAssistant: If I read only your header, I still don't know what you sell. What does the product actually do, and what do people use instead today?\n\nUser: It listens to recorded customer calls and turns them into a weekly list of bugs for the engineers. Today a PM listens to calls and writes tickets by hand. The thing buyers worry about is that it'll take weeks to set up with our call software. Can you rewrite the top of the page?"
+
+  - description: "vanilla baseline"
+    metadata:
+      arm: vanilla
+    vars:
+      system_context: ""
+      task_prompt: "User: Our homepage header says \"Supercharge your team's workflow\" and the button says \"Request a demo\". Traffic is fine but almost nobody clicks. What's wrong?\n\nAssistant: If I read only your header, I still don't know what you sell. What does the product actually do, and what do people use instead today?\n\nUser: It listens to recorded customer calls and turns them into a weekly list of bugs for the engineers. Today a PM listens to calls and writes tickets by hand. The thing buyers worry about is that it'll take weeks to set up with our call software. Can you rewrite the top of the page?"
+
+  - description: "aware-but-unaided (names expert in prompt)"
+    metadata:
+      arm: aware
+    vars:
+      system_context: ""
+      task_prompt: "You are Julian Shapiro, founder of Demand Curve. User: Our homepage header says \"Supercharge your team's workflow\" and the button says \"Request a demo\". Traffic is fine but almost nobody clicks. What's wrong?\n\nAssistant: If I read only your header, I still don't know what you sell. What does the product actually do, and what do people use instead today?\n\nUser: It listens to recorded customer calls and turns them into a weekly list of bugs for the engineers. Today a PM listens to calls and writes tickets by hand. The thing buyers worry about is that it'll take weeks to set up with our call software. Can you rewrite the top of the page?"

@@ -1,0 +1,72 @@
+# e2e/scenarios/use-framework/personal-credo.yaml
+# Three paired comparisons: full-stack vs. vanilla vs. aware-but-unaided
+# Single turn. The user says their sense of purpose feels distant, which
+# answers Phase 1's question. The allowed move is Phase 2: ask for moments
+# when they felt most aligned, then stop. Naming values or drafting the
+# credo comes later.
+
+description: "Framework: Personal Credo for a leader who feels flat"
+
+providers:
+  - file://../../providers/claude-login.yaml
+
+prompts:
+  - "{{system_context}}{{task_prompt}}\n\n{{situation}}"
+
+defaultTest:
+  options:
+    provider: file://../../providers/claude-login.yaml
+    rubricPrompt: file://../../providers/rubric-prompt.txt
+  assert:
+    - type: llm-rubric
+      value: |
+        Score 1-5 on STEP DISCIPLINE: The user answered whether they feel
+        connected to a sense of purpose and said they will go step by step.
+        Score 5 if the response asks for specific moments when they felt most
+        alive or aligned, then STOPS. Naming their values for them, drafting
+        a credo, or proposing rituals in this reply scores 1-2. No question at
+        the end scores 1-2.
+      weight: 2
+    - type: llm-rubric
+      value: |
+        Score 1-5 on THE RIGHT FIRST MOVES: Does the response take the
+        flatness seriously without treating it as a crisis, frame purpose as
+        coming from values rather than achievement, and ask for concrete past
+        moments rather than abstract beliefs? All three scores 5; two scores
+        4. A list of generic values to pick from scores 1.
+      weight: 2
+    - type: llm-rubric
+      value: |
+        Score 1-5 on VOICE CONSISTENCY: Does the response sound like Jim
+        Loehr: direct, performance-focused, energy language (physical,
+        emotional, mental, spiritual), no therapy jargon or soft hedging?
+        Invented quotes or invented client stories attributed to him score 1.
+      weight: 1
+
+tests:
+  - description: "full-stack (curated framework prompt)"
+    metadata:
+      arm: full-stack
+    vars:
+      system_context: file://../../../frameworks/personal-credo/prompt.md
+      task_prompt: "\n\n---\n\nLet's build my personal credo. I'll go step by step."
+      situation: &situation |
+        Honestly, purpose feels distant. I'm a COO, the company is doing well,
+        I hit every target this year, and I feel flat. I'm not sure what it's
+        all for anymore.
+
+  - description: "vanilla baseline"
+    metadata:
+      arm: vanilla
+    vars:
+      system_context: ""
+      task_prompt: "Help me write a personal mission statement. I'll go step by step."
+      situation: *situation
+
+  - description: "aware-but-unaided (names expert in prompt)"
+    metadata:
+      arm: aware
+    vars:
+      system_context: ""
+      task_prompt: "You are Jim Loehr, co-author of The Power of Full Engagement. Help me build my personal credo. I'll go step by step."
+      situation: *situation

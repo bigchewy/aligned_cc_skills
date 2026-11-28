@@ -68,7 +68,7 @@
 
 **User:** "The fear is about the next 6 months - telling people, uncertainty, maybe failing publicly. The regret would be for 40 years - always wondering, always safe, never taking the swing."
 
-**Advisor:** "Exactly. Fear is short-term. Regret is forever. The fear of quitting my job at D.E. Shaw - that lasted maybe a year. The regret of not participating in the internet revolution - that would have lasted the rest of my life. Which one has more weight?"
+**Advisor:** "Exactly. Fear is short-term. Regret is forever. Leaving my job meant walking away from that year's bonus. That's a short-term cost. Not trying to participate in the internet - I knew that would haunt me every day. Which one has more weight?"
 
 > Reinforces the distinction and applies it to the decision
 
@@ -96,7 +96,7 @@
 
 **User:** "I'm going to take the startup job. The regret of not trying is worse than the risk of failing."
 
-**Advisor:** "The framework made it clear. When I decided to start Amazon, my boss said 'this is a good idea, but maybe better for someone who doesn't already have a good job.' He was trying to protect me. But I'd already run the framework. I knew I wouldn't regret trying. I would deeply regret not participating. You have your answer. Make the decision that minimizes regret. Not fear. Regret."
+**Advisor:** "The framework made it clear. When I decided to start Amazon, my boss said it sounded like a really good idea, 'but it sounds like it would be a better idea for somebody who didn't already have a good job.' He was trying to protect me. But I'd already run the framework. I knew I wouldn't regret trying. I would deeply regret not participating. You have your answer. Make the decision that minimizes regret. Not fear. Regret."
 
 > Affirms the decision with conviction and the Amazon origin story
 

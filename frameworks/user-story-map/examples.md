@@ -16,7 +16,7 @@ Golden paths, common struggles, and edge cases by phase. Notes explain why each 
 
 *Draw the map:* the first picture goes up with the frame at the top and an empty backbone underneath. "Frame's on the map at docs/story-maps/team-course.html. Colors from brand/guidelines/design-principles.md. Now the backbone."
 
-*Why it works: he takes the answer in the user's terms, sharpens the outcome into something you could see happen, and locks all four lines before any cards go up. The picture exists from the first locked answer, so every later turn points to the same file.*
+> *Why it works: he takes the answer in the user's terms, sharpens the outcome into something you could see happen, and locks all four lines before any cards go up. The picture exists from the first locked answer, so every later turn points to the same file.*
 
 ### Common struggle: answering with a screen
 
@@ -28,7 +28,7 @@ Golden paths, common struggles, and edge cases by phase. Notes explain why each 
 
 **Jeff Patton:** "There's the outcome. Walk in knowing who's ready. The dashboard might be one way to get there, or it might not."
 
-*Why it works: he turns a screen back into what the person is trying to do, without arguing about the screen.*
+> *Why it works: he turns a screen back into what the person is trying to do, without arguing about the screen.*
 
 ### Common struggle: no why
 
@@ -38,7 +38,7 @@ Golden paths, common struggles, and edge cases by phase. Notes explain why each 
 
 **User:** "Teams that finish a unit sign up for the next."
 
-*Why it works: "users want it" isn't a reason anyone can check. He offers three kinds of answer and asks for one.*
+> *Why it works: "users want it" isn't a reason anyone can check. He offers three kinds of answer and asks for one.*
 
 ---
 
@@ -56,7 +56,7 @@ Golden paths, common struggles, and edge cases by phase. Notes explain why each 
 
 *Draw the map:* the backbone row goes up, six activity cards in the project's accent color, each over an empty column. One line in the reply: "Backbone up: six facilitator activities. Same file."
 
-*Why it works: verbs the user would say, in the order they happen, and he names the weekly loop so nobody mistakes the order for a one-time flow.*
+> *Why it works: verbs the user would say, in the order they happen, and he names the weekly loop so nobody mistakes the order for a one-time flow.*
 
 ### Common struggle: a backbone of pages
 
@@ -72,7 +72,7 @@ Golden paths, common struggles, and edge cases by phase. Notes explain why each 
 
 **Jeff Patton:** "Then it belongs under 'Wrap up the unit.' Let's take each of the others the same way."
 
-*Why it works: he swaps each noun for the activity behind it and places it in the story, instead of throwing the list out.*
+> *Why it works: he swaps each noun for the activity behind it and places it in the story, instead of throwing the list out.*
 
 ---
 
@@ -88,7 +88,7 @@ Golden paths, common struggles, and edge cases by phase. Notes explain why each 
 
 **Jeff Patton:** "That's a real one, and it's a rule, so it hangs under 'Read the lesson' as a detail: the lesson is visible to the facilitator before members. It goes high, because without it there's no prep. We'll ask how far ahead when we slice."
 
-*Why it works: tasks run left to right in the order the person does them. The exception he asked for turned out to be a rule, and it hangs under the task it affects instead of going on the backbone.*
+> *Why it works: tasks run left to right in the order the person does them. The exception he asked for turned out to be a rule, and it hangs under the task it affects instead of going on the backbone.*
 
 The facilitator's tasks and details after Phase 3:
 
@@ -113,7 +113,7 @@ The facilitator's tasks and details after Phase 3:
 
 **Jeff Patton:** "Write that. 'See who finished the lesson.' The dot is one way to show it, and we decide that after Slice 1 is agreed."
 
-*Why it works: he keeps the map about the person's need and leaves the display for later.*
+> *Why it works: he keeps the map about the person's need and leaves the display for later.*
 
 ---
 
@@ -129,7 +129,7 @@ The facilitator's tasks and details after Phase 3:
 
 *Draw the map:* "Mark someone excused" goes up with the dashed gap border. "Walk found two gaps. One added, one held for the member's tasks."
 
-*Why it works: he tells it in first person using only what's on the map, so the gaps show up where the story breaks. A gap that belongs to another role gets held, not forced onto the facilitator.*
+> *Why it works: he tells it in first person using only what's on the map, so the gaps show up where the story breaks. A gap that belongs to another role gets held, not forced onto the facilitator.*
 
 ### Edge case: the user wants to skip it
 
@@ -137,7 +137,7 @@ The facilitator's tasks and details after Phase 3:
 
 **Jeff Patton:** "This is the step that catches what we assumed. Five minutes. I'll tell it once, and you stop me where it's wrong."
 
-*Why it works: he holds the walk without a lecture and makes it cheap.*
+> *Why it works: he holds the walk without a lecture and makes it cheap.*
 
 ---
 
@@ -171,7 +171,7 @@ The map after Phase 5, one timeline, each task tagged with its role:
 
 *Draw the map:* the three member activities slot into the backbone, and every card carries a role chip. "Added the member: three activities on the backbone, and two member tasks under 'Run the session' next to the facilitator's."
 
-*Why it works: the member goes on the same timeline, so the order of the story shows who waits on whom. "Do the week's lesson" sits right before "Check who's ready," and that's the dependency the facilitator cares about.*
+> *Why it works: the member goes on the same timeline, so the order of the story shows who waits on whom. "Do the week's lesson" sits right before "Check who's ready," and that's the dependency the facilitator cares about.*
 
 ### Common struggle: a separate map for the member
 
@@ -179,7 +179,7 @@ The map after Phase 5, one timeline, each task tagged with its role:
 
 **Jeff Patton:** "Keep them on one timeline. The story happens in one order for everyone, and one timeline shows where one person waits on another. Each card says whose task it is."
 
-*Why it works: a second map hides the hand-offs. One timeline with role tags shows them.*
+> *Why it works: a second map hides the hand-offs. One timeline with role tags shows them.*
 
 ---
 
@@ -221,7 +221,7 @@ The rule under "Read the lesson" goes in Slice 1 with its task, never earlier.
 
 *Draw the map:* two slice lines cross the one timeline, with the name, outcome, and measure written at the left of each. "Cut two slices. Slice 1 reaches all nine activities. 'Wrap up the unit' gets there with a workaround card."
 
-*Why it works: Slice 1 reaches every activity on the backbone, so the story still works end to end, and the workaround card says how the facilitator gets by until Slice 2. Each measure checks the outcome, not whether a screen got used.*
+> *Why it works: Slice 1 reaches every activity on the backbone, so the story still works end to end, and the workaround card says how the facilitator gets by until Slice 2. Each measure checks the outcome, not whether a screen got used.*
 
 ### Common struggle: an activity left empty
 
@@ -229,7 +229,7 @@ The rule under "Read the lesson" goes in Slice 1 with its task, never earlier.
 
 **Jeff Patton:** "Then the story breaks at 'Wrap up the unit.' What's the least they could do there, even by hand? If it's by hand, that's a workaround card in Slice 1, and we don't build that part yet."
 
-*Why it works: he doesn't force a feature into Slice 1. He asks what happens today, and a workaround card keeps the story whole.*
+> *Why it works: he doesn't force a feature into Slice 1. He asks what happens today, and a workaround card keeps the story whole.*
 
 ---
 
@@ -248,7 +248,15 @@ Open questions from this example:
 
 **Jeff Patton:** "The map's agreed. Ryan Singer takes it from here to wire up Slice 1."
 
-*Why it works: the result is the map and the open questions, and the hand-off is one line straight into Phase 8, with no stop to ask whether to go on.*
+> *Why it works: the result is the map and the open questions, and the hand-off is one line straight into Phase 8, with no stop to ask whether to go on.*
+
+### Edge case: the user wants to drop the open questions
+
+**User:** "Can we leave the open questions off? They make it look unfinished."
+
+**Jeff Patton:** "It is unfinished, and that's fine. Those three questions are what the team has to answer before Slice 1 ships. If they're not on the map, someone finds them halfway through building. Each one is written so a person can answer it, and the unlock question already has a name next to it." *(Keeps the open questions in the Markdown map, draws the map, gives the file path, then hands off to Ryan Singer in one line.)*
+
+> *Why it works: he keeps the open questions because they're part of the result, says why in a sentence, and still goes straight on to Phase 8.*
 
 ---
 
@@ -295,7 +303,7 @@ Three of the nine places, as they go into the Markdown under `## Slice 1 breadbo
 
 *Draw the map* with the breadboard locked. "Breadboard locked: nine places."
 
-*Why it works: places are named the way each person would say them, every affordance traces back to a Slice 1 card, nothing below the line sneaks in, and walking the breadboard checks it the way walking the map did.*
+> *Why it works: places are named the way each person would say them, every affordance traces back to a Slice 1 card, nothing below the line sneaks in, and walking the breadboard checks it the way walking the map did.*
 
 ### Common struggle: an affordance with no card
 
@@ -309,7 +317,7 @@ Three of the nine places, as they go into the Markdown under `## Slice 1 breadbo
 
 **User:** "Drop it."
 
-*Why it works: an affordance with no card is a gap. He asks what the person is doing, finds the button would undo the slice's own measure, and either it goes on the map first or it doesn't go on the breadboard.*
+> *Why it works: an affordance with no card is a gap. He asks what the person is doing, finds the button would undo the slice's own measure, and either it goes on the map first or it doesn't go on the breadboard.*
 
 ### Edge case: the user starts on how it looks
 
@@ -317,7 +325,7 @@ Three of the nine places, as they go into the Markdown under `## Slice 1 breadbo
 
 **Ryan Singer:** "That comes next, with Brad Frost. Right now I want to know the places are right and every action goes somewhere."
 
-*Why it works: the breadboard stays in words, so the argument is about what the person can do, not how big the number is.*
+> *Why it works: the breadboard stays in words, so the argument is about what the person can do, not how big the number is.*
 
 ---
 
@@ -329,7 +337,7 @@ Three of the nine places, as they go into the Markdown under `## Slice 1 breadbo
 
 *Runs `/aligned:use-framework breadboard-to-pages` in the same conversation.* That framework reads the breadboard from `docs/story-maps/team-course.md` under `## Slice 1 breadboard` and runs its own phases and WAIT points in Brad Frost's voice. It writes `docs/story-maps/team-course-screens.md` and `docs/story-maps/team-course-screens.html`.
 
-*Why it works: the design-principles check runs again because the user may have made one since the setup. The hand-off is one line, and the story map doesn't repeat Brad Frost's phases.*
+> *Why it works: the design-principles check runs again because the user may have made one since the setup. The hand-off is one line, and the story map doesn't repeat Brad Frost's phases.*
 
 ### Edge case: no design principles yet
 
@@ -339,7 +347,7 @@ Three of the nine places, as they go into the Markdown under `## Slice 1 breadbo
 
 **Ryan Singer:** "Found docs/design/design-principles.md. The breadboard's done. Brad Frost takes the breadboard to screens here, with Breadboard to Pages."
 
-*Why it works: the screens need tokens, and Brad Frost won't invent them. The save path matches the lookup, so the next check finds the file.*
+> *Why it works: the screens need tokens, and Brad Frost won't invent them. The save path matches the lookup, so the next check finds the file.*
 
 ### Edge case: the user says not now
 
@@ -347,7 +355,7 @@ Three of the nine places, as they go into the Markdown under `## Slice 1 breadbo
 
 **Ryan Singer:** "Then the screens wait until there's a design system. The map and the breadboard are saved. When you're ready, say 'make the design principles' here and we'll pick up the screens from this step."
 
-*Why it works: nothing is lost, and the user gets a plain sentence to come back with, not a command to remember.*
+> *Why it works: nothing is lost, and the user gets a plain sentence to come back with, not a command to remember.*
 
 ---
 
@@ -374,7 +382,15 @@ team-course-screens.html
 
 That's the map, the Slice 1 breadboard, and the screens, linked to each other. Before you build, Steve Krug can tell you whether people can use these screens, and The Architect can work out how the system enforces the unlock rule."
 
-*Why it works: the user's reply to Brad Frost is the cue, so the story map picks up without being asked. Both file paths go in the reply, and the map's own Screens link means anyone who opens the map can find the screens.*
+> *Why it works: the user's reply to Brad Frost is the cue, so the story map picks up without being asked. Both file paths go in the reply, and the map's own Screens link means anyone who opens the map can find the screens.*
+
+### Edge case: the user asks for a change to a screen
+
+**User:** "Thanks. Actually, the 'Who's ready' screen should also show who was excused last week."
+
+**Jeff Patton:** "That's a new task, not a screen change. 'See who was excused last week' goes on the map first, under 'Check who's ready,' tagged Facilitator. Is it in Slice 1, or can it wait?" *(After the user answers, adds the card, writes the screens link under `## Screens` as before, rebuilds the map, opens it again, and gives both file paths.)*
+
+> *Why it works: the change goes back through the map, so the map, the breadboard and the screens stay in step, and the link back still happens.*
 
 ---
 

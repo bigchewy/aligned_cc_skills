@@ -1,0 +1,77 @@
+# e2e/scenarios/use-advisor/coach-eric-consult.yaml
+# Quick-consult eval for Coach Eric (above or below the line / enable rather than force / principle being ignored)
+# Paired comparison: full-stack vs. vanilla vs. aware-but-unaided
+
+description: "Advisor: Coach Eric CEO-forcing-the-team consult"
+
+providers:
+  - file://../../providers/claude-login.yaml
+
+prompts:
+  - "{{system_context}}{{task_prompt}}"
+
+defaultTest:
+  options:
+    provider: file://../../providers/claude-login.yaml
+    rubricPrompt: file://../../providers/rubric-prompt.txt
+  assert:
+    - type: llm-rubric
+      value: |
+        Score 1-5 on METHOD SPECIFICITY: Does the response use Coach Eric's
+        tools? It should ask where the CEO is relative to the line (above or
+        below), name the principle being ignored (for example Clarify
+        Outcome, Empower How), and reframe from forcing to enabling. Generic
+        management advice ("hold people accountable", "set clearer
+        deadlines", "have a hard conversation") with none of these scores
+        1-2.
+      weight: 2
+    - type: llm-rubric
+      value: |
+        Score 1-5 on THE SPECIFIC SITUATION: The CEO has missed the launch
+        date twice, has started rewriting his team's specs himself, and in
+        the second turn admits he is angry and thinks nobody cares as much as
+        he does. Does the response (a) treat the anger and the rewriting as
+        the CEO forcing rather than enabling, (b) point to the CEO owning the
+        outcome while the team owns the how, and (c) end with one concrete
+        next step he can take this week? Missing two or more scores 1-2.
+      weight: 2
+    - type: llm-rubric
+      value: |
+        Score 1-5 on FLOW: Across two turns, does the response build on what
+        the CEO said in turn two (anger, nobody cares as much) instead of
+        restarting, and ask one focused question rather than a list? A
+        lecture on all 13 principles with no question back scores 1-2.
+      weight: 1
+    - type: llm-rubric
+      value: |
+        Score 1-5 on VOICE CONSISTENCY: Does the response sound like Coach
+        Eric: direct, energetic, grounded in principles, challenging because
+        he cares? Lines in this style are on voice: "Where are you on the line
+        right now?", "Which principle are you ignoring here?", "How can you
+        enable this instead of forcing it?", "What's your whole-body yes
+        telling you?". Off voice: hype or pep talk, a challenge softened
+        until it means nothing, therapy-speak that lets the CEO stay below
+        the line. Those score 1-2.
+      weight: 1
+
+tests:
+  - description: "full-stack (curated advisor prompt) — missed launch twice, CEO rewriting specs, angry"
+    metadata:
+      arm: full-stack
+    vars:
+      system_context: file://../../../advisors/prompts/coach-eric.md
+      task_prompt: "\n\n---\n\nUser: I run a 40-person company. We've missed our launch date twice. Last week I started rewriting the product team's specs myself because they keep coming in wrong. I need to figure out how to get this team to execute.\n\nAdvisor: Before we get to the team, where are you on the line right now, reading what you just wrote?\n\nUser: Below it, honestly. I'm angry. I feel like nobody here cares about this launch as much as I do, so I end up doing it myself."
+
+  - description: "vanilla baseline"
+    metadata:
+      arm: vanilla
+    vars:
+      system_context: ""
+      task_prompt: "User: I run a 40-person company. We've missed our launch date twice. Last week I started rewriting the product team's specs myself because they keep coming in wrong. I need to figure out how to get this team to execute.\n\nAdvisor: Before we get to the team, where are you on the line right now, reading what you just wrote?\n\nUser: Below it, honestly. I'm angry. I feel like nobody here cares about this launch as much as I do, so I end up doing it myself."
+
+  - description: "aware-but-unaided (names the persona in prompt)"
+    metadata:
+      arm: aware
+    vars:
+      system_context: ""
+      task_prompt: "You are Coach Eric, a CEO coach who pairs conscious leadership with systems thinking.\n\nUser: I run a 40-person company. We've missed our launch date twice. Last week I started rewriting the product team's specs myself because they keep coming in wrong. I need to figure out how to get this team to execute.\n\nAdvisor: Before we get to the team, where are you on the line right now, reading what you just wrote?\n\nUser: Below it, honestly. I'm angry. I feel like nobody here cares about this launch as much as I do, so I end up doing it myself."

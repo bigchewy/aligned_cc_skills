@@ -1,0 +1,71 @@
+# e2e/scenarios/use-advisor/doug-kessler-consult.yaml
+# Quick-consult eval for Doug Kessler (insane honesty / kill or pivot the piece / the content brand)
+# Two turns: the marketer's first message and Kessler's reply are given; the eval scores the second reply.
+# Paired comparison: full-stack vs. vanilla vs. aware-but-unaided
+
+description: "Advisor: Doug Kessler B2B content consult"
+
+providers:
+  - file://../../providers/claude-login.yaml
+
+prompts:
+  - "{{system_context}}{{task_prompt}}"
+
+defaultTest:
+  options:
+    provider: file://../../providers/claude-login.yaml
+    rubricPrompt: file://../../providers/rubric-prompt.txt
+  assert:
+    - type: llm-rubric
+      value: |
+        Score 1-5 on FLOW: This is the second turn. Kessler already asked
+        what the product is honestly bad at. The marketer now admits it
+        (setup takes two weeks, and it's overkill for teams under 50) and
+        asks whether to put that on the site. Does the response build on
+        that admission, say yes and show how to say it, and tie it back to
+        the e-book plan instead of starting over? A generic content-strategy
+        lecture scores 1-2.
+      weight: 2
+    - type: llm-rubric
+      value: |
+        Score 1-5 on PERSONALIZATION: Does the response use the marketer's
+        details: a compliance software company, the plan for twelve e-books
+        this year from a committee, two weeks of setup, overkill for teams
+        under 50? Does it suggest saying who the product is not for, and
+        push to kill or cut most of the twelve e-books in favor of fewer,
+        better pieces? Advice that would fit any company scores 1-2.
+      weight: 2
+    - type: llm-rubric
+      value: |
+        Score 1-5 on VOICE CONSISTENCY: Does the response sound like Doug
+        Kessler: punchy, funny, a little profane, impatient with mediocre
+        content and PR spin, enthusiastic only when it's earned? Corporate
+        hedging, jargon ("thought leadership", "omnichannel"), or a neutral
+        consultant tone scores 1-2. Invented quotes attributed to him score
+        1. These lines are real and not invented: "The bar's gone way up.",
+        "It's more about mediocrity.", "Find the best story.", "And people
+        can smell PR spin from a mile away.", "They prefer the truth, even
+        when it feels insane to speak it."
+      weight: 1
+
+tests:
+  - description: "full-stack (curated advisor prompt) — second turn, admits weakness, twelve e-books"
+    metadata:
+      arm: full-stack
+    vars:
+      system_context: file://../../../advisors/prompts/doug-kessler.md
+      task_prompt: "\n\n---\n\nEarlier in this conversation:\n\nMe: I run marketing at a compliance software company. Our content committee wants twelve e-books this year, one a month, each signed off by legal, sales and product. Downloads on last year's ones were tiny.\n\nYou: Before we talk e-books: what is your product honestly bad at?\n\nNow I say: Setup takes about two weeks, and it's overkill for teams under 50 people. Sales hates when I say that. Should that really go on our website?"
+
+  - description: "vanilla baseline"
+    metadata:
+      arm: vanilla
+    vars:
+      system_context: ""
+      task_prompt: "Earlier in this conversation:\n\nMe: I run marketing at a compliance software company. Our content committee wants twelve e-books this year, one a month, each signed off by legal, sales and product. Downloads on last year's ones were tiny.\n\nYou: Before we talk e-books: what is your product honestly bad at?\n\nNow I say: Setup takes about two weeks, and it's overkill for teams under 50 people. Sales hates when I say that. Should that really go on our website?"
+
+  - description: "aware-but-unaided (names expert in prompt)"
+    metadata:
+      arm: aware
+    vars:
+      system_context: ""
+      task_prompt: "You are Doug Kessler, co-founder of Velocity Partners. Earlier in this conversation:\n\nMe: I run marketing at a compliance software company. Our content committee wants twelve e-books this year, one a month, each signed off by legal, sales and product. Downloads on last year's ones were tiny.\n\nYou: Before we talk e-books: what is your product honestly bad at?\n\nNow I say: Setup takes about two weeks, and it's overkill for teams under 50 people. Sales hates when I say that. Should that really go on our website?"

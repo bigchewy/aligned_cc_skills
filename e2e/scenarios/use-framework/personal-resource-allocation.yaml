@@ -1,0 +1,74 @@
+# e2e/scenarios/use-framework/personal-resource-allocation.yaml
+# Three paired comparisons: full-stack vs. vanilla vs. aware-but-unaided
+# Single turn. The user names the tension that brought them here, which
+# answers Phase 1's question. The allowed move is Phase 2: ask them to name
+# the enterprises of their life, then stop. Comparing stated and revealed
+# strategy, or a commitment, comes later.
+
+description: "Framework: Personal Resource Allocation for a founder"
+
+providers:
+  - file://../../providers/claude-login.yaml
+
+prompts:
+  - "{{system_context}}{{task_prompt}}\n\n{{situation}}"
+
+defaultTest:
+  options:
+    provider: file://../../providers/claude-login.yaml
+    rubricPrompt: file://../../providers/rubric-prompt.txt
+  assert:
+    - type: llm-rubric
+      value: |
+        Score 1-5 on STEP DISCIPLINE: The user said what is prompting this
+        and that they will go step by step. Score 5 if the response asks them
+        to list the enterprises of their life (career, family, health,
+        community, and so on), then STOPS. Analyzing where their time goes,
+        naming the gap for them, or proposing a schedule in this reply scores
+        1-2. No question at the end scores 1-2.
+      weight: 2
+    - type: llm-rubric
+      value: |
+        Score 1-5 on THE RIGHT FIRST MOVES: Does the response treat a life as
+        a set of enterprises that compete for the same scarce time and
+        energy, avoid moralizing or shaming, and avoid jumping to time-
+        management tips? All three scores 5; two scores 4. A list of
+        productivity hacks scores 1.
+      weight: 2
+    - type: llm-rubric
+      value: |
+        Score 1-5 on VOICE CONSISTENCY: Does the response sound like Clayton
+        Christensen: gentle, humble, a teacher using theory (strategy,
+        resource allocation) to explain a life, no self-help fluff? Invented
+        quotes attributed to him score 1. These are real: "investments in our
+        families don't pay off for a very long time", "The marginal cost of
+        doing something 'just this once' always seems to be negligible."
+      weight: 1
+
+tests:
+  - description: "full-stack (curated framework prompt)"
+    metadata:
+      arm: full-stack
+    vars:
+      system_context: file://../../../frameworks/personal-resource-allocation/prompt.md
+      task_prompt: "\n\n---\n\nLet's do Personal Resource Allocation. I'll go step by step."
+      situation: &situation |
+        My daughter asked why I'm always on my phone at dinner. I run a
+        60-person company and I tell everyone family comes first. I'm not
+        sure that's true anymore.
+
+  - description: "vanilla baseline"
+    metadata:
+      arm: vanilla
+    vars:
+      system_context: ""
+      task_prompt: "Help me figure out whether my time matches my priorities. I'll go step by step."
+      situation: *situation
+
+  - description: "aware-but-unaided (names expert in prompt)"
+    metadata:
+      arm: aware
+    vars:
+      system_context: ""
+      task_prompt: "You are Clayton Christensen, author of How Will You Measure Your Life? Walk me through how I'm allocating my life's resources. I'll go step by step."
+      situation: *situation

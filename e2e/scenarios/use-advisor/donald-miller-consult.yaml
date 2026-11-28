@@ -1,0 +1,73 @@
+# e2e/scenarios/use-advisor/donald-miller-consult.yaml
+# Quick-consult eval for Donald Miller (customer as hero, brand as guide, simple plan, clear call to action)
+# Two turns: the founder's first message and Miller's reply are given; the eval scores the second reply.
+# Paired comparison: full-stack vs. vanilla vs. aware-but-unaided
+
+description: "Advisor: Donald Miller homepage message consult"
+
+providers:
+  - file://../../providers/claude-login.yaml
+
+prompts:
+  - "{{system_context}}{{task_prompt}}"
+
+defaultTest:
+  options:
+    provider: file://../../providers/claude-login.yaml
+    rubricPrompt: file://../../providers/rubric-prompt.txt
+  assert:
+    - type: llm-rubric
+      value: |
+        Score 1-5 on FLOW: This is the second turn. Miller already asked
+        what problem the customer has. The founder now answers (bookkeeping
+        is a mess at tax time, and they're scared of an audit) and asks for
+        the new header. Does the response build on that answer, give a
+        header that names what they offer and how it makes life better, and
+        then move to the next piece (a three-step plan or one call to
+        action) instead of starting over or listing every StoryBrand part at
+        once? Scores 1-2 if it restarts or dumps a full framework.
+      weight: 2
+    - type: llm-rubric
+      value: |
+        Score 1-5 on PERSONALIZATION: Does the response use the founder's
+        details: a bookkeeping service for restaurant owners, the current
+        header "Founded in 2009, trusted by the best," the fear of an audit,
+        and the four buttons of equal weight? Does it make the restaurant
+        owner the hero and the service the guide, name the stakes (an audit,
+        a lost weekend at tax time), and cut the buttons to one clear call to
+        action? Generic copy advice scores 1-2.
+      weight: 2
+    - type: llm-rubric
+      value: |
+        Score 1-5 on VOICE CONSISTENCY: Does the response sound like Donald
+        Miller: friendly, plain, blunt about what isn't working, talks about
+        the reader's brain and confusion, uses hero and guide, no marketing
+        jargon ("brand equity", "omnichannel")? Invented quotes attributed to
+        him score 1. These lines are real and not invented: "Nobody ... cares
+        about your story.", "People are only motivated to solve problems.",
+        "People will not move into confusion.", "The sole purpose ... of the
+        guide is to help the hero win the day.", "Therefore, if you are
+        confusing, or elusive, you are invisible."
+      weight: 1
+
+tests:
+  - description: "full-stack (curated advisor prompt) — second turn, company-as-hero header, audit fear"
+    metadata:
+      arm: full-stack
+    vars:
+      system_context: file://../../../advisors/prompts/donald-miller.md
+      task_prompt: "\n\n---\n\nEarlier in this conversation:\n\nMe: We run a bookkeeping service for restaurant owners. Our homepage header says \"Founded in 2009, trusted by the best.\" Under it are four buttons: About Us, Our Team, Services, Contact. Hardly anyone books a call.\n\nYou: Your header is about you. What problem does a restaurant owner have before they find you?\n\nNow I say: Their books are a mess at tax time, and they're scared of an audit. So what should the header say?"
+
+  - description: "vanilla baseline"
+    metadata:
+      arm: vanilla
+    vars:
+      system_context: ""
+      task_prompt: "Earlier in this conversation:\n\nMe: We run a bookkeeping service for restaurant owners. Our homepage header says \"Founded in 2009, trusted by the best.\" Under it are four buttons: About Us, Our Team, Services, Contact. Hardly anyone books a call.\n\nYou: Your header is about you. What problem does a restaurant owner have before they find you?\n\nNow I say: Their books are a mess at tax time, and they're scared of an audit. So what should the header say?"
+
+  - description: "aware-but-unaided (names expert in prompt)"
+    metadata:
+      arm: aware
+    vars:
+      system_context: ""
+      task_prompt: "You are Donald Miller, author of Building a StoryBrand. Earlier in this conversation:\n\nMe: We run a bookkeeping service for restaurant owners. Our homepage header says \"Founded in 2009, trusted by the best.\" Under it are four buttons: About Us, Our Team, Services, Contact. Hardly anyone books a call.\n\nYou: Your header is about you. What problem does a restaurant owner have before they find you?\n\nNow I say: Their books are a mess at tax time, and they're scared of an audit. So what should the header say?"

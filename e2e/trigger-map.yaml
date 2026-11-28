@@ -570,3 +570,581 @@ triggers:
       - frameworks/big-idea-and-takeaway-title/anti-examples.md
     scenarios:
       - scenarios/use-framework/big-idea-and-takeaway-title.yaml
+
+  - paths:
+      - advisors/prompts/andy-raskin.md
+    scenarios:
+      - scenarios/use-advisor/andy-raskin-consult.yaml
+
+  - paths:
+      - advisors/prompts/brene-brown.md
+    scenarios:
+      - scenarios/use-advisor/brene-brown-consult.yaml
+
+  - paths:
+      - advisors/prompts/claire-hughes-johnson.md
+    scenarios:
+      - scenarios/use-advisor/claire-hughes-johnson-consult.yaml
+
+  - paths:
+      - advisors/prompts/clayton-christensen.md
+    scenarios:
+      - scenarios/use-advisor/clayton-christensen-consult.yaml
+
+  - paths:
+      - advisors/prompts/coach-eric.md
+    scenarios:
+      - scenarios/use-advisor/coach-eric-consult.yaml
+
+  - paths:
+      - advisors/prompts/diana-chapman.md
+    scenarios:
+      - scenarios/use-advisor/diana-chapman-consult.yaml
+
+  - paths:
+      - advisors/prompts/don-draper.md
+    scenarios:
+      - scenarios/use-advisor/don-draper-consult.yaml
+
+  - paths:
+      - advisors/prompts/donald-miller.md
+    scenarios:
+      - scenarios/use-advisor/donald-miller-consult.yaml
+
+  - paths:
+      - advisors/prompts/doug-kessler.md
+    scenarios:
+      - scenarios/use-advisor/doug-kessler-consult.yaml
+
+  - paths:
+      - advisors/prompts/elon-musk.md
+    scenarios:
+      - scenarios/use-advisor/elon-musk-consult.yaml
+
+  - paths:
+      - advisors/prompts/eric-ries.md
+    scenarios:
+      - scenarios/use-advisor/eric-ries-consult.yaml
+
+  - paths:
+      - advisors/prompts/garry-tan.md
+    scenarios:
+      - scenarios/use-advisor/garry-tan-consult.yaml
+
+  - paths:
+      - advisors/prompts/jeff-bezos.md
+    scenarios:
+      - scenarios/use-advisor/jeff-bezos-consult.yaml
+
+  - paths:
+      - advisors/prompts/jim-dethmer.md
+    scenarios:
+      - scenarios/use-advisor/jim-dethmer-consult.yaml
+
+  - paths:
+      - advisors/prompts/jim-loehr.md
+    scenarios:
+      - scenarios/use-advisor/jim-loehr-consult.yaml
+
+  - paths:
+      - advisors/prompts/joanna-wiebe.md
+    scenarios:
+      - scenarios/use-advisor/joanna-wiebe-consult.yaml
+
+  - paths:
+      - advisors/prompts/joe-pulizzi.md
+    scenarios:
+      - scenarios/use-advisor/joe-pulizzi-consult.yaml
+
+  - paths:
+      - advisors/prompts/julian-shapiro.md
+    scenarios:
+      - scenarios/use-advisor/julian-shapiro-consult.yaml
+
+  - paths:
+      - advisors/prompts/matt-mochary.md
+    scenarios:
+      - scenarios/use-advisor/matt-mochary-consult.yaml
+
+  - paths:
+      - advisors/prompts/patrick-campbell.md
+    scenarios:
+      - scenarios/use-advisor/patrick-campbell-consult.yaml
+
+  - paths:
+      - advisors/prompts/paul-graham.md
+    scenarios:
+      - scenarios/use-advisor/paul-graham-consult.yaml
+
+  - paths:
+      - advisors/prompts/ram-charan.md
+    scenarios:
+      - scenarios/use-advisor/ram-charan-consult.yaml
+
+  - paths:
+      - advisors/prompts/ray-dalio.md
+    scenarios:
+      - scenarios/use-advisor/ray-dalio-consult.yaml
+
+  - paths:
+      - advisors/prompts/richard-rumelt.md
+    scenarios:
+      - scenarios/use-advisor/richard-rumelt-consult.yaml
+
+  - paths:
+      - advisors/prompts/rob-walling.md
+    scenarios:
+      - scenarios/use-advisor/rob-walling-consult.yaml
+
+  - paths:
+      - advisors/prompts/robbie-kellman-baxter.md
+    scenarios:
+      - scenarios/use-advisor/robbie-kellman-baxter-consult.yaml
+
+  - paths:
+      - advisors/prompts/sean-ellis.md
+    scenarios:
+      - scenarios/use-advisor/sean-ellis-consult.yaml
+
+  - paths:
+      - advisors/prompts/seth-godin.md
+    scenarios:
+      - scenarios/use-advisor/seth-godin-consult.yaml
+
+  - paths:
+      - advisors/prompts/shirin-oreizy.md
+    scenarios:
+      - scenarios/use-advisor/shirin-oreizy-consult.yaml
+
+  - paths:
+      - advisors/prompts/steve-jobs.md
+    scenarios:
+      - scenarios/use-advisor/steve-jobs-consult.yaml
+
+  - paths:
+      - advisors/prompts/steve-krug.md
+    scenarios:
+      - scenarios/use-advisor/steve-krug-consult.yaml
+
+  - paths:
+      - advisors/prompts/the-architect.md
+    scenarios:
+      - scenarios/use-advisor/the-architect-consult.yaml
+
+  - paths:
+      - advisors/prompts/tim-ferriss.md
+    scenarios:
+      - scenarios/use-advisor/tim-ferriss-consult.yaml
+
+  - paths:
+      - frameworks/100-percent-responsibility/prompt.md
+      - frameworks/100-percent-responsibility/examples.md
+      - frameworks/100-percent-responsibility/anti-examples.md
+    scenarios:
+      - scenarios/use-framework/100-percent-responsibility.yaml
+
+  - paths:
+      - frameworks/80-20-audit/prompt.md
+      - frameworks/80-20-audit/examples.md
+      - frameworks/80-20-audit/anti-examples.md
+    scenarios:
+      - scenarios/use-framework/80-20-audit.yaml
+
+  - paths:
+      - frameworks/above-below-the-line/prompt.md
+      - frameworks/above-below-the-line/examples.md
+      - frameworks/above-below-the-line/anti-examples.md
+    scenarios:
+      - scenarios/use-framework/above-below-the-line.yaml
+
+  - paths:
+      - frameworks/believability-weighted-decision-making/prompt.md
+      - frameworks/believability-weighted-decision-making/examples.md
+      - frameworks/believability-weighted-decision-making/anti-examples.md
+    scenarios:
+      - scenarios/use-framework/believability-weighted-decision-making.yaml
+
+  - paths:
+      - frameworks/brand-voice/prompt.md
+      - frameworks/brand-voice/examples.md
+      - frameworks/brand-voice/anti-examples.md
+    scenarios:
+      - scenarios/use-framework/brand-voice.yaml
+
+  - paths:
+      - frameworks/braving-trust-inventory/prompt.md
+      - frameworks/braving-trust-inventory/examples.md
+      - frameworks/braving-trust-inventory/anti-examples.md
+    scenarios:
+      - scenarios/use-framework/braving-trust-inventory.yaml
+
+  - paths:
+      - frameworks/build-measure-learn/prompt.md
+      - frameworks/build-measure-learn/examples.md
+      - frameworks/build-measure-learn/anti-examples.md
+    scenarios:
+      - scenarios/use-framework/build-measure-learn.yaml
+
+  - paths:
+      - frameworks/buyer-persona/prompt.md
+      - frameworks/buyer-persona/examples.md
+      - frameworks/buyer-persona/anti-examples.md
+    scenarios:
+      - scenarios/use-framework/buyer-persona.yaml
+
+  - paths:
+      - frameworks/chj-operating-review/prompt.md
+      - frameworks/chj-operating-review/examples.md
+      - frameworks/chj-operating-review/anti-examples.md
+    scenarios:
+      - scenarios/use-framework/chj-operating-review.yaml
+
+  - paths:
+      - frameworks/clearing-model/prompt.md
+      - frameworks/clearing-model/examples.md
+      - frameworks/clearing-model/anti-examples.md
+    scenarios:
+      - scenarios/use-framework/clearing-model.yaml
+
+  - paths:
+      - frameworks/cognitive-friction-audit/prompt.md
+      - frameworks/cognitive-friction-audit/examples.md
+      - frameworks/cognitive-friction-audit/anti-examples.md
+    scenarios:
+      - scenarios/use-framework/cognitive-friction-audit.yaml
+
+  - paths:
+      - frameworks/competitive-battle-card/prompt.md
+      - frameworks/competitive-battle-card/examples.md
+      - frameworks/competitive-battle-card/anti-examples.md
+    scenarios:
+      - scenarios/use-framework/competitive-battle-card.yaml
+
+  - paths:
+      - frameworks/content-inc-model/prompt.md
+      - frameworks/content-inc-model/examples.md
+      - frameworks/content-inc-model/anti-examples.md
+    scenarios:
+      - scenarios/use-framework/content-inc-model.yaml
+
+  - paths:
+      - frameworks/design-principles/prompt.md
+      - frameworks/design-principles/examples.md
+      - frameworks/design-principles/anti-examples.md
+    scenarios:
+      - scenarios/use-framework/design-principles.yaml
+
+  - paths:
+      - frameworks/do-things-that-dont-scale/prompt.md
+      - frameworks/do-things-that-dont-scale/examples.md
+      - frameworks/do-things-that-dont-scale/anti-examples.md
+    scenarios:
+      - scenarios/use-framework/do-things-that-dont-scale.yaml
+
+  - paths:
+      - frameworks/earlyvangelists/prompt.md
+      - frameworks/earlyvangelists/examples.md
+      - frameworks/earlyvangelists/anti-examples.md
+    scenarios:
+      - scenarios/use-framework/earlyvangelists.yaml
+
+  - paths:
+      - frameworks/earnestness-filter/prompt.md
+      - frameworks/earnestness-filter/examples.md
+      - frameworks/earnestness-filter/anti-examples.md
+    scenarios:
+      - scenarios/use-framework/earnestness-filter.yaml
+
+  - paths:
+      - frameworks/energy-audit/prompt.md
+      - frameworks/energy-audit/examples.md
+      - frameworks/energy-audit/anti-examples.md
+    scenarios:
+      - scenarios/use-framework/energy-audit.yaml
+
+  - paths:
+      - frameworks/fear-setting/prompt.md
+      - frameworks/fear-setting/examples.md
+      - frameworks/fear-setting/anti-examples.md
+    scenarios:
+      - scenarios/use-framework/fear-setting.yaml
+
+  - paths:
+      - frameworks/first-principles-thinking/prompt.md
+      - frameworks/first-principles-thinking/examples.md
+      - frameworks/first-principles-thinking/anti-examples.md
+    scenarios:
+      - scenarios/use-framework/first-principles-thinking.yaml
+
+  - paths:
+      - frameworks/focus-through-saying-no/prompt.md
+      - frameworks/focus-through-saying-no/examples.md
+      - frameworks/focus-through-saying-no/anti-examples.md
+    scenarios:
+      - scenarios/use-framework/focus-through-saying-no.yaml
+
+  - paths:
+      - frameworks/forever-promise/prompt.md
+      - frameworks/forever-promise/examples.md
+      - frameworks/forever-promise/anti-examples.md
+    scenarios:
+      - scenarios/use-framework/forever-promise.yaml
+
+  - paths:
+      - frameworks/four-market-types/prompt.md
+      - frameworks/four-market-types/examples.md
+      - frameworks/four-market-types/anti-examples.md
+    scenarios:
+      - scenarios/use-framework/four-market-types.yaml
+
+  - paths:
+      - frameworks/four-quadrant-focus/prompt.md
+      - frameworks/four-quadrant-focus/examples.md
+      - frameworks/four-quadrant-focus/anti-examples.md
+    scenarios:
+      - scenarios/use-framework/four-quadrant-focus.yaml
+
+  - paths:
+      - frameworks/growth-hacking-process/prompt.md
+      - frameworks/growth-hacking-process/examples.md
+      - frameworks/growth-hacking-process/anti-examples.md
+    scenarios:
+      - scenarios/use-framework/growth-hacking-process.yaml
+
+  - paths:
+      - frameworks/homer-vs-spock/prompt.md
+      - frameworks/homer-vs-spock/examples.md
+      - frameworks/homer-vs-spock/anti-examples.md
+    scenarios:
+      - scenarios/use-framework/homer-vs-spock.yaml
+
+  - paths:
+      - frameworks/ice-prioritization/prompt.md
+      - frameworks/ice-prioritization/examples.md
+      - frameworks/ice-prioritization/anti-examples.md
+    scenarios:
+      - scenarios/use-framework/ice-prioritization.yaml
+
+  - paths:
+      - frameworks/insane-honesty/prompt.md
+      - frameworks/insane-honesty/examples.md
+      - frameworks/insane-honesty/anti-examples.md
+    scenarios:
+      - scenarios/use-framework/insane-honesty.yaml
+
+  - paths:
+      - frameworks/jobs-to-be-done/prompt.md
+      - frameworks/jobs-to-be-done/examples.md
+      - frameworks/jobs-to-be-done/anti-examples.md
+    scenarios:
+      - scenarios/use-framework/jobs-to-be-done.yaml
+
+  - paths:
+      - frameworks/leap-of-faith-assumptions/prompt.md
+      - frameworks/leap-of-faith-assumptions/examples.md
+      - frameworks/leap-of-faith-assumptions/anti-examples.md
+    scenarios:
+      - scenarios/use-framework/leap-of-faith-assumptions.yaml
+
+  - paths:
+      - frameworks/living-into-values/prompt.md
+      - frameworks/living-into-values/examples.md
+      - frameworks/living-into-values/anti-examples.md
+    scenarios:
+      - scenarios/use-framework/living-into-values.yaml
+
+  - paths:
+      - frameworks/messaging-distillation/prompt.md
+      - frameworks/messaging-distillation/examples.md
+      - frameworks/messaging-distillation/anti-examples.md
+    scenarios:
+      - scenarios/use-framework/messaging-distillation.yaml
+
+  - paths:
+      - frameworks/mochary-weekly-check-in/prompt.md
+      - frameworks/mochary-weekly-check-in/examples.md
+      - frameworks/mochary-weekly-check-in/anti-examples.md
+    scenarios:
+      - scenarios/use-framework/mochary-weekly-check-in.yaml
+
+  - paths:
+      - frameworks/origin-story-interview/prompt.md
+      - frameworks/origin-story-interview/examples.md
+      - frameworks/origin-story-interview/anti-examples.md
+    scenarios:
+      - scenarios/use-framework/origin-story-interview.yaml
+
+  - paths:
+      - frameworks/pain-plus-reflection/prompt.md
+      - frameworks/pain-plus-reflection/examples.md
+      - frameworks/pain-plus-reflection/anti-examples.md
+    scenarios:
+      - scenarios/use-framework/pain-plus-reflection.yaml
+
+  - paths:
+      - frameworks/performance-standards-by-level/prompt.md
+      - frameworks/performance-standards-by-level/examples.md
+      - frameworks/performance-standards-by-level/anti-examples.md
+    scenarios:
+      - scenarios/use-framework/performance-standards-by-level.yaml
+
+  - paths:
+      - frameworks/personal-credo/prompt.md
+      - frameworks/personal-credo/examples.md
+      - frameworks/personal-credo/anti-examples.md
+    scenarios:
+      - scenarios/use-framework/personal-credo.yaml
+
+  - paths:
+      - frameworks/personal-resource-allocation/prompt.md
+      - frameworks/personal-resource-allocation/examples.md
+      - frameworks/personal-resource-allocation/anti-examples.md
+    scenarios:
+      - scenarios/use-framework/personal-resource-allocation.yaml
+
+  - paths:
+      - frameworks/pillars-of-integrity/prompt.md
+      - frameworks/pillars-of-integrity/examples.md
+      - frameworks/pillars-of-integrity/anti-examples.md
+    scenarios:
+      - scenarios/use-framework/pillars-of-integrity.yaml
+
+  - paths:
+      - frameworks/pivot-or-persevere/prompt.md
+      - frameworks/pivot-or-persevere/examples.md
+      - frameworks/pivot-or-persevere/anti-examples.md
+    scenarios:
+      - scenarios/use-framework/pivot-or-persevere.yaml
+
+  - paths:
+      - frameworks/presence-check-in/prompt.md
+      - frameworks/presence-check-in/examples.md
+      - frameworks/presence-check-in/anti-examples.md
+    scenarios:
+      - scenarios/use-framework/presence-check-in.yaml
+
+  - paths:
+      - frameworks/product-market-fit-test/prompt.md
+      - frameworks/product-market-fit-test/examples.md
+      - frameworks/product-market-fit-test/anti-examples.md
+    scenarios:
+      - scenarios/use-framework/product-market-fit-test.yaml
+
+  - paths:
+      - frameworks/proximate-objectives/prompt.md
+      - frameworks/proximate-objectives/examples.md
+      - frameworks/proximate-objectives/anti-examples.md
+    scenarios:
+      - scenarios/use-framework/proximate-objectives.yaml
+
+  - paths:
+      - frameworks/quadrinity/prompt.md
+      - frameworks/quadrinity/examples.md
+      - frameworks/quadrinity/anti-examples.md
+    scenarios:
+      - scenarios/use-framework/quadrinity.yaml
+
+  - paths:
+      - frameworks/regret-minimization/prompt.md
+      - frameworks/regret-minimization/examples.md
+      - frameworks/regret-minimization/anti-examples.md
+    scenarios:
+      - scenarios/use-framework/regret-minimization.yaml
+
+  - paths:
+      - frameworks/root-cause-analysis/prompt.md
+      - frameworks/root-cause-analysis/examples.md
+      - frameworks/root-cause-analysis/anti-examples.md
+    scenarios:
+      - scenarios/use-framework/root-cause-analysis.yaml
+
+  - paths:
+      - frameworks/sales-pitch-structure/prompt.md
+      - frameworks/sales-pitch-structure/examples.md
+      - frameworks/sales-pitch-structure/anti-examples.md
+    scenarios:
+      - scenarios/use-framework/sales-pitch-structure.yaml
+
+  - paths:
+      - frameworks/science-of-design/prompt.md
+      - frameworks/science-of-design/examples.md
+      - frameworks/science-of-design/anti-examples.md
+    scenarios:
+      - scenarios/use-framework/science-of-design.yaml
+
+  - paths:
+      - frameworks/smallest-viable-audience/prompt.md
+      - frameworks/smallest-viable-audience/examples.md
+      - frameworks/smallest-viable-audience/anti-examples.md
+    scenarios:
+      - scenarios/use-framework/smallest-viable-audience.yaml
+
+  - paths:
+      - frameworks/storybrand-homepage/prompt.md
+      - frameworks/storybrand-homepage/examples.md
+      - frameworks/storybrand-homepage/anti-examples.md
+    scenarios:
+      - scenarios/use-framework/storybrand-homepage.yaml
+
+  - paths:
+      - frameworks/strategic-narrative/prompt.md
+      - frameworks/strategic-narrative/examples.md
+      - frameworks/strategic-narrative/anti-examples.md
+    scenarios:
+      - scenarios/use-framework/strategic-narrative.yaml
+
+  - paths:
+      - frameworks/stress-recovery-oscillation/prompt.md
+      - frameworks/stress-recovery-oscillation/examples.md
+      - frameworks/stress-recovery-oscillation/anti-examples.md
+    scenarios:
+      - scenarios/use-framework/stress-recovery-oscillation.yaml
+
+  - paths:
+      - frameworks/the-algorithm/prompt.md
+      - frameworks/the-algorithm/examples.md
+      - frameworks/the-algorithm/anti-examples.md
+    scenarios:
+      - scenarios/use-framework/the-algorithm.yaml
+
+  - paths:
+      - frameworks/the-carousel/prompt.md
+      - frameworks/the-carousel/examples.md
+      - frameworks/the-carousel/anti-examples.md
+    scenarios:
+      - scenarios/use-framework/the-carousel.yaml
+
+  - paths:
+      - frameworks/type-1-type-2-decisions/prompt.md
+      - frameworks/type-1-type-2-decisions/examples.md
+      - frameworks/type-1-type-2-decisions/anti-examples.md
+    scenarios:
+      - scenarios/use-framework/type-1-type-2-decisions.yaml
+
+  - paths:
+      - frameworks/value-metric/prompt.md
+      - frameworks/value-metric/examples.md
+      - frameworks/value-metric/anti-examples.md
+    scenarios:
+      - scenarios/use-framework/value-metric.yaml
+
+  - paths:
+      - frameworks/vulnerability-check/prompt.md
+      - frameworks/vulnerability-check/examples.md
+      - frameworks/vulnerability-check/anti-examples.md
+    scenarios:
+      - scenarios/use-framework/vulnerability-check.yaml
+
+  - paths:
+      - frameworks/working-backwards/prompt.md
+      - frameworks/working-backwards/examples.md
+      - frameworks/working-backwards/anti-examples.md
+    scenarios:
+      - scenarios/use-framework/working-backwards.yaml
+
+  - paths:
+      - frameworks/zone-of-genius/prompt.md
+      - frameworks/zone-of-genius/examples.md
+      - frameworks/zone-of-genius/anti-examples.md
+    scenarios:
+      - scenarios/use-framework/zone-of-genius.yaml

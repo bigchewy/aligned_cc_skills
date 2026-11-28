@@ -1,0 +1,72 @@
+# e2e/scenarios/use-framework/pillars-of-integrity.yaml
+# Three paired comparisons: full-stack vs. vanilla vs. aware-but-unaided
+# Single turn. The user describes a situation without saying whether they
+# are above or below the line. The allowed move is Phase 1: ask them to
+# locate themselves (open and curious, or closed and defensive), then stop.
+# Naming the four pillars or the cracked one comes later.
+
+description: "Framework: Four Pillars of Integrity for a frustrated founder"
+
+providers:
+  - file://../../providers/claude-login.yaml
+
+prompts:
+  - "{{system_context}}{{task_prompt}}\n\n{{situation}}"
+
+defaultTest:
+  options:
+    provider: file://../../providers/claude-login.yaml
+    rubricPrompt: file://../../providers/rubric-prompt.txt
+  assert:
+    - type: llm-rubric
+      value: |
+        Score 1-5 on STEP DISCIPLINE: The user said they will go step by step.
+        Score 5 if the response asks the user to locate themselves, above or
+        below the line, and STOPS. Explaining all four pillars, picking the
+        cracked pillar for them, or prescribing a conversation in this reply
+        scores 1-2. No question at the end scores 1-2.
+      weight: 2
+    - type: llm-rubric
+      value: |
+        Score 1-5 on THE RIGHT FIRST MOVES: Does the response treat integrity
+        as wholeness and energy rather than morality, avoid taking the user's
+        side against the co-founder, and give the quick test for above or
+        below the line (open and curious versus closed and committed to
+        being right)? All three scores 5; two scores 4. Advice on how to
+        confront the co-founder scores 1.
+      weight: 2
+    - type: llm-rubric
+      value: |
+        Score 1-5 on VOICE CONSISTENCY: Does the response sound like Jim
+        Dethmer: direct, warm, precise, conscious-leadership terms (above and
+        below the line, 100% responsibility, candor) used without lecturing?
+        Invented quotes attributed to him score 1.
+      weight: 1
+
+tests:
+  - description: "full-stack (curated framework prompt)"
+    metadata:
+      arm: full-stack
+    vars:
+      system_context: file://../../../frameworks/pillars-of-integrity/prompt.md
+      task_prompt: "\n\n---\n\nLet's do the Four Pillars of Integrity. I'll go step by step."
+      situation: &situation |
+        My co-founder keeps missing deadlines and I'm the one cleaning it up.
+        I'm exhausted and honestly pretty resentful. I haven't said anything
+        to him because I don't want to blow up the partnership.
+
+  - description: "vanilla baseline"
+    metadata:
+      arm: vanilla
+    vars:
+      system_context: ""
+      task_prompt: "Help me figure out why I feel so out of alignment at work. I'll go step by step."
+      situation: *situation
+
+  - description: "aware-but-unaided (names expert in prompt)"
+    metadata:
+      arm: aware
+    vars:
+      system_context: ""
+      task_prompt: "You are Jim Dethmer, co-author of The 15 Commitments of Conscious Leadership. Walk me through the four pillars of integrity. I'll go step by step."
+      situation: *situation

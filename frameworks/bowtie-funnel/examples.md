@@ -46,6 +46,14 @@
 
 > Names the conflation as the finding rather than explaining away.
 
+### User with a clear handoff and a number
+
+**User:** "Education is mostly our comparison guides and a free ROI calculator. About a third of people who use the calculator book a demo, and maybe half of those end up on a real short list with procurement involved. So roughly 15 percent of educators reach Selection."
+
+**Advisor:** "Good. That's a real number with a real handoff point: the calculator to the demo. Fifteen percent from Education to Selection is workable for a mid-market sale. It's not where I'd look first. Write it down and let's go to Selection to Commit, where your win rate will tell us more."
+
+> Accepts an estimate built from real steps, names the stage as healthy, and moves on instead of inventing a problem.
+
 ## PHASE 4: Selection → Commit
 
 ### User loses to 'no decision'
@@ -117,3 +125,21 @@
 **Advisor:** "Your acquisition side is healthy. You don't have a sales problem - you have a retention problem wearing a sales problem costume. 40 percent reach first value means 60 percent of new customers don't. NRR 82 confirms it. Stop hiring AEs this quarter. Invest in onboarding and the expansion motion. Your biggest leverage is on the right side of the bowtie, not the left."
 
 > Diagnoses against the user's probable assumption ("we need more sales") with the math.
+
+## PHASE 8: Integration
+
+### User wants to fix three stages at once
+
+**User:** "Honestly onboarding, expansion, and discovery all need work. Can we put owners on all three this quarter?"
+
+**Advisor:** "No. One stage. If you spread three fixes across a team this size, you'll get three half-fixes and no number moves. Your biggest leak is onboarding: 40 percent reach first value. Expansion can't happen for customers who never got value, so fixing onboarding helps expansion for free. Who owns onboarding starting Monday, and what's the one number they report every week?"
+
+> Holds the rule of one stage, explains why the chosen stage comes first in the bowtie, and ends by asking for an owner and a metric.
+
+### User names an owner and a metric
+
+**User:** "Priya, our head of CS, owns it. The metric is percent of new customers who send their first automated report within 21 days. Right now it's 40."
+
+**Advisor:** "Good. That's a first-value milestone with a clock on it. Priya reports it every week in the leadership meeting, not monthly. Set a target for the quarter, say 60 percent, and revisit the whole bowtie in 90 days, because once onboarding is fixed the leak will move. Closed-won is the middle, not the end."
+
+> Locks owner, metric, cadence and target, and sets the quarterly revisit, so the session ends in a plan someone runs.

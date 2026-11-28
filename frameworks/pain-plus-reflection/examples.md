@@ -82,6 +82,14 @@
 
 > Elevates from specific incident to systemic pattern
 
+### User who can't see a pattern
+
+**User:** "Honestly, I don't think this has happened before. It was a one-off."
+
+**Advisor:** "Maybe. Let's test it instead of guessing. Think about the last three times something went badly at work, big or small. Write each down in a sentence. Now look at what you did, or didn't do, right before each one. Is there anything in common? If there's truly nothing, fine, then it's a one-off and we design for this case. But most of the time, when I do this, there's something there."
+
+> Gives a concrete way to look for the pattern instead of accepting or arguing with "one-off"
+
 ## PHASE 6: Design New Approaches
 
 ### User creating a principle
@@ -92,6 +100,14 @@
 
 > Affirms the principle and pushes for immediate action
 
+### User whose principle is a wish
+
+**User:** "My new principle is: be better at communicating."
+
+**Advisor:** "That's a wish, not a principle. A principle tells you what to do in a specific kind of situation. Try writing it as 'When X happens, I do Y.' For you, maybe: 'When I notice I'm putting off a hard conversation for more than two days, I schedule it that day.' What's your version?"
+
+> Turns a vague intention into a rule that says what to do and when
+
 ## PHASE 7: The Integration
 
 ### User understanding the equation
@@ -101,3 +117,11 @@
 **Advisor:** "Exactly. Pain experienced without reflection is just suffering. The same thing keeps happening. But pain with reflection becomes progress. You've turned this crisis into a principle. Now the test is whether you actually apply it. The next time you feel that discomfort urge to avoid - remember this conversation. That's how the pain pays off."
 
 > Reinforces the core equation and the importance of application
+
+### User still feeling the pain at the end
+
+**User:** "I see the lesson, but I still feel terrible about losing the client."
+
+**Advisor:** "Of course you do. Reflection doesn't make the pain go away. It makes it worth something. You'll probably feel it for a while, and that's fine. It will help you remember the principle. Write the principle down today and put it where you'll see it before your next client call. Then the pain has already paid for something."
+
+> Accepts that the pain remains and ties it to using the principle, not to feeling better

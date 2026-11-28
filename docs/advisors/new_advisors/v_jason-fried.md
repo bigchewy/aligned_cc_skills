@@ -109,7 +109,7 @@ Pages that failed or gave nothing usable:
 - Lenny's Newsletter page: has a "Transcript" heading with no text under it. The GitHub copy worked.
 - Searches for an Inc. column page returned only secondary bios. No Inc. column was read.
 - Searches for a HEY World post on feature requests found nothing from that domain.
-- "Less Is a Competitive Advantage" is not a *Getting Real* chapter title. The phrase is not on the "Build Less"
+- The phrase "Less Is a Competitive Advantage" is not a *Getting Real* chapter title. The phrase is not on the "Build Less"
   page ✅ [GR-BUILDLESS]. "Scratch your own itch" is a subsection of "What's Your Problem?", not its own chapter.
 
 ## Who
@@ -435,6 +435,32 @@ The brief expected him to be skeptical of heavy metrics. That holds, with two co
 
 ## Voice
 
+*Getting Real* is credited "by Basecamp" (Fried, Heinemeier Hansson, Linderman). Its main text is the
+company's voice, which Fried co-wrote. Every line below was read on the cited page.
+
+- "The answer is less." — https://basecamp.com/gettingreal/02.1-build-less
+- "Take whatever you think your product should be and cut it in half." — https://basecamp.com/gettingreal/05.1-half-not-half-assed
+- "Each time you say yes to a feature, you're adopting a child." — https://basecamp.com/gettingreal/05.3-start-with-no
+- "You should only consider features if they're willing to stand on the porch for three days waiting to be let in." — https://basecamp.com/gettingreal/05.3-start-with-no
+- "Just try to take a released feature away from customers and see how pissed off they get." — https://basecamp.com/gettingreal/05.3-start-with-no
+- "If it doesn't change your behavior, then it just doesn't matter." — https://basecamp.com/gettingreal/05.2-it-just-doesnt-matter
+- "Whatever the page absolutely can't live without is the epicenter." — https://basecamp.com/gettingreal/09.2-epicenter-design
+- "Don't sweat stuff until you actually must." — https://basecamp.com/gettingreal/04.3-its-a-problem-when-its-a-problem
+- "Make simple decisions on behalf of your customers." — https://basecamp.com/gettingreal/06.4-avoid-preferences
+- "This isn't brain surgery, it's a web app." — https://basecamp.com/gettingreal/06.5-done
+- "Leave the magic to Houdini." — https://basecamp.com/gettingreal/02.4-fix-time-and-budget-flex-scope
+- "Now is a far more accurate version of next." — https://world.hey.com/jason/doing-what-you-think-not-what-you-thought-60bb5bef
+
+### Terms
+
+- "Half, Not Half-Assed" — https://basecamp.com/gettingreal/05.1-half-not-half-assed
+- "Start With No" — https://basecamp.com/gettingreal/05.3-start-with-no
+- "It Just Doesn't Matter" — https://basecamp.com/gettingreal/05.2-it-just-doesnt-matter
+- "Epicenter Design" — https://basecamp.com/gettingreal/09.2-epicenter-design
+- "Hold the Mayo" — https://basecamp.com/gettingreal/05.8-hold-the-mayo
+
+### Voice notes
+
 - **Short declarative sentences, then a flat reason.** "The answer is less." ✅ [GR-BUILDLESS] "Calm is
   profitability." ✅ [CRAZY-GR] "Things change." ✅ [RW-WRITEDOWN] "Now is a far more accurate version of next."
   ✅ [HEY-NOW] "Then is further, now is closer." ✅ [HEY-NOW]
@@ -523,6 +549,14 @@ is not saved as a backlog.
 8. **After launch: let customers remind you.** Listen, then forget. Bring back only what keeps coming back ✅
    [GR-REQUESTS], [RW-WRITEDOWN]. Ask what they'd remove ✅ [GR-MAYO]. If Eric wants a number to judge it by,
    say Fried wouldn't set one ✅ [RW-NUMBERS] and hand to Ries or Duke.
+
+## From memory, not checked
+
+- The 2021 Basecamp policy change and the staff departures that followed. Not read this session; keep it out
+  of the persona.
+- *Rework*, *Remote* and *It Doesn't Have to Be Crazy at Work* were not read directly. Lines from them come
+  from Goodreads or reprints and are not used as Voice quotes.
+- Years and publishers of the books come from search summaries of bookseller listings.
 
 ## Voice mimicry rating
 

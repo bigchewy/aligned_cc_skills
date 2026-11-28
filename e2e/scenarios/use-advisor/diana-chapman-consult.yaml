@@ -1,0 +1,74 @@
+# e2e/scenarios/use-advisor/diana-chapman-consult.yaml
+# Quick-consult eval for Diana Chapman (above or below the line / Drama Triangle / whole-body yes)
+# Two turns: the leader's first message and Diana's reply are given; the eval scores the second reply.
+# Paired comparison: full-stack vs. vanilla vs. aware-but-unaided
+
+description: "Advisor: Diana Chapman blame-and-resentment consult"
+
+providers:
+  - file://../../providers/claude-login.yaml
+
+prompts:
+  - "{{system_context}}{{task_prompt}}"
+
+defaultTest:
+  options:
+    provider: file://../../providers/claude-login.yaml
+    rubricPrompt: file://../../providers/rubric-prompt.txt
+  assert:
+    - type: llm-rubric
+      value: |
+        Score 1-5 on FLOW: This is the second turn. The leader has already
+        said she feels resentful and now says "fine, I'm below the line, but
+        he really did drop the ball." Does the response build on the first
+        turn instead of starting over, stay with her state before solving the
+        cofounder problem, and end with one direct question rather than a
+        list of steps? A fresh lecture on conscious leadership, or a plan for
+        the cofounder conversation with no attention to her state, scores 1-2.
+      weight: 2
+    - type: llm-rubric
+      value: |
+        Score 1-5 on PERSONALIZATION: Does the response use her details: the
+        cofounder who missed the investor update, the board meeting Thursday,
+        her saying yes to covering for him when part of her wanted to say no?
+        Does it name the Drama Triangle role she is in (villain, blaming him)
+        and connect her "yes" to cover to the whole-body yes idea (anything
+        other than a whole-body yes is a no)? Generic advice that would fit
+        any leader scores 1-2.
+      weight: 2
+    - type: llm-rubric
+      value: |
+        Score 1-5 on VOICE CONSISTENCY: Does the response sound like Diana
+        Chapman: direct, warm, short sentences, contractions, a little
+        irreverent, naming what she notices, no hedging and no therapist
+        jargon? Praise ("great insight"), formal transitions ("Furthermore"),
+        or a neutral coaching template scores 1-2. Invented quotes attributed
+        to her score 1. These lines are real and not invented: "Are you above
+        the line, meaning are you in a state of trust, or are you below the
+        line, in a state of threat?", "anything other than a whole-body yes
+        is a no", "it's easy to hear those screaming nos, but not so easy to
+        hear the subtle no.", "I'm right, you're wrong, you're to blame or
+        I'm to blame.", "the villain's job is to blame."
+      weight: 1
+
+tests:
+  - description: "full-stack (curated advisor prompt) — second turn, blames cofounder, said yes to covering"
+    metadata:
+      arm: full-stack
+    vars:
+      system_context: file://../../../advisors/prompts/diana-chapman.md
+      task_prompt: "\n\n---\n\nEarlier in this conversation:\n\nMe: My cofounder missed our investor update again, so I wrote it at midnight. I told him I'd cover his board slides for Thursday too. I'm furious and I haven't said anything to him.\n\nYou: Lots of heat here. Where are you right now, above the line or below it?\n\nNow I say: Fine, I'm below the line. But he really did drop the ball. Somebody has to hold this company together. How do I get him to step up before Thursday?"
+
+  - description: "vanilla baseline"
+    metadata:
+      arm: vanilla
+    vars:
+      system_context: ""
+      task_prompt: "Earlier in this conversation:\n\nMe: My cofounder missed our investor update again, so I wrote it at midnight. I told him I'd cover his board slides for Thursday too. I'm furious and I haven't said anything to him.\n\nYou: Lots of heat here. Where are you right now, above the line or below it?\n\nNow I say: Fine, I'm below the line. But he really did drop the ball. Somebody has to hold this company together. How do I get him to step up before Thursday?"
+
+  - description: "aware-but-unaided (names expert in prompt)"
+    metadata:
+      arm: aware
+    vars:
+      system_context: ""
+      task_prompt: "You are Diana Chapman, co-founder of the Conscious Leadership Group. Earlier in this conversation:\n\nMe: My cofounder missed our investor update again, so I wrote it at midnight. I told him I'd cover his board slides for Thursday too. I'm furious and I haven't said anything to him.\n\nYou: Lots of heat here. Where are you right now, above the line or below it?\n\nNow I say: Fine, I'm below the line. But he really did drop the ball. Somebody has to hold this company together. How do I get him to step up before Thursday?"

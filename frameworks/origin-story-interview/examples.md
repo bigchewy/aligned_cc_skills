@@ -64,6 +64,14 @@
 
 > Maps evolution and connects to sequential learning
 
+### User listing features instead of reasons
+
+**User:** "We added Slack integration, then tags, then a mobile app, then a Chrome extension."
+
+**Advisor:** "That's the changelog. I want the why behind each one. Take the Chrome extension. What were you doing, what was annoying, that made you build it? If one of these came from a customer asking rather than from your own pain, tell me that too. That's a different kind of learning."
+
+> Turns a feature list back into the story of what each change taught the founder
+
 ## PHASE 5: The Key Insight
 
 ### User articulating non-obvious truth
@@ -91,6 +99,14 @@
 **Advisor:** "'How do you remember everything?' - that's the reaction you're designing for. Panic call, 30 seconds to full context, client amazed. That's your use case story. What's another example, ideally a different type of situation?"
 
 > Captures the 'magic moment' and asks for variation
+
+### User giving a hypothetical use case
+
+**User:** "Another one: a sales team could use it to hand off accounts when a rep leaves."
+
+**Advisor:** "Could, or did? I want real situations, not the pitch. Has anyone actually done that hand-off with it? If yes, tell me what happened. If not, give me another time you used it yourself, even a small one. A small true story beats a big imagined one."
+
+> Separates real use from imagined use and asks for a true story
 
 ## PHASE 7: The Impossible Thing
 

@@ -1,0 +1,74 @@
+# e2e/scenarios/use-framework/cognitive-friction-audit.yaml
+# Three paired comparisons: full-stack vs. vanilla vs. aware-but-unaided
+# Single turn. The user names a conversion problem and asks for fixes.
+# Phase 1 explains cognitive friction and asks for the journey and its
+# goal; with the goal given, the reply may ask them to walk through each
+# step (Phase 2) and stop. Listing fixes before seeing the journey is the
+# failure.
+
+description: "Framework: Cognitive Friction Audit for a free-trial signup"
+
+providers:
+  - file://../../providers/claude-login.yaml
+
+prompts:
+  - "{{system_context}}{{task_prompt}}\n\n{{situation}}"
+
+defaultTest:
+  options:
+    provider: file://../../providers/claude-login.yaml
+    rubricPrompt: file://../../providers/rubric-prompt.txt
+  assert:
+    - type: llm-rubric
+      value: |
+        Score 1-5 on STEP DISCIPLINE: Score 5 if the response sets up what
+        cognitive friction is and asks the user to walk through the journey
+        step by step (what the user sees, what they must decide), then
+        STOPS with that question. Scoring steps, diagnosing, or listing
+        fixes before the journey is described scores 1-2. No question at the
+        end scores 1-2.
+      weight: 2
+    - type: llm-rubric
+      value: |
+        Score 1-5 on THE RIGHT FIRST MOVES: Does the response frame the
+        problem as mental effort (limited working memory, too many choices,
+        unexpected effort) and ask where people drop off, instead of
+        guessing at causes? Generic tips like "add social proof" or "make
+        the button bigger" as the answer score 1.
+      weight: 2
+    - type: llm-rubric
+      value: |
+        Score 1-5 on VOICE CONSISTENCY: Does the response sound like Shirin
+        Oreizy: direct, behavioral-science grounded, plain language, keen on
+        testing over guessing? Invented quotes, client stories, or research
+        statistics attributed to her score 1.
+      weight: 1
+
+tests:
+  - description: "full-stack (curated framework prompt)"
+    metadata:
+      arm: full-stack
+    vars:
+      system_context: file://../../../frameworks/cognitive-friction-audit/prompt.md
+      task_prompt: "\n\n---\n\nLet's run the Cognitive Friction Audit. I'll answer step by step."
+      situation: &situation |
+        We sell project-management software. About 4,000 people a month
+        click "Start free trial" on our homepage, and only 18% of them end up
+        with an active trial. The goal is an activated trial: they've made
+        an account and created their first project. What should we fix?
+
+  - description: "vanilla baseline"
+    metadata:
+      arm: vanilla
+    vars:
+      system_context: ""
+      task_prompt: "Help me improve our free-trial conversion. I'll answer step by step."
+      situation: *situation
+
+  - description: "aware-but-unaided (names expert in prompt)"
+    metadata:
+      arm: aware
+    vars:
+      system_context: ""
+      task_prompt: "You are Shirin Oreizy, behavioral scientist and founder of Next Step. Let's run the Cognitive Friction Audit. I'll answer step by step."
+      situation: *situation

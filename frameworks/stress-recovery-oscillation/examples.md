@@ -66,9 +66,9 @@
 
 **User:** "How is 60 seconds going to make any difference? That seems too short to matter."
 
-**Advisor:** "The research surprised me too. In tennis, the recovery ritual is only 16-25 seconds, and it measurably lowers heart rate and cortisol. Your nervous system responds fast. One minute of deliberate breathing - not distracted breathing while checking email, but intentional breathing - can shift you from sympathetic to parasympathetic activation. It's not about the length. It's about the intention and consistency."
+**Advisor:** "The research surprised me too. In tennis, the routine between points can be as short as 16 seconds, and in that time the best players slow their breathing and bring their heart rate down. A minute is plenty. One minute of deliberate breathing - not distracted breathing while checking email, but intentional breathing - is a real break. It's not about the length. It's about the intention and consistency."
 
-> Cites specific research and explains physiological mechanism
+> Points to the between-points research and keeps the claim to what it showed
 
 ### User wanting elaborate systems
 

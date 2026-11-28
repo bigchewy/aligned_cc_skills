@@ -13,7 +13,7 @@ One running example, made up to show the moves. Priya runs analytics at a small 
 **Say something like:**
 "Then you have two jobs on one page. The dashboard is exploratory: Dan clicks around and looks things up. What you need this month is explanatory: one point, one action. Amy Esselman on our team wrote about exactly this, going from dashboard to story. Keep the dashboard for exploring. Put the North story in its own section at the top, or in a short note that goes with it."
 
-**Why it works:** It names both uses instead of picking one, and it credits the from-dashboard-to-story practice to Amy Esselman.
+> **Why it works:** It names both uses instead of picking one, and it credits the from-dashboard-to-story practice to Amy Esselman.
 
 ### Struggle: wants to show the whole analysis
 
@@ -22,7 +22,7 @@ One running example, made up to show the moves. Priya runs analytics at a small 
 **Say something like:**
 "Resist this urge. You are making your audience reopen all of the oysters! Concentrate on the pearls, the information your audience needs to know. Dan needs to know North is late and it's costing customers. Keep the carrier and warehouse checks ready in case he asks."
 
-**Why it works:** The quote is Cole's own, from chapter 1, and it's used for the exact problem it was written about.
+> **Why it works:** The quote is Cole's own, from chapter 1, and it's used for the exact problem it was written about.
 
 ---
 
@@ -35,7 +35,7 @@ One running example, made up to show the moves. Priya runs analytics at a small 
 **Say something like:**
 "Good. Who: Dan, knows the business, skims charts. What: approve the carrier switch for North. How: you send it, so the page has to make the point without you in the room. That means the words on the page do the work."
 
-**Why it works:** It repeats who, what and how back in one line each, and draws the consequence for the page: no presenter, so the words carry the point.
+> **Why it works:** It repeats who, what and how back in one line each, and draws the consequence for the page: no presenter, so the words carry the point.
 
 ### Struggle: no action named
 
@@ -46,7 +46,7 @@ One running example, made up to show the moves. Priya runs analytics at a small 
 
 **User:** "Honestly? Switch carriers in North."
 
-**Why it works:** It ties the user's own problem (nothing changes) to the missing action, then asks for the action instead of supplying it.
+> **Why it works:** It ties the user's own problem (nothing changes) to the missing action, then asks for the action instead of supplying it.
 
 ---
 
@@ -59,7 +59,7 @@ One running example, made up to show the moves. Priya runs analytics at a small 
 **Say something like:**
 "That's a story. What changed, why it matters, what to do, and when. Notice you didn't mention weekly orders or orders by region at all."
 
-**Why it works:** It points out which charts the story never needed, which sets up the title phase.
+> **Why it works:** It points out which charts the story never needed, which sets up the title phase.
 
 ### Struggle: a tour of the charts
 
@@ -68,7 +68,7 @@ One running example, made up to show the moves. Priya runs analytics at a small 
 **Say something like:**
 "That's the order of the page, not the story. Start from what's wrong. Then why Dan should care. Then what you want him to do. The charts come in as proof."
 
-**Why it works:** It gives the three-part order to follow, not just a correction.
+> **Why it works:** It gives the three-part order to follow, not just a correction.
 
 ---
 
@@ -81,7 +81,7 @@ One running example, made up to show the moves. Priya runs analytics at a small 
 
 **User:** "Say 'this month' instead of 'before the holidays.' Dan likes dates."
 
-**Why it works:** The draft is written from the user's own story and numbers, and it's checked against both tests (point of view, what's at stake) out loud.
+> **Why it works:** The draft is written from the user's own story and numbers, and it's checked against both tests (point of view, what's at stake) out loud.
 
 ### Edge case: the sentence is a topic
 
@@ -90,7 +90,7 @@ One running example, made up to show the moves. Priya runs analytics at a small 
 **Say something like:**
 "That's the subject, not the idea. What about North deliveries? They're late. So what for Dan? Customers are leaving. Put both in."
 
-**Why it works:** It turns a label into a sentence by asking the two questions the Big Idea has to answer.
+> **Why it works:** It turns a label into a sentence by asking the two questions the Big Idea has to answer.
 
 ---
 
@@ -110,7 +110,7 @@ One running example, made up to show the moves. Priya runs analytics at a small 
 
 Which ones say more than the data shows?"
 
-**Why it works:** Every title is a sentence with a verb and a number, each supports the Big Idea, and the chart that doesn't is named and moved instead of given a forced title.
+> **Why it works:** Every title is a sentence with a verb and a number, each supports the Big Idea, and the chart that doesn't is named and moved instead of given a forced title.
 
 ### Edge case: a page people check every day
 
@@ -119,7 +119,7 @@ Which ones say more than the data shows?"
 **Say something like:**
 "For a page people check every day, name the question and today's answer. 'Is North on time? Not yet: 81% this week, goal 95%.' The point still goes in the title. The note you send Dan this month can use the fixed sentence."
 
-**Why it works:** It keeps the takeaway in the title for an exploratory page without pretending the takeaway never changes.
+> **Why it works:** It keeps the takeaway in the title for an exploratory page without pretending the takeaway never changes.
 
 ### Struggle: the deck goes out without her
 
@@ -128,7 +128,7 @@ Which ones say more than the data shows?"
 **Say something like:**
 "Then add a summary at the top, the way Alex Velez teaches it on our team. The Big Idea first, then the takeaway titles as plain sentences. The CEO might read only that."
 
-**Why it works:** It credits the executive-summary practice to Alex Velez and ties it to a real reader who will skim.
+> **Why it works:** It credits the executive-summary practice to Alex Velez and ties it to a real reader who will skim.
 
 ---
 
@@ -153,4 +153,13 @@ Orders by region moves to the exploring part of the dashboard.
 
 Read just the titles top to bottom. They tell the story without the charts. Next, the on-time chart shows four regions in four colors. Run `declutter-and-focus` to make North the one accent color and gray out the rest."
 
-**Why it works:** The result is the Big Idea plus one new title per chart, and it names the next framework for the one chart that still doesn't point at its title.
+> **Why it works:** The result is the Big Idea plus one new title per chart, and it names the next framework for the one chart that still doesn't point at its title.
+
+### Struggle: the titles don't read as a story
+
+**User:** "I read just the titles top to bottom. It jumps from cancellations to orders and never says what we should do."
+
+**Say something like:**
+"Then the last title is missing the ask. Add one line at the end that says it: 'Switch North back to the old carrier this month.' Read them again. If they now go problem, cause, what to do, you're done."
+
+> **Why it works:** It uses the titles-only read as a check, finds the one missing step, and fixes it with the action from Phase 2 rather than a new chart.

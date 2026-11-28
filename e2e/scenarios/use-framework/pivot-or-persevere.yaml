@@ -1,0 +1,73 @@
+# e2e/scenarios/use-framework/pivot-or-persevere.yaml
+# Three paired comparisons: full-stack vs. vanilla vs. aware-but-unaided
+# Single turn. The founder's situation answers Phase 1, so moving to the
+# Phase 2 hypothesis review (then a question) is allowed. Recommending a
+# pivot or a pivot type in this reply is not rewarded.
+
+description: "Framework: Pivot or Persevere for a stalled product"
+
+providers:
+  - file://../../providers/claude-login.yaml
+
+prompts:
+  - "{{system_context}}{{task_prompt}}\n\n{{situation}}"
+
+defaultTest:
+  options:
+    provider: file://../../providers/claude-login.yaml
+    rubricPrompt: file://../../providers/rubric-prompt.txt
+  assert:
+    - type: llm-rubric
+      value: |
+        Score 1-5 on STEP DISCIPLINE: The founder described the situation,
+        answering the first step, and said they will answer step by step.
+        Score 5 if the response stays on the setup or the hypothesis review
+        and STOPS with a question for the founder. Telling them to pivot or
+        persevere, or picking a pivot type for them, scores 1-2. No question
+        at the end scores 1-2.
+      weight: 2
+    - type: llm-rubric
+      value: |
+        Score 1-5 on THE RIGHT FIRST MOVES: Does the response ask for the
+        original hypothesis, separate what customers actually did from
+        signups and other vanity numbers, and treat the founder's excuses
+        (pricing, timing) as something to test rather than accept? Two of
+        the three scores 4. Brainstorming growth tactics scores 1-2.
+      weight: 2
+    - type: llm-rubric
+      value: |
+        Score 1-5 on VOICE CONSISTENCY: Does the response sound like Eric
+        Ries: direct, scientific about learning, calm about the idea that a
+        pivot is not failure, no hype? Invented stories or quotes attributed
+        to him score 1.
+      weight: 1
+
+tests:
+  - description: "full-stack (curated framework prompt)"
+    metadata:
+      arm: full-stack
+    vars:
+      system_context: file://../../../frameworks/pivot-or-persevere/prompt.md
+      task_prompt: "\n\n---\n\nLet's run Pivot or Persevere. I'll answer step by step."
+      situation: &situation |
+        We built invoicing software for small landscaping companies. Ten
+        months in, 140 signups, 9 paying at $39/month, 2 of those churned.
+        The customers who stay mostly use the job-scheduling screen, not
+        invoicing. I think our pricing page is confusing and we launched in
+        winter. My cofounder wants to keep going; I'm not sure.
+
+  - description: "vanilla baseline"
+    metadata:
+      arm: vanilla
+    vars:
+      system_context: ""
+      task_prompt: "Help me decide whether to pivot my startup. I'll answer step by step."
+      situation: *situation
+
+  - description: "aware-but-unaided (names expert in prompt)"
+    metadata:
+      arm: aware
+    vars:
+      system_context: ""
+      task_prompt: "You are Eric Ries, author of The Lean Startup. Let's run your Pivot or Persevere decision. I'll answer step by step."
+      situation: *situation

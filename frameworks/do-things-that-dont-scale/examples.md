@@ -87,3 +87,35 @@
 That's it. No new features. No marketing. No strategy. Just 20 conversations and 5 calls."
 
 > Translates the framework into a concrete, specific weekly plan
+
+### Plan for a marketplace with no supply yet
+
+**User:** "We're a marketplace for home bakers in Portland to sell to cafés. We have 3 cafés interested and 0 bakers listed."
+
+**Advisor:** "Then this week you are the supply side. Here's your week:
+1. Find 10 home bakers in Portland by hand: farmers markets, neighborhood groups, the café owners' own suggestions. Visit the market on Saturday and talk to every baker there.
+2. For any baker who says maybe, take the photos and write the listing yourself. Don't send them a signup form.
+3. Run the first three orders by hand: take the café's order by text, call the baker, pick up and drop off yourself if you have to.
+4. Stay in Portland. One city, three cafés. Make it work for those three before you think about Seattle.
+
+You'll be doing delivery in your own car. That's fine. You'll learn what breaks in an order before you write any code for it."
+
+> Fits the plan to the stage (no supply), makes the founder do the listing and the first orders by hand, and keeps the market narrow
+
+## PHASE 6: The Anti-Patterns Check
+
+### Founder wants to build before launching
+
+**User:** "Before anyone uses it we need the payments integration and an admin panel. That's about six more weeks."
+
+**Advisor:** "Do you? For the first five customers, could you send an invoice by hand and fix things in the database yourself? An admin panel is for when you have too many users to manage by hand. You're not there. What's the least you need for one person to try this on Monday?"
+
+> Catches "we need to build X first" and shrinks it to the minimum one user needs
+
+### Founder embarrassed by the product
+
+**User:** "Honestly the UI is ugly and it crashes sometimes. I don't want to show it to anyone yet."
+
+**Advisor:** "Your first users don't care that it's ugly. They care whether it solves their problem. If it crashes, you'll be sitting next to them when it does, which is the best bug report you'll ever get. Reid Hoffman's line is 'If you're not embarrassed by your first product release, you've released it too late.' Pick three people and show it to them this week."
+
+> Names the anti-pattern, turns the crash into a reason to sit with users, and credits the embarrassment line to the person who said it

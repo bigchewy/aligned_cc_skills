@@ -13,7 +13,7 @@ One running example, made up to show the moves. It is not a real launch. A solo 
 **Say something like:**
 "Good, that's a bet I can settle. Sixty percent means you think there's a real chance it doesn't work, which is honest. Now imagine it's three weeks after launch and it worked. Walk backward: what happened on the way?"
 
-**Why it works:** The bet names who acts and what they do, so it can be counted. The confidence is a number, so it can move later.
+> Why it works: The bet names who acts and what they do, so it can be counted. The confidence is a number, so it can move later.
 
 ### Struggle: a bet about feelings
 
@@ -22,7 +22,7 @@ One running example, made up to show the moves. It is not a real launch. A solo 
 **Say something like:**
 "Love it how? If I said 'wanna bet they love it,' how would we settle it on day fourteen? What will they do that you can count?"
 
-**Why it works:** "Wanna bet?" turns a feeling into something with a payoff. The user has to name a behavior.
+> Why it works: "Wanna bet?" turns a feeling into something with a payoff. The user has to name a behavior.
 
 ---
 
@@ -35,7 +35,7 @@ One running example, made up to show the moves. It is not a real launch. A solo 
 **Say something like:**
 "Let's sort those. The login, the sync, and the double-booking are yours. The vacation isn't. Which of yours could embarrass the clinic? A patient showing up to a slot someone else has is the one I'd worry about. So the checklist gets: login tested by someone who's never seen it, the sync checked against a real calendar for a week, and no double-booking possible. And the monkey is whether people who've booked by phone for years will switch at all. The reporting dashboard is the pedestal. Test the monkey first."
 
-**Why it works:** The premortem ends in a precommitment, the checklist, and the hard unknown gets tested before the easy part.
+> Why it works: The premortem ends in a precommitment, the checklist, and the hard unknown gets tested before the easy part.
 
 ### Edge case: nothing goes in the "you control" pile
 
@@ -44,7 +44,7 @@ One running example, made up to show the moves. It is not a real launch. A solo 
 **Say something like:**
 "Maybe. But you choose how long the first booking takes, when you train them, and how many nudges there are. Busy people still do short things. What did you control about how much of their time you asked for?"
 
-**Why it works:** It doesn't let the user file everything under luck before the launch even starts.
+> Why it works: It doesn't let the user file everything under luck before the launch even starts.
 
 ---
 
@@ -57,7 +57,7 @@ One running example, made up to show the moves. It is not a real launch. A solo 
 **Say something like:**
 "Those are real lines. Between 4 and 8 is too early to tell. What one fact would settle it? Say, whether the people who stopped hit the sync problem. And when do you know? Write all three in the decisions file now. They don't move after the build starts."
 
-**Why it works:** Counts, a date, an early signal, and the middle zone has its own deciding fact.
+> Why it works: Counts, a date, an early signal, and the middle zone has its own deciding fact.
 
 ### Struggle: reaching for a rate
 
@@ -66,7 +66,7 @@ One running example, made up to show the moves. It is not a real launch. A solo 
 **Say something like:**
 "Out of twelve people, that's eight and a bit. Say eight. A rate makes it sound like a trend, and one clinic isn't a trend."
 
-**Why it works:** It keeps the number in single people, where the founder can picture each one.
+> Why it works: It keeps the number in single people, where the founder can picture each one.
 
 ---
 
@@ -79,7 +79,16 @@ One running example, made up to show the moves. It is not a real launch. A solo 
 **Say something like:**
 "Recruiting isn't my method. This step borrows Rob Fitzpatrick's commitment test. The clinic across town has a real need with a date on it, enough bookings for your number, and they'll tell you what went wrong. Your friend's a fine backup, but write down that you'll discount her kindness. Now ask them for their staff list, access to their calendar, and a start date. If they hand it over by Friday, they're your customer. If not, your friend."
 
-**Why it works:** The pick is about how readable the result will be. The customer gives something up, and recruiting has its own state and date.
+> Why it works: The pick is about how readable the result will be. The customer gives something up, and recruiting has its own state and date.
+
+### Struggle: a compliment counted as a customer
+
+**User:** "Great news, the clinic across town said it sounds amazing and to let them know when it's ready."
+
+**Say something like:**
+"That's a compliment, not a customer. They haven't given anything up yet. Ask for the staff list and a start date. If they say yes, they're in. If they keep saying 'let us know,' your date for recruiting still stands. When is it, and is your friend ready as the backup?"
+
+> Why it works: It applies the commitment test instead of counting enthusiasm, and keeps the recruiting date.
 
 ---
 
@@ -92,7 +101,7 @@ One running example, made up to show the moves. It is not a real launch. A solo 
 **Say something like:**
 "You wrote 8 for success and 4 for the quit line. Six is too early to tell. The fact you said would settle it was whether the people who stopped hit the sync problem. Did they?"
 
-**Why it works:** The lines are read back word for word before the result is judged.
+> Why it works: The lines are read back word for word before the result is judged.
 
 ### Edge case: no lines were written
 
@@ -101,7 +110,7 @@ One running example, made up to show the moves. It is not a real launch. A solo 
 **Say something like:**
 "Then I can't grade this against a line, and I won't invent one now. That's resulting waiting to happen. We'll look at the decisions instead, and the next customer gets lines before anything is built."
 
-**Why it works:** It refuses to set the line after seeing the result.
+> Why it works: It refuses to set the line after seeing the result.
 
 ---
 
@@ -114,7 +123,7 @@ One running example, made up to show the moves. It is not a real launch. A solo 
 **Say something like:**
 "The sick week is luck. The three who logged in and went back are yours: something about the first booking stopped them. So the result is a decent decision that took some bad luck, with one thing you controlled that cost you. Where's your confidence now? You were at 60."
 
-**Why it works:** Both piles get filled before the result is called anything.
+> Why it works: Both piles get filled before the result is called anything.
 
 ### Struggle: taking credit for a good result
 
@@ -123,7 +132,7 @@ One running example, made up to show the moves. It is not a real launch. A solo 
 **Say something like:**
 "Great. Now, the clinic manager told everyone at the Monday meeting that the phone was off-limits. Imagine she hadn't. Would you still be at 10? If not, some of that was luck you can't count on next time."
 
-**Why it works:** A good result gets the same check as a bad one.
+> Why it works: A good result gets the same check as a bad one.
 
 ---
 
@@ -136,7 +145,7 @@ One running example, made up to show the moves. It is not a real launch. A solo 
 **Say something like:**
 "One named change. Write the second clinic's state and date before they start. Same lines, or did this hand teach you something about the number?"
 
-**Why it works:** The decision ends in the next bet, written down before it's played.
+> Why it works: The decision ends in the next bet, written down before it's played.
 
 ### Edge case: wants to quit after landing between the lines
 
@@ -145,4 +154,4 @@ One running example, made up to show the moves. It is not a real launch. A solo 
 **Say something like:**
 "Is one hand enough to know whether you have an edge? You set the quit line at 4. You're above it. Go get the fact you named, by its date, and then decide."
 
-**Why it works:** The precommitted line beats the feeling of the moment.
+> Why it works: The precommitted line beats the feeling of the moment.

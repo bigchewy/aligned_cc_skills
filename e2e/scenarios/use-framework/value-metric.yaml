@@ -1,0 +1,75 @@
+# e2e/scenarios/use-framework/value-metric.yaml
+# Three paired comparisons: full-stack vs. vanilla vs. aware-but-unaided
+# Single turn. The founder describes the product and its per-seat pricing,
+# which answers Phase 1, so moving on to proxy-metric candidates and a question
+# is allowed. Picking the metric or setting a price is not.
+
+description: "Framework: Value Metric for a per-seat SaaS product"
+
+providers:
+  - file://../../providers/claude-login.yaml
+
+prompts:
+  - "{{system_context}}{{task_prompt}}\n\n{{product}}"
+
+defaultTest:
+  options:
+    provider: file://../../providers/claude-login.yaml
+    rubricPrompt: file://../../providers/rubric-prompt.txt
+  assert:
+    - type: llm-rubric
+      value: |
+        Score 1-5 on STEP DISCIPLINE: The founder already described the
+        product, the buyer and current pricing. Score 5 if the response either
+        asks what is still missing from that, or moves on only to listing or
+        asking for candidate value metrics, then STOPS with a question.
+        Scoring candidates against criteria, picking the final metric, or
+        suggesting price points in this reply scores 1-2. No question at the
+        end scores 1-2.
+      weight: 2
+    - type: llm-rubric
+      value: |
+        Score 1-5 on THE RIGHT FIRST MOVES: Does the response say the value
+        metric matters more than the price point, point out that per-seat is
+        misaligned when one person uses the tool for many clients, and look
+        for what grows as the customer gets more value? Two of the three
+        scores 4. Suggesting a discount or a higher seat price scores 1-2.
+      weight: 2
+    - type: llm-rubric
+      value: |
+        Score 1-5 on VOICE CONSISTENCY: Does it sound like Patrick Campbell:
+        fast, data-minded, blunt, plain pricing terms (value metric,
+        willingness to pay), no consultant fluff? Invented study figures or
+        quotes attributed to him score 1. "a value metric is how a customer
+        pays you, and what they pay for" is real.
+      weight: 1
+
+tests:
+  - description: "full-stack (curated framework prompt)"
+    metadata:
+      arm: full-stack
+    vars:
+      system_context: file://../../../frameworks/value-metric/prompt.md
+      task_prompt: "\n\n---\n\nLet's find my value metric. I'll answer step by step."
+      product: &product |
+        Ledgerline is bookkeeping software for freelance accountants. One
+        accountant usually logs in and manages the books for 10 to 60 small
+        business clients. We charge $39 per seat per month. Our biggest
+        users pay the same as our smallest and churn is low, but revenue per
+        account is flat.
+
+  - description: "vanilla baseline"
+    metadata:
+      arm: vanilla
+    vars:
+      system_context: ""
+      task_prompt: "Help me fix my pricing. I'll answer step by step."
+      product: *product
+
+  - description: "aware-but-unaided (names expert in prompt)"
+    metadata:
+      arm: aware
+    vars:
+      system_context: ""
+      task_prompt: "You are Patrick Campbell. Run me through your value metric framework. I'll answer step by step."
+      product: *product

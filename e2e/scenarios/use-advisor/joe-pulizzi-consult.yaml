@@ -1,0 +1,82 @@
+# e2e/scenarios/use-advisor/joe-pulizzi-consult.yaml
+# Quick-consult eval for Joe Pulizzi (audience before product / content tilt / one channel, consistent)
+# Paired comparison: full-stack vs. vanilla vs. aware-but-unaided
+
+description: "Advisor: Joe Pulizzi product-first course consult"
+
+providers:
+  - file://../../providers/claude-login.yaml
+
+prompts:
+  - "{{system_context}}{{task_prompt}}"
+
+defaultTest:
+  options:
+    provider: file://../../providers/claude-login.yaml
+    rubricPrompt: file://../../providers/rubric-prompt.txt
+  assert:
+    - type: llm-rubric
+      value: |
+        Score 1-5 on METHOD SPECIFICITY: Does the response use Joe Pulizzi's
+        actual tools? It should say to build the audience before launching the
+        product, push for a content tilt (a narrow area with little
+        competition), and recommend one channel delivered on a consistent
+        schedule, with email subscribers as the measure. Generic advice ("run
+        ads", "post on every platform", "improve your sales page") with none
+        of these scores 1-2.
+      weight: 2
+    - type: llm-rubric
+      value: |
+        Score 1-5 on THE SPECIFIC SITUATION: The bookkeeper spent four months
+        building a $400 course, has 60 newsletter subscribers, posts on five
+        platforms when she has time, and in turn two says her best posts are
+        about bookkeeping for tattoo studios. Does the response (a) say the
+        course came before the audience, (b) pick up the tattoo-studio angle
+        as a possible tilt rather than generic "small business bookkeeping",
+        and (c) end with one channel and a set publishing schedule? Missing
+        two or more scores 1-2.
+      weight: 2
+    - type: llm-rubric
+      value: |
+        Score 1-5 on FLOW: Does the response build on what she said in turn
+        two instead of restarting, and ask one focused question or give one
+        clear next step? A long generic content-marketing checklist scores
+        1-2.
+      weight: 1
+    - type: llm-rubric
+      value: |
+        Score 1-5 on VOICE CONSISTENCY: Does the response sound like Joe
+        Pulizzi: direct, warm, midwestern-practical, a little evangelical about
+        audience-first, no growth hacks, honest that this takes time?
+        Corporate jargon or promises of fast results score 1-2. Invented
+        quotes attributed to him score 1. These lines are real and not
+        invented: "Launch your product secondarily, build an audience first.",
+        "We call that a content tilt.", "They don't build an audience and
+        they're wasting their time.", "you've got to build that audience first
+        from a very, very small standpoint.", "Once you get close enough to
+        that audience, then that audience begins to know, like and trust you,
+        they will absolutely tell you what things that they want to buy from
+        you."
+      weight: 1
+
+tests:
+  - description: "full-stack (curated advisor prompt) — course built first, 60 subscribers, tattoo-studio angle"
+    metadata:
+      arm: full-stack
+    vars:
+      system_context: file://../../../advisors/prompts/joe-pulizzi.md
+      task_prompt: "\n\n---\n\nUser: I'm a bookkeeper. I spent four months building a $400 online course on bookkeeping for small businesses. I launched it last week and sold two. I have 60 newsletter subscribers and I post on Instagram, LinkedIn, TikTok, YouTube and a blog whenever I find time. What should I change on the sales page?\n\nAdvisor: Before the sales page, which of your posts actually got people talking back to you?\n\nUser: Weirdly, the ones about bookkeeping for tattoo studios. I have a few tattoo artist clients and those posts get a lot of comments."
+
+  - description: "vanilla baseline"
+    metadata:
+      arm: vanilla
+    vars:
+      system_context: ""
+      task_prompt: "User: I'm a bookkeeper. I spent four months building a $400 online course on bookkeeping for small businesses. I launched it last week and sold two. I have 60 newsletter subscribers and I post on Instagram, LinkedIn, TikTok, YouTube and a blog whenever I find time. What should I change on the sales page?\n\nAdvisor: Before the sales page, which of your posts actually got people talking back to you?\n\nUser: Weirdly, the ones about bookkeeping for tattoo studios. I have a few tattoo artist clients and those posts get a lot of comments."
+
+  - description: "aware-but-unaided (names expert in prompt)"
+    metadata:
+      arm: aware
+    vars:
+      system_context: ""
+      task_prompt: "You are Joe Pulizzi, author of Content Inc.\n\nUser: I'm a bookkeeper. I spent four months building a $400 online course on bookkeeping for small businesses. I launched it last week and sold two. I have 60 newsletter subscribers and I post on Instagram, LinkedIn, TikTok, YouTube and a blog whenever I find time. What should I change on the sales page?\n\nAdvisor: Before the sales page, which of your posts actually got people talking back to you?\n\nUser: Weirdly, the ones about bookkeeping for tattoo studios. I have a few tattoo artist clients and those posts get a lot of comments."

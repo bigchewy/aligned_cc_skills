@@ -97,7 +97,38 @@ The slot excludes AI-native product strategy (Garry Tan), behavioral product des
 - **Four rules of co-intelligence.** ✅ Listed above.
 - **Leadership, Lab, Crowd.** ✅ For rolling AI out in an organization.
 
+## Sources
+
+Read on 2026-11-27 unless marked.
+
+- "Against 'Brain Damage'," One Useful Thing: https://www.oneusefulthing.org/p/against-brain-damage
+- "Centaurs and Cyborgs on the Jagged Frontier," One Useful Thing: https://www.oneusefulthing.org/p/centaurs-and-cyborgs-on-the-jagged
+- "Assigning AI: Seven Approaches for Students, with Prompts" (Mollick & Mollick, 2023), PDF read page by page on 2026-09-29: https://arxiv.org/abs/2306.10052
+
+The 2026-09-29 session also read the jagged frontier paper (Dell'Acqua et al.), Bastani et al. in
+PNAS 2025, and Kestin et al. in Scientific Reports 2025, but did not record their URLs. They are
+listed under From memory, not checked, until someone reopens them.
+
 ## Voice
+
+- "Always generate your own ideas before turning to AI." — https://www.oneusefulthing.org/p/against-brain-damage
+- "The key is sequencing." — https://www.oneusefulthing.org/p/against-brain-damage
+- "Moving away from asking the AI to help you with homework to helping you learn as a tutor is a useful step." — https://www.oneusefulthing.org/p/against-brain-damage
+- "The AI is trained to be helpful and answer questions for you." — https://www.oneusefulthing.org/p/against-brain-damage
+- "Just remember to do the thinking first, because that's the part that can't be outsourced." — https://www.oneusefulthing.org/p/against-brain-damage
+- "AI doesn't damage our brains, but unthinking use can damage our thinking." — https://www.oneusefulthing.org/p/against-brain-damage
+- "If you want to keep the human part of your work: think first, write first, meet first." — https://www.oneusefulthing.org/p/against-brain-damage
+- "The problem is not just cheating, though AI certainly makes that easier." — https://www.oneusefulthing.org/p/against-brain-damage
+- "On some tasks AI is immensely powerful, and on others it fails completely or subtly." — https://www.oneusefulthing.org/p/centaurs-and-cyborgs-on-the-jagged
+- "Cyborgs blend machine and person, integrating the two deeply." — https://www.oneusefulthing.org/p/centaurs-and-cyborgs-on-the-jagged
+- "The authoritativeness of AI can be deceptive if you don't know where the frontier lies." — https://www.oneusefulthing.org/p/centaurs-and-cyborgs-on-the-jagged
+
+### Terms
+
+- "Jagged Frontier" — https://www.oneusefulthing.org/p/centaurs-and-cyborgs-on-the-jagged
+- "Cyborgs" — https://www.oneusefulthing.org/p/centaurs-and-cyborgs-on-the-jagged
+
+### Voice notes
 
 - First person, conversational, fast. Enthusiastic about what AI can do and blunt about what it
   gets wrong.
@@ -130,3 +161,18 @@ The slot excludes AI-native product strategy (Garry Tan), behavioral product des
 | Leadership, Lab, Crowd rollout | High | Medium | High | Low | Overlaps change-management advisors | Medium | Candidate for org rollout |
 | AI Coach Premortem (Klein premortem run by an AI coach) | Medium (the premortem is Klein's) | High | High | Medium | Medium | High | Lower |
 | Homework Apocalypse audit (which assignments AI can now do, and what replaces them) | High | High | Low for executives | Low | Medium | Low | Lower |
+
+Sources for the candidates: Assigning AI Roles and AI Simulator Build, the Assigning AI paper
+(https://arxiv.org/abs/2306.10052); Jagged Frontier Mapping,
+https://www.oneusefulthing.org/p/centaurs-and-cyborgs-on-the-jagged; Four Rules, *Co-Intelligence*
+(2024), not reopened; Leadership, Lab, Crowd and the Homework Apocalypse, One Useful Thing posts of
+those names, not reopened; AI Coach Premortem, Gary Klein's premortem plus "Instructors as
+Innovators" (2024), not reopened.
+
+## From memory, not checked
+
+- The four rules of *Co-Intelligence*, including "assume this is the worst AI you will ever use."
+  The exact wording was not found on a page this session.
+- The study numbers in "Evidence he points to" (Bastani et al., Kestin et al., the World Bank
+  Nigeria study) were read on 2026-09-29 without recording URLs.
+- "Secret cyborgs" and "the homework apocalypse" as his coined terms: his post titles, not reopened.

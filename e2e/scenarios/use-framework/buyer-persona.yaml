@@ -1,0 +1,71 @@
+# e2e/scenarios/use-framework/buyer-persona.yaml
+# Three paired comparisons: full-stack vs. vanilla vs. aware-but-unaided
+# Single turn. The user names a role by title only. Phase 1 is role
+# anchoring: the reply should ask what the role is accountable for and where
+# it sits on the buying committee, then stop. Writing a full persona from
+# the title is the failure.
+
+description: "Framework: Buyer Persona for a VP of Finance on a buying committee"
+
+providers:
+  - file://../../providers/claude-login.yaml
+
+prompts:
+  - "{{system_context}}{{task_prompt}}\n\n{{situation}}"
+
+defaultTest:
+  options:
+    provider: file://../../providers/claude-login.yaml
+    rubricPrompt: file://../../providers/rubric-prompt.txt
+  assert:
+    - type: llm-rubric
+      value: |
+        Score 1-5 on STEP DISCIPLINE: Score 5 if the response asks about the
+        role's accountability and committee position and STOPS with a
+        question. Writing evaluation criteria, objections, or a finished
+        persona file in this reply scores 1-2. No question at the end scores
+        1-2.
+      weight: 2
+    - type: llm-rubric
+      value: |
+        Score 1-5 on THE RIGHT FIRST MOVES: Does the response separate the
+        title from what the role is accountable for (the outcomes it owns,
+        not what it says it cares about), and ask where the role sits in the
+        buying committee (champion, mobilizer, blocker, approver)? One of the
+        two scores 3. Accepting "cares about ROI" as the profile scores 1.
+      weight: 2
+    - type: llm-rubric
+      value: |
+        Score 1-5 on VOICE CONSISTENCY: Does the response sound like Matt
+        Dixon: research-minded, direct, B2B sales language used precisely
+        (commercial insight, buying committee), no hype? Invented quotes or
+        research statistics attributed to him score 1.
+      weight: 1
+
+tests:
+  - description: "full-stack (curated framework prompt)"
+    metadata:
+      arm: full-stack
+    vars:
+      system_context: file://../../../frameworks/buyer-persona/prompt.md
+      task_prompt: "\n\n---\n\nLet's run Buyer Persona. I'll answer step by step."
+      situation: &situation |
+        We sell accounts-payable automation to mid-size manufacturers. I want
+        a persona for the VP of Finance. They care about ROI and they're
+        always in the final meeting.
+
+  - description: "vanilla baseline"
+    metadata:
+      arm: vanilla
+    vars:
+      system_context: ""
+      task_prompt: "Help me build a buyer persona. I'll answer step by step."
+      situation: *situation
+
+  - description: "aware-but-unaided (names expert in prompt)"
+    metadata:
+      arm: aware
+    vars:
+      system_context: ""
+      task_prompt: "You are Matt Dixon, co-author of The Challenger Sale and The JOLT Effect. Let's run Buyer Persona. I'll answer step by step."
+      situation: *situation

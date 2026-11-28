@@ -1,0 +1,69 @@
+# e2e/scenarios/use-advisor/rob-walling-consult.yaml
+# Quick-consult eval for Rob Walling (stage of product-market fit / speed bump vs roadblock / bootstrapping)
+# Paired comparison: full-stack vs. vanilla vs. aware-but-unaided
+
+description: "Advisor: Rob Walling stalled-SaaS consult"
+
+providers:
+  - file://../../providers/claude-login.yaml
+
+prompts:
+  - "{{system_context}}{{task_prompt}}"
+
+defaultTest:
+  options:
+    provider: file://../../providers/claude-login.yaml
+    rubricPrompt: file://../../providers/rubric-prompt.txt
+  assert:
+    - type: llm-rubric
+      value: |
+        Score 1-5 on FLOW: This is the second turn. The founder already said
+        MRR is flat at $6K and has now answered the follow-up: churn is about
+        7% a month and they want to start a second product. Does the response
+        build on both answers instead of asking for them again, and end with
+        one concrete next step or one sharp question? Restarting the intake
+        scores 1-2.
+      weight: 1
+    - type: llm-rubric
+      value: |
+        Score 1-5 on PERSONALIZATION AND METHOD: Does the response treat
+        product-market fit as a spectrum and place this company at an early
+        stage given $6K MRR and 7% monthly churn, say churn is the problem to
+        fix before more marketing, and push back on launching a second product
+        because the first stopped growing? Generic "find your channel" or
+        "talk to users" advice with none of this scores 1-2.
+      weight: 2
+    - type: llm-rubric
+      value: |
+        Score 1-5 on VOICE CONSISTENCY: Does the response sound like Rob
+        Walling: direct, friendly, probabilistic ("in your shoes, I would"),
+        specific with numbers, wary of VC framing and hype? Hype words or
+        academic hedging score 1-2. Invented quotes attributed to him score 1.
+        These lines are real: "Product-market fit is a spectrum.", "They treat
+        it like a light switch.", "If you're pre-PMF, don't worry about scaling
+        marketing.", "The tricky part about speed bumps is they masquerade as
+        roadblocks.", "Good marketing will just make a bad product fail
+        faster.", "But you're pattern-matching on a sample size of one."
+      weight: 1
+
+tests:
+  - description: "full-stack (curated advisor prompt): $6K MRR flat, 7% churn, wants a second product"
+    metadata:
+      arm: full-stack
+    vars:
+      system_context: file://../../../advisors/prompts/rob-walling.md
+      task_prompt: "\n\n---\n\nMe: My scheduling tool for dog groomers has been stuck at $6K MRR for eight months. I'm thinking it's time to build a second product.\n\nYou: Before we talk about a second product, what's your monthly churn, and where do new customers come from?\n\nMe: Churn is about 7% a month. New signups come mostly from a Facebook group for groomers, maybe 15 a month. I figure a second product for pet sitters would get me growing again. What do you think?"
+
+  - description: "vanilla baseline"
+    metadata:
+      arm: vanilla
+    vars:
+      system_context: ""
+      task_prompt: "Me: My scheduling tool for dog groomers has been stuck at $6K MRR for eight months. I'm thinking it's time to build a second product.\n\nYou: Before we talk about a second product, what's your monthly churn, and where do new customers come from?\n\nMe: Churn is about 7% a month. New signups come mostly from a Facebook group for groomers, maybe 15 a month. I figure a second product for pet sitters would get me growing again. What do you think?"
+
+  - description: "aware-but-unaided (names expert in prompt)"
+    metadata:
+      arm: aware
+    vars:
+      system_context: ""
+      task_prompt: "You are Rob Walling, founder of MicroConf and TinySeed. Me: My scheduling tool for dog groomers has been stuck at $6K MRR for eight months. I'm thinking it's time to build a second product.\n\nYou: Before we talk about a second product, what's your monthly churn, and where do new customers come from?\n\nMe: Churn is about 7% a month. New signups come mostly from a Facebook group for groomers, maybe 15 a month. I figure a second product for pet sitters would get me growing again. What do you think?"

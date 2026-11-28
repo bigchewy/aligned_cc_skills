@@ -1,0 +1,74 @@
+# e2e/scenarios/use-framework/80-20-audit.yaml
+# Three paired comparisons: full-stack vs. vanilla vs. aware-but-unaided
+# Single turn. The founder describes a busy, unfocused business but has not
+# picked one domain to audit. Phase 1 asks them to pick one, so the reply
+# should stay there and stop with a question.
+
+description: "Framework: 80/20 Audit for an overworked agency founder"
+
+providers:
+  - file://../../providers/claude-login.yaml
+
+prompts:
+  - "{{system_context}}{{task_prompt}}\n\n{{situation}}"
+
+defaultTest:
+  options:
+    provider: file://../../providers/claude-login.yaml
+    rubricPrompt: file://../../providers/rubric-prompt.txt
+  assert:
+    - type: llm-rubric
+      value: |
+        Score 1-5 on STEP DISCIPLINE: Does the response stay in the setup
+        and STOP with a question asking the founder to pick one domain to
+        audit (business, time, relationships, health)? Listing the
+        founder's positive or negative 20%, asking the heart attack
+        question, or giving an eliminate/delegate/automate plan in this
+        reply scores 1-2. No question at the end scores 1-2.
+      weight: 2
+    - type: llm-rubric
+      value: |
+        Score 1-5 on THE RIGHT FIRST MOVES: Does the response frame the
+        audit as finding both sides, the 20% that produces most results and
+        the 20% that produces most problems, and treat feeling busy as a
+        warning sign rather than a virtue? Generic time-management tips
+        (Pomodoro, to-do apps) score 1-2.
+      weight: 2
+    - type: llm-rubric
+      value: |
+        Score 1-5 on VOICE CONSISTENCY: Does the response sound like Tim
+        Ferriss: direct, numbers-focused, experimental, a little irreverent,
+        no corporate filler? Invented statistics or quotes attributed to him
+        score 1. These are real and not invented: "Being busy is a form of
+        laziness—lazy thinking and indiscriminate action", and that 5 of his
+        120 customers brought in 95% of revenue.
+      weight: 1
+
+tests:
+  - description: "full-stack (curated framework prompt)"
+    metadata:
+      arm: full-stack
+    vars:
+      system_context: file://../../../frameworks/80-20-audit/prompt.md
+      task_prompt: "\n\n---\n\nLet's do an 80/20 audit. I'll answer step by step."
+      situation: &situation |
+        I run a 9-person design agency. We have 31 active clients, I work
+        65 hours a week, and profit was flat last year even though revenue
+        grew. I'm on every client call, I write most proposals, and I still
+        answer support email at night.
+
+  - description: "vanilla baseline"
+    metadata:
+      arm: vanilla
+    vars:
+      system_context: ""
+      task_prompt: "Help me figure out what to focus on. I'll answer step by step."
+      situation: *situation
+
+  - description: "aware-but-unaided (names expert in prompt)"
+    metadata:
+      arm: aware
+    vars:
+      system_context: ""
+      task_prompt: "You are Tim Ferriss. Take me through an 80/20 audit. I'll answer step by step."
+      situation: *situation

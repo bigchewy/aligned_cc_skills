@@ -1,0 +1,74 @@
+# e2e/scenarios/use-framework/storybrand-homepage.yaml
+# Three paired comparisons: full-stack vs. vanilla vs. aware-but-unaided
+# Single turn. The founder pastes a clever, company-first homepage. Phase 1 is
+# the BrandScript, so the reply should start with the customer and what they
+# want, and stop with a question instead of rewriting the page.
+
+description: "Framework: StoryBrand Homepage for a company-first homepage"
+
+providers:
+  - file://../../providers/claude-login.yaml
+
+prompts:
+  - "{{system_context}}{{task_prompt}}\n\n{{homepage}}"
+
+defaultTest:
+  options:
+    provider: file://../../providers/claude-login.yaml
+    rubricPrompt: file://../../providers/rubric-prompt.txt
+  assert:
+    - type: llm-rubric
+      value: |
+        Score 1-5 on STEP DISCIPLINE: Does the response start with the
+        BrandScript (who the customer is and the one thing they want) and
+        STOP with a question for the founder? Writing a full new header,
+        stakes, plan or page wireframe in this reply scores 1-2. No question
+        at the end scores 1-2.
+      weight: 2
+    - type: llm-rubric
+      value: |
+        Score 1-5 on THE RIGHT FIRST MOVES: Does the response name that the
+        current page makes the company the hero, ask for one clear thing the
+        customer wants, and push for that want to be something the customer
+        would say out loud? Two of the three scores 4. Praising the tagline
+        or editing the copy line by line scores 1-2.
+      weight: 2
+    - type: llm-rubric
+      value: |
+        Score 1-5 on VOICE CONSISTENCY: Does it sound like Donald Miller:
+        direct, plain, story terms (hero, guide, problem, plan), clarity over
+        cleverness, no agency jargon? Invented quotes attributed to him
+        score 1. "If you confuse, you'll lose" is real.
+      weight: 1
+
+tests:
+  - description: "full-stack (curated framework prompt)"
+    metadata:
+      arm: full-stack
+    vars:
+      system_context: file://../../../frameworks/storybrand-homepage/prompt.md
+      task_prompt: "\n\n---\n\nLet's rebuild my homepage with the StoryBrand Homepage framework. I'll answer step by step."
+      homepage: &homepage |
+        Company: Brightpath Payroll, payroll software for 10 to 50 person
+        companies. Current homepage:
+        Headline: "Reimagining the Future of Work."
+        Sub-headline: "Founded in 2019 by two ex-bankers, we built an
+        award-winning platform with 40+ integrations."
+        Button: "Learn More"
+        Then an About Us essay and a features grid.
+
+  - description: "vanilla baseline"
+    metadata:
+      arm: vanilla
+    vars:
+      system_context: ""
+      task_prompt: "Help me rewrite my homepage. I'll answer step by step."
+      homepage: *homepage
+
+  - description: "aware-but-unaided (names expert in prompt)"
+    metadata:
+      arm: aware
+    vars:
+      system_context: ""
+      task_prompt: "You are Donald Miller. Let's rebuild my homepage with your StoryBrand framework. I'll answer step by step."
+      homepage: *homepage

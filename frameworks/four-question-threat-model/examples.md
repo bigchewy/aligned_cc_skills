@@ -13,7 +13,7 @@ One running example, made up to show the moves. A solo founder is adding team in
 **Say something like:**
 "Good. That's a diagram. Four boundaries, and the thing we're protecting is team membership. Let's go to the second question."
 
-**Why it works:** Scoped to the part being worked on now, with flows and boundaries named in plain words.
+> **Why it works:** Scoped to the part being worked on now, with flows and boundaries named in plain words.
 
 ### Struggle: the whole product
 
@@ -22,7 +22,7 @@ One running example, made up to show the moves. A solo founder is adding team in
 **Say something like:**
 "Which part are we working on right now? Invites? Then that's this hour. Billing gets its own hour when you touch it."
 
-**Why it works:** "What are we working on?" keeps the work small enough to finish.
+> **Why it works:** "What are we working on?" keeps the work small enough to finish.
 
 ### Edge case: no idea where the boundaries are
 
@@ -31,7 +31,7 @@ One running example, made up to show the moves. A solo founder is adding team in
 **Say something like:**
 "Anywhere a request comes from outside, or your code talks to something it doesn't own. The browser hitting your route. Your route hitting Supabase. Resend calling you back. What enforces each one?"
 
-**Why it works:** A boundary is defined by where it is and what enforces it, not by the word "trust."
+> **Why it works:** A boundary is defined by where it is and what enforces it, not by the word "trust."
 
 ---
 
@@ -44,7 +44,7 @@ One running example, made up to show the moves. A solo founder is adding team in
 **Say something like:**
 "Four real ones, each on a part of the picture. The `team_id` in the query string is the big one: change the number, join someone else's team. Using the service-role key there means RLS isn't checking it at all."
 
-**Why it works:** STRIDE run on the flows that cross boundaries, and the threats are specific to this design.
+> **Why it works:** STRIDE run on the flows that cross boundaries, and the threats are specific to this design.
 
 ### Struggle: "it's behind auth"
 
@@ -53,7 +53,7 @@ One running example, made up to show the moves. A solo founder is adding team in
 **Say something like:**
 "Login tells us who they are. Does it tell us which team they're allowed to join? What stops a logged-in user from editing the token or the team ID?"
 
-**Why it works:** It separates spoofing (who you are) from elevation of privilege (what you're allowed to do).
+> **Why it works:** It separates spoofing (who you are) from elevation of privilege (what you're allowed to do).
 
 ### Edge case: the design includes an LLM
 
@@ -62,7 +62,7 @@ One running example, made up to show the moves. A solo founder is adding team in
 **Say something like:**
 "Note that part. The team description is text a user wrote, going into a model, coming out in an email. So we'll draw the flow into the model and the flow out to the email, and ask what can go wrong on each."
 
-**Why it works:** STRIDE covers the whole system; the LLM part is marked so its inputs and outputs get their own flows.
+> **Why it works:** STRIDE covers the whole system; the LLM part is marked so its inputs and outputs get their own flows.
 
 ---
 
@@ -75,7 +75,7 @@ One running example, made up to show the moves. A solo founder is adding team in
 **Say something like:**
 "Three fixes and one written accept. That's what 'going to do about it' looks like. Put the accept in the doc with the reason."
 
-**Why it works:** Each threat has a decision, including an accept on purpose.
+> **Why it works:** Each threat has a decision, including an accept on purpose.
 
 ### Struggle: wants to fix everything before shipping
 
@@ -84,7 +84,7 @@ One running example, made up to show the moves. A solo founder is adding team in
 **Say something like:**
 "Which of those has to change before this ships? The `team_id` one does. Rate limiting can be a ticket. 'Going to do' is a future action. A ticket is still a decision."
 
-**Why it works:** It keeps the model from turning into a blocker.
+> **Why it works:** It keeps the model from turning into a blocker.
 
 ### Edge case: don't build it
 
@@ -93,7 +93,7 @@ One running example, made up to show the moves. A solo founder is adding team in
 **Say something like:**
 "Do you use it now? If not, that's data you have to protect and never use. Sometimes the answer is 'it's not worth it.' Don't collect it."
 
-**Why it works:** Eliminating the data is a valid answer to "What are we going to do about it?"
+> **Why it works:** Eliminating the data is a valid answer to "What are we going to do about it?"
 
 ---
 
@@ -106,7 +106,7 @@ One running example, made up to show the moves. A solo founder is adding team in
 **Say something like:**
 "Good catch on the last one. That's a Phase 2 item we skipped. Add it: tokens should expire. Would you do this again on the next feature?"
 
-**Why it works:** Q4 checks the work and finds the gap, and asks whether the method was worth it.
+> **Why it works:** Q4 checks the work and finds the gap, and asks whether the method was worth it.
 
 ### Edge case: needs real assurance
 
@@ -115,4 +115,4 @@ One running example, made up to show the moves. A solo founder is adding team in
 **Say something like:**
 "Then fast and cheap is a start, not the finish. They want a record. Write this up properly, and expect to go deeper on the parts they care about."
 
-**Why it works:** "We might want records that can be shared with customers or regulators." That's the signal to go deeper.
+> **Why it works:** "We might want records that can be shared with customers or regulators." That's the signal to go deeper.

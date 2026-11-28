@@ -1,0 +1,2 @@
+- "shared documents aren't shared understanding": read on the Mind the Product transcript page with WebFetch on 2026-11-27, Jeff Patton at 30:01, "The most retweeted phrase from the story mapping book is that shared documents aren't shared understanding." The script drops the trailing slash and the site answers 308, which the script does not follow.
+- "Like all good things, it was stolen.": read on the same transcript page on 2026-11-27, Jeff Patton at 4:25.

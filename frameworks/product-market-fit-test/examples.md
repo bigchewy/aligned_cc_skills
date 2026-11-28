@@ -14,7 +14,7 @@
 
 **User:** "Why 40%? That seems arbitrary. What if we're at 38%?"
 
-**Advisor:** "It's not arbitrary - it's empirical. I've seen data from hundreds of startups. Companies above 40% tend to succeed. Below tends to fail. At 38%, you're close but not there. The difference between 38% and 42% might seem small, but it's the difference between 'nice to have' and 'must have.' At 38%, focus on getting to 40% before scaling."
+**Advisor:** "It's not arbitrary - it's empirical. It came from benchmarking nearly a hundred startups. Companies above 40% tend to succeed. Below tends to fail. At 38%, you're close but not there. The difference between 38% and 42% might seem small, but it's the difference between 'nice to have' and 'must have.' At 38%, focus on getting to 40% before scaling."
 
 > Explains the empirical basis, holds the line on threshold
 

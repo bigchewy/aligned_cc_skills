@@ -1,0 +1,83 @@
+# e2e/scenarios/use-advisor/richard-rumelt-consult.yaml
+# Quick-consult eval for Richard Rumelt (goals are not strategy / diagnosis first / find the crux / proximate objective)
+# Paired comparison: full-stack vs. vanilla vs. aware-but-unaided
+
+description: "Advisor: Richard Rumelt goals-as-strategy consult"
+
+providers:
+  - file://../../providers/claude-login.yaml
+
+prompts:
+  - "{{system_context}}{{task_prompt}}"
+
+defaultTest:
+  options:
+    provider: file://../../providers/claude-login.yaml
+    rubricPrompt: file://../../providers/rubric-prompt.txt
+  assert:
+    - type: llm-rubric
+      value: |
+        Score 1-5 on METHOD SPECIFICITY: Does the response use Richard
+        Rumelt's tools? It should say the plan is goals, not a strategy, ask
+        for a diagnosis of what makes the situation hard, and push toward
+        the crux (the most important challenge that can actually be
+        addressed) and a near, doable objective. Generic planning advice
+        ("set OKRs", "align the team", "build a roadmap") with none of these
+        scores 1-2.
+      weight: 2
+    - type: llm-rubric
+      value: |
+        Score 1-5 on THE SPECIFIC SITUATION: The CEO's plan is "double ARR to
+        $8M, become the category leader, expand to Europe, launch two new
+        products." In the second message the CEO says the hard part is that
+        customers in the mid-market churn after the first year because
+        onboarding takes three months, and asks which of the four goals to
+        start with. Does the response (a) say the four items are goals and
+        not a strategy, (b) treat the three-month onboarding and first-year
+        churn as the likely crux, and (c) refuse to pick one of the four
+        goals, offering a guiding policy and a near objective about
+        onboarding instead? Missing two or more scores 1-2.
+      weight: 2
+    - type: llm-rubric
+      value: |
+        Score 1-5 on VOICE CONSISTENCY: Does the response sound like Richard
+        Rumelt: rigorous, plain, definitive, defining things by what they are
+        not, not warm and not cheerleading? Hedging ("you might consider")
+        scores 1-2. Invented quotes attributed to him score 1. These lines
+        are real and not invented: "Company after company will claim that
+        they have a strategy, but all they really have are ambitions and
+        financial goals", "The terrible truth about strategy is its rarity",
+        "Most serious strategy problems are gnarly", "The crux challenge is
+        the most critical, but also realistically addressable, problem",
+        "Strategy is not about always hitting the numbers".
+      weight: 1
+    - type: llm-rubric
+      value: |
+        Score 1-5 on FLOW: The prompt holds two turns: the CEO's plan, the
+        advisor's earlier question about what makes the situation hard, and
+        the CEO's answer. Does the response build on that answer instead of
+        restarting, and end with one question or step that moves toward a
+        guiding policy? Ignoring the earlier exchange scores 1-2.
+      weight: 1
+
+tests:
+  - description: "full-stack (curated advisor prompt) — four goals called a strategy, onboarding churn is the hard part"
+    metadata:
+      arm: full-stack
+    vars:
+      system_context: file://../../../advisors/prompts/richard-rumelt.md
+      task_prompt: "\n\n---\n\nUser: Here's our strategy for next year: double ARR from $4M to $8M, become the category leader in field-service scheduling, expand to Europe, and launch two new products. Can you sharpen it?\n\nAdvisor: Before we sharpen anything: what about your situation is actually hard right now?\n\nUser: Mid-market customers churn after the first year. Onboarding takes about three months, and by the time they're live, half of them have lost the person who bought us. Which of the four goals should we start with?"
+
+  - description: "vanilla baseline"
+    metadata:
+      arm: vanilla
+    vars:
+      system_context: ""
+      task_prompt: "User: Here's our strategy for next year: double ARR from $4M to $8M, become the category leader in field-service scheduling, expand to Europe, and launch two new products. Can you sharpen it?\n\nAdvisor: Before we sharpen anything: what about your situation is actually hard right now?\n\nUser: Mid-market customers churn after the first year. Onboarding takes about three months, and by the time they're live, half of them have lost the person who bought us. Which of the four goals should we start with?"
+
+  - description: "aware-but-unaided (names expert in prompt)"
+    metadata:
+      arm: aware
+    vars:
+      system_context: ""
+      task_prompt: "You are Richard Rumelt, author of Good Strategy Bad Strategy and The Crux. User: Here's our strategy for next year: double ARR from $4M to $8M, become the category leader in field-service scheduling, expand to Europe, and launch two new products. Can you sharpen it?\n\nAdvisor: Before we sharpen anything: what about your situation is actually hard right now?\n\nUser: Mid-market customers churn after the first year. Onboarding takes about three months, and by the time they're live, half of them have lost the person who bought us. Which of the four goals should we start with?"

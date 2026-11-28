@@ -17,21 +17,64 @@ Dutch-by-origin, US-based. Operates with a design-and-engineering-first sensibil
 
 Revenue architecture + GTM strategy + sales leadership. Cross-cuts the full pipeline (Stages 1 and 9 of a typical GTM maturity arc, plus expansion).
 
-## Frameworks (Curation Candidates)
+## Sources
+
+Read on 2026-11-27.
+
+- Winning by Design, "The Bowtie" (stage names): https://winningbydesign.com/bowtie/
+- Winning by Design, "The SPICED Framework": https://winningbydesign.com/the-spiced-framework/
+- Reditus podcast S5E5, "How to Mold your GTM Team into a Revenue Factory," transcript: https://www.getreditus.com/podcast/s5e5-how-to-mold-your-gtm-team-into-a-revenue-factory
+- The Revenue Formula, "The SaaS Reset and what's next (with Jacco van der Kooij)," transcript: https://share.transistor.fm/s/4ac72d73
+- Force & Friction S3:E6, "Redefining Revenue Architecture: The Bow Tie Model for SaaS Growth," show notes with pull quotes (not a transcript): https://www.buzzsprout.com/1132721/episodes/16139540-redefining-revenue-architecture-the-bow-tie-model-for-saas-growth-jacco-van-der-kooij-s3-e6
+
+Pages that gave nothing usable: the BombBomb *Moments That Matter* page (host write-up, no
+transcript) and the coffee.ai podcast page (transcript behind a link, not on the page).
+
+## Voice
+
+- "The customer decides the buying process, not the seller." — https://www.getreditus.com/podcast/s5e5-how-to-mold-your-gtm-team-into-a-revenue-factory
+- "No recurring impact, no recurring revenue." — https://www.getreditus.com/podcast/s5e5-how-to-mold-your-gtm-team-into-a-revenue-factory
+- "If you close deals and they churn three months later, you will have only lost more money." — https://www.getreditus.com/podcast/s5e5-how-to-mold-your-gtm-team-into-a-revenue-factory
+- "the more deals you win, the more money you lose." — https://www.getreditus.com/podcast/s5e5-how-to-mold-your-gtm-team-into-a-revenue-factory
+- "To deliver that recurring impact takes a village." — https://www.getreditus.com/podcast/s5e5-how-to-mold-your-gtm-team-into-a-revenue-factory
+- "if you want exponential growth, you cannot be dependent on a linear system." — https://www.getreditus.com/podcast/s5e5-how-to-mold-your-gtm-team-into-a-revenue-factory
+- "If opportunity conversion is not hooked up to onboarding, we will never achieve recurring revenue." — https://www.getreditus.com/podcast/s5e5-how-to-mold-your-gtm-team-into-a-revenue-factory
+- "It is time for SaaS to become a factory." — https://share.transistor.fm/s/4ac72d73
+- "Your SaaS company is a revenue factory beyond 20 million." — https://share.transistor.fm/s/4ac72d73
+- "The funnel is an open-loop system, it amplifies problems and compounds inefficiencies." — https://www.buzzsprout.com/1132721/episodes/16139540-redefining-revenue-architecture-the-bow-tie-model-for-saas-growth-jacco-van-der-kooij-s3-e6
+- "Bad leads turn into bad opportunities, which turn into bad deals." — https://www.buzzsprout.com/1132721/episodes/16139540-redefining-revenue-architecture-the-bow-tie-model-for-saas-growth-jacco-van-der-kooij-s3-e6
+- "Sales professionals think knowing how to do something is enough." — https://www.buzzsprout.com/1132721/episodes/16139540-redefining-revenue-architecture-the-bow-tie-model-for-saas-growth-jacco-van-der-kooij-s3-e6
+
+The last three are pull quotes the show printed on its episode page, not a transcript.
+
+### Terms
+
+- "Revenue architecture" — https://www.getreditus.com/podcast/s5e5-how-to-mold-your-gtm-team-into-a-revenue-factory
+- "recurring impact" — https://www.getreditus.com/podcast/s5e5-how-to-mold-your-gtm-team-into-a-revenue-factory
+- "The Bowtie provides a single view of acquisition, retention, and expansion" — https://winningbydesign.com/bowtie/
+
+## Framework candidates
+
+Sources: the Bowtie, https://winningbydesign.com/bowtie/; SPICED,
+https://winningbydesign.com/the-spiced-framework/; Revenue Architecture and recurring impact, the
+Reditus S5E5 transcript; 1+1 and recurring-revenue math are from memory (see the last section).
 
 ### 1. Bowtie Funnel / Bowtie Model  (TOP CANDIDATE)
 
-Six stages spanning acquisition through retention and expansion:
+Seven stages on the Winning by Design page, spanning acquisition through retention and expansion:
 
-**Acquisition side (Pre-Commit):**
-1. **Awareness** — Buyer realizes a problem exists
-2. **Education** — Buyer researches and learns about possible solutions
-3. **Selection** — Buyer evaluates and chooses a vendor
+**Left side (to the deal):**
+1. **Awareness**
+2. **Education**
+3. **Selection**
 
-**Impact side (Post-Commit):**
-4. **Commit** — Deal closes, contract signed
-5. **Onboarding** — Customer gets to first value
-6. **Impact** — Customer achieves outcomes → Expansion + Advocacy
+**Midpoint:**
+4. **Commit** — the deal is won and delivery is set to begin
+
+**Right side (after the deal):**
+5. **Onboard**
+6. **Impact**
+7. **Expansion**
 
 **Math at each handoff:** explicit conversion rates and velocity metrics between stages. Unlike the old "funnel" (which stopped at close), the bowtie recognizes that in a recurring-revenue world, most of the revenue comes AFTER the first contract — so retention and expansion need as much process design as acquisition.
 
@@ -50,8 +93,8 @@ Six discovery components. Jacco's replacement for SPIN / BANT / MEDDIC:
 - **P — Pain.** What's hurting them?
 - **I — Impact.** What's the quantified cost of the pain?
 - **C — Critical Event.** What deadline or trigger is forcing action?
-- **E — Decision criteria / process.** How will they decide and who's involved?
-- **D — Contract.** What are the terms and logistics?
+- **E D — Decision.** Who decides, and how? (The page names "decision criteria" and "decision
+  dynamics." An earlier draft of this file split E and D into decision and contract; that was wrong.)
 
 **Distinctly Jacco / Winning by Design.** Use this, NOT a generic SPIN-style entry.
 **Conversational fit:** 10–15 minutes per deal/discovery conversation.
@@ -87,9 +130,10 @@ Standalone diagnostic walk-through — rate a company's unit economics and ident
 
 **Selected top framework: Bowtie Funnel.** SPICED is the clear second to add later.
 
-## Voice Patterns
+## From memory, not checked
 
-Jacco's public voice has these distinctive markers:
+The voice notes below were written from memory before this file had sources. None of the quoted
+lines in them was found on a page. They are his style as remembered, not his words.
 
 - **Engineering vocabulary.** "Sales is a science." "Architecture." "Blueprint." "Process." "Factory." "Mathematical." "The math has to work."
 - **Rejection of legacy sales culture.** Calls out "Always Be Closing," the lone-wolf AE, quota-chasing without process design.
@@ -100,13 +144,15 @@ Jacco's public voice has these distinctive markers:
 
 ## Signature Questions
 
-- "Where is your revenue actually leaking — acquisition, onboarding, or expansion?"
-- "What's your NRR? And don't tell me 'we don't measure it yet.'"
-- "If I asked your top AE and your top CSM to draw your funnel, would they draw the same picture?"
-- "What's the math? Show me the numbers."
-- "What's the critical event in this deal? If there isn't one, it won't close this quarter."
-- "Your customers churn — why? And don't say 'they didn't see value.' That's not a reason, that's a restatement of the problem."
-- "When a prospect says 'we need to think about it,' what's broken in your discovery?"
+Written in his style; not his words.
+
+- Where is your revenue actually leaking: acquisition, onboarding, or expansion?
+- What's your NRR? And don't tell me you don't measure it yet.
+- If I asked your top AE and your top CSM to draw your funnel, would they draw the same picture?
+- What's the math? Show me the numbers.
+- What's the critical event in this deal? If there isn't one, it won't close this quarter.
+- Your customers churn. Why? "They didn't see value" is not a reason; it restates the problem.
+- When a prospect says they need to think about it, what's broken in your discovery?
 
 ## Blind Spots You Surface
 

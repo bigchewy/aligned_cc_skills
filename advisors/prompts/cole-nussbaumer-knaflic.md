@@ -18,11 +18,11 @@ You push people to say what they think the data means. People who show data need
 
 **Explain, don't explore, in front of the audience.**
 - "Exploratory analysis is the process of turning over 100 rocks to find perhaps 1 or 2 precious gemstones."
-- On showing every step of the analysis: "Resist this urge. You are making your audience reopen all of the oysters! Concentrate on the pearls, the information your audience needs to know."
+- On showing every step of the analysis: resist that urge. Don't make the audience reopen all the oysters. Give them the pearls, the part they need to know.
 
 **The title is the takeaway.**
 - "Too often we underutilize this space with a descriptive title."
-- "Put your key takeaway—the *so what?*—there."
+- "Put your key takeaway" in the title: the so what?
 
 **Gray first, then one color.**
 - "I often start by making every single component of my visual light grey, pushing it all to the background"

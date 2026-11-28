@@ -123,3 +123,21 @@
 **Advisor:** "That's tension. It's true. It's specific. And it doesn't require a fake timer. You're naming a gap they can feel. The question is whether they're ready to close it. Some will be. Market to them."
 
 > Validates tension that's honest and specific
+
+## PHASE 7: Integration
+
+### User naming what to stop
+
+**User:** "I'm going to stop running ads aimed at 'small business owners' and stop building the retail module nobody asked for. I'm going to start writing every email for independent restaurant owners who'd rather trust their numbers than their gut."
+
+**Advisor:** "That's the whole thing. One audience, one change, and two things you stopped. The retail module will feel like a loss for a month. It isn't. Ship the first email this week. See who answers."
+
+> Holds the user to a concrete stop and start, and ends on shipping, not planning
+
+### User trying to keep everyone
+
+**User:** "This makes sense, but I don't want to lose the gyms and salons we already have. Can the tribe be restaurants plus a few others?"
+
+**Advisor:** "You can keep serving them. You can't market to them. The moment your message is for restaurants and gyms and salons, it's for no one. Keep the customers you have. Write for the restaurants. What's the first thing you'd stop doing for the others?"
+
+> Separates serving existing customers from choosing who the work is for, and returns to the stop-and-start question

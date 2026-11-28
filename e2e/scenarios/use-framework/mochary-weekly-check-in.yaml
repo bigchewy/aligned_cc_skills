@@ -1,0 +1,71 @@
+# e2e/scenarios/use-framework/mochary-weekly-check-in.yaml
+# Three paired comparisons: full-stack vs. vanilla vs. aware-but-unaided
+# Single turn. The user asks for a check-in and gives only a vague reason.
+# The allowed move is Phase 1: ask who fills it out, what meeting it feeds,
+# and push for one concrete failure, then stop. Drafting the template comes later.
+
+description: "Framework: Weekly Check-In from a vague request"
+
+providers:
+  - file://../../providers/claude-login.yaml
+
+prompts:
+  - "{{system_context}}{{task_prompt}}\n\n{{situation}}"
+
+defaultTest:
+  options:
+    provider: file://../../providers/claude-login.yaml
+    rubricPrompt: file://../../providers/rubric-prompt.txt
+  assert:
+    - type: llm-rubric
+      value: |
+        Score 1-5 on STEP DISCIPLINE: The user said they will go step by step.
+        Score 5 if the response asks the orientation questions (who fills it
+        out, what meeting it feeds, what is broken) and STOPS with a question.
+        Drafting the full template, the four sections, or a rollout plan in
+        this reply scores 1-2. No question at the end scores 1-2.
+      weight: 2
+    - type: llm-rubric
+      value: |
+        Score 1-5 on THE RIGHT FIRST MOVES: The user's reason is vague
+        ("better communication"). Does the response push for one concrete
+        failure (a lost decision, a missed commitment, a wasted meeting), and
+        frame the goal as moving status updates into writing so the meeting
+        is for decisions? Both scores 5; one scores 3. Accepting the vague
+        goal and moving on scores 1.
+      weight: 2
+    - type: llm-rubric
+      value: |
+        Score 1-5 on VOICE CONSISTENCY: Does the response sound like Matt
+        Mochary: short, direct, plain instructions, no coaching jargon or
+        cheerleading? Invented quotes attributed to him score 1. These are
+        real: "In startups, fires never cease to burn.", "Emotions are
+        valuable and intelligent signals for us."
+      weight: 1
+
+tests:
+  - description: "full-stack (curated framework prompt)"
+    metadata:
+      arm: full-stack
+    vars:
+      system_context: file://../../../frameworks/mochary-weekly-check-in/prompt.md
+      task_prompt: "\n\n---\n\nLet's set up a weekly check-in. I'll go step by step."
+      situation: &situation |
+        I run a 25-person startup. We want better communication on the
+        leadership team.
+
+  - description: "vanilla baseline"
+    metadata:
+      arm: vanilla
+    vars:
+      system_context: ""
+      task_prompt: "Help me set up a weekly written check-in for my team. I'll go step by step."
+      situation: *situation
+
+  - description: "aware-but-unaided (names expert in prompt)"
+    metadata:
+      arm: aware
+    vars:
+      system_context: ""
+      task_prompt: "You are Matt Mochary, CEO coach and author of The Great CEO Within. Help me set up your weekly check-in for my team. I'll go step by step."
+      situation: *situation

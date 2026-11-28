@@ -70,7 +70,7 @@ Each entity in the flat `entities` array carries a `role` field that classifies 
 
 ## PHASE 1.5: Competitor research and behavioral alternatives (silent)
 
-### PHASE 1.5 example — competitor research
+### Competitor research and behavioral alternatives
 
 After Extract completes, the orchestrator writes `behavioral-alternatives.json` and dispatches competitor-dossier sub-agents in a single parallel batch.
 
@@ -114,6 +114,8 @@ brand/competitors/
   routemaster.md     ← partial dossier: limited evidence; confidence tagged low
 ```
 
+> Alternatives come from what customers actually did before (spreadsheets, an Airtable build), not just named competitors. Every dossier is dispatched in one parallel batch, and thin evidence is tagged low instead of filled in.
+
 ---
 
 ## PHASE 2: Transform — auto-framework dispatch (silent)
@@ -153,6 +155,25 @@ Orchestrator runs schema validation and slot validator after all sub-agents comp
 - AUTO_MODE heuristics confirm sufficient evidence density for all frameworks
 - Result: gate passes, proceed to PHASE 3
 
+> Every owning framework runs at once from the same pre-synthesis blob, so the slices share one view of the company. Nothing reaches Load until the gate confirms each slice has a draft and a valid open-questions file.
+
+### Ready-to-load gate fails on one slice
+
+Sub-agent C (`messaging-distillation`) timed out and wrote no `oq.json`. The other three slices passed.
+
+**Orchestrator output at the gate:**
+
+```
+PHASE 2.4 hard-fail:
+  slice: messaging, missing: oq
+Warnings: none
+Recovery: re-run the messaging slice only. Positioning, narrative and buyer-persona drafts are kept.
+```
+
+The orchestrator stops before PHASE 3. It does not write `brand/language/messaging.md` from a partial draft, and it does not invent open questions to fill the gap.
+
+> A missing file is a hard stop with a named list, not something to paper over. The recovery re-runs only the failed slice, so the good drafts aren't thrown away.
+
 ---
 
 ## PHASE 3: Load and final report
@@ -189,6 +210,8 @@ GAP entries (slices with no owning framework) are collected once regardless of h
 **Renderer dispatch:**
 
 Orchestrator passes the aggregated blob to the `render-review-html` schema-reader, which reads `review-template.html` and writes `brand/review.html`.
+
+> Open questions and gaps are merged once, so a question two frameworks raised shows up once. The orchestrator holds only this metadata; slice bodies stay on disk for the renderer.
 
 ### Advisor's end-of-run report
 
