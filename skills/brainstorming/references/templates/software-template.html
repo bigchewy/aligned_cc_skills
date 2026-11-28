@@ -766,7 +766,7 @@
     function close() {
       box.hidden = true;
       document.documentElement.style.overflow = '';
-      if (back) back.focus();
+      if (back) back.focus({ preventScroll: true });
     }
     document.querySelectorAll('.row img').forEach(function (img) {
       img.tabIndex = 0;
