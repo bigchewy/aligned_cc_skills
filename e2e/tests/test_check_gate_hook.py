@@ -379,6 +379,21 @@ def test_stale_quote_result_blocks(tmp_path):
     assert "No quote check result for the current content" in out["reason"]
 
 
+def test_marks_file_write_rechecks_the_advisor_not_a_bogus_target(tmp_path):
+    root = build_advisor(tmp_path)
+    research = root / "docs" / "advisors" / "new_advisors" / f"v_{ID}.md"
+    marks = research.with_name(f"v_{ID}.quote-marks.md")
+    marks.write_text('- "Quote number 1 said plainly": read it at 41:10\n', encoding="utf-8")
+    start(tmp_path, "add-advisor")
+    record(tmp_path, marks)
+    out = stop(tmp_path)
+    assert blocked(out)  # the marks changed the hash, so the saved quote check is stale
+    assert f"advisor {ID}:" in out["reason"] or f"advisor {ID} " in out["reason"]
+    assert "advisor test-advisor.quote-marks" not in out["reason"]
+    check_quotes.check_file(research, fetch=fetch_for(QUOTES), state_dir=state_for(tmp_path))
+    assert not blocked(stop(tmp_path))
+
+
 def test_prompt_dir_comes_from_the_registry_entry(tmp_path):
     root = build_advisor(tmp_path)
     old = root / "advisors" / "prompts" / f"{ID}.md"

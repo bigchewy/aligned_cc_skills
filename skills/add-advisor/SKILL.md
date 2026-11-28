@@ -10,7 +10,9 @@ This skill guides adding a new advisor to the Virtual Board of Advisors.
 **The plugin checks this work.** The plugin runs the checks itself every time the session tries
 to end its turn, and won't let the turn end while one fails. It checks every advisor and
 framework this session wrote. Write those files with the Write or Edit tool, never with a shell
-command (sed, echo, a script), because the plugin only sees Write and Edit.
+command (sed, echo, a script), because the plugin only sees Write and Edit. After three blocks in
+a row the plugin lets the turn end. Then the reply must start with `CHECK NOT PASSED: add-advisor`
+and list what is unfinished.
 
 **Pausing.** When you stop to ask the user something before the work is finished, put a line in
 the reply that starts exactly `Still running add-advisor:` and says what you are waiting for. For
@@ -285,15 +287,18 @@ Run these in order:
 2. Start a fresh agent, one that wrote none of the files. Give it the misses, the paths of
    everything this run wrote, the research file, and `{base-directory}/report-template.md`. For
    each miss it reads the source, then either writes a line `- "<words>": <what it read>` into
-   `<research file name>.quote-marks.md` beside the research file, or reports the quote for
-   removal. Only that agent writes the marks file. The session that wrote the research
-   never edits it. The agent also follows the template's "Check agent" section and returns a list of
-   problems. Fix each problem. Remove each quote it reported. Run step 1 again after any change
-   to the research file, then commit the fixes.
-3. Run `python3 {base-directory}/check_advisor.py <id> --root <project root>` until it prints
+   the marks file, or reports the quote for removal. The marks file is the research file's stem
+   plus `.quote-marks.md`, for example `v_jane-doe.quote-marks.md` beside `v_jane-doe.md`. Only
+   that agent writes the marks file. The session that wrote the research
+   never edits it. The agent also follows the template's "Check agent" section and returns a
+   list of problems. Fix each problem. Remove each quote it reported.
+3. Run `python3 {base-directory}/../_shared/check_quotes.py <research file>` again. The saved
+   quote result depends on the research file and its marks file, so any change to either one
+   means this step runs again. Then commit the fixes.
+4. Run `python3 {base-directory}/check_advisor.py <id> --root <project root>` until it prints
    `Problems: none`.
-4. Report to the user in the template's shape. Paste the last output of step 3, and give the
-   Found, Marked by hand and Missed counts. The report always ends with
+5. Report to the user in the template's shape. Paste the last output of step 4, and give the
+   Found, Marked by hand and Missed counts from the last check_quotes run. The report always ends with
    **What was skipped or not done**. Write "Nothing" when nothing was.
 
 If check_quotes exits 2, this machine can't fetch the quotes. Say so in the report, and start the

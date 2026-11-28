@@ -47,6 +47,7 @@ SAFE_ID = re.compile(r"^[A-Za-z0-9][A-Za-z0-9._-]{0,199}$")
 SAFE_NAME = re.compile(r"^[a-z0-9][a-z0-9-]*$")
 SESSION_IN_TEXT = re.compile(r'"session_id"\s*:\s*"([^"\\]+)"')
 RESEARCH_NAME = re.compile(r"^v_(.+)\.md$")
+MARKS_NAME = re.compile(r"^v_(.+)\.quote-marks\.md$")
 BRIEF_NAME = re.compile(r"^.*-find-advisor-.*-brief\.md$")
 MARKER = "started-"
 
@@ -280,7 +281,8 @@ class Grouper:
                                       Target("framework", fid, owner, folder=frameworks / fid)))
                     break
         if "add-advisor" in self.started and p.suffix == ".md":
-            m = RESEARCH_NAME.match(p.name)
+            # v_<id>.quote-marks.md is the marks file of v_<id>.md: a marks edit re-checks <id>.
+            m = MARKS_NAME.match(p.name) or RESEARCH_NAME.match(p.name)
             if m and parts[-4:-1] == ("docs", "advisors", "new_advisors"):
                 root = p.parents[3]
                 found.append((("advisor", root, m.group(1)), self.advisor(root, m.group(1))))

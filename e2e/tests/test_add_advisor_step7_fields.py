@@ -67,6 +67,20 @@ def test_step10_runs_check_quotes_then_agent_then_check_advisor():
     assert "CHECK NOT PASSED: add-advisor" in ten
 
 
+def test_step10_reruns_check_quotes_after_the_agent_and_before_check_advisor():
+    ten = step(10)
+    agent = ten.index("fresh agent")
+    rerun = ten.index("check_quotes.py", agent)
+    assert agent < rerun < ten.index("check_advisor.py")
+    assert "research file and its marks file" in " ".join(ten.split())
+
+
+def test_step10_names_the_marks_file_and_the_cap_is_mentioned():
+    text = read("SKILL.md")
+    assert "v_jane-doe.quote-marks.md" in text
+    assert "three blocks in" in " ".join(text.split())
+
+
 def test_skill_says_only_the_check_agent_writes_marks():
     text = read("SKILL.md")
     assert ".quote-marks.md" in text
