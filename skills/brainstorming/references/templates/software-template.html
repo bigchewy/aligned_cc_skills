@@ -724,5 +724,66 @@
       }
     }
   </script>
+<!-- screen-zoom v1: a click on a screenshot in a .row fills the window with it. A click or Escape closes it. The arrow keys move to the step before or after in the same row. Paste this block once, just before </body>. Never wrap a screenshot in a link. -->
+<style id="screen-zoom-style">
+  .row img { cursor: zoom-in; }
+  #screen-zoom { position: fixed; inset: 0; z-index: 1000; overflow-y: auto; display: flex; flex-direction: column; align-items: center; gap: 10px; padding: 16px 24px 48px; background: rgba(20, 18, 16, .97); cursor: zoom-out; }
+  #screen-zoom[hidden] { display: none; }
+  #screen-zoom img { display: block; flex: 0 0 auto; max-width: 100%; height: auto; border-radius: 6px; background: #fff; }
+  #screen-zoom p { margin: 0; max-width: 80ch; text-align: center; color: #F2EEE9; font: 14px/1.5 -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif; }
+  #screen-zoom .zoom-hint { color: #B3AAA3; font-size: 12px; }
+</style>
+<div id="screen-zoom" hidden role="dialog" aria-modal="true" aria-label="Enlarged screenshot" tabindex="-1">
+  <p class="zoom-cap"></p>
+  <p class="zoom-hint">Click or press Escape to close &middot; &larr; &rarr; for the step before or after &middot; scroll for the rest of the screen</p>
+  <img alt="">
+</div>
+<script>
+  (function () {
+    var box = document.getElementById('screen-zoom');
+    var big = box.querySelector('img');
+    var cap = box.querySelector('.zoom-cap');
+    var row = [], at = -1, back = null;
+    function show(i) {
+      at = i;
+      var img = row[i];
+      back = img;
+      big.src = img.currentSrc || img.src;
+      big.alt = img.alt;
+      var step = img.closest('.step');
+      var c = step && step.querySelector('.cap');
+      cap.textContent = c ? c.textContent : '';
+      box.scrollTop = 0;
+    }
+    function open(img) {
+      row = Array.prototype.slice.call(img.closest('.row').querySelectorAll('img'));
+      back = img;
+      show(row.indexOf(img));
+      box.hidden = false;
+      document.documentElement.style.overflow = 'hidden';
+      box.focus();
+    }
+    function close() {
+      box.hidden = true;
+      document.documentElement.style.overflow = '';
+      if (back) back.focus();
+    }
+    document.querySelectorAll('.row img').forEach(function (img) {
+      img.tabIndex = 0;
+      img.addEventListener('click', function () { open(img); });
+      img.addEventListener('keydown', function (e) {
+        if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); open(img); }
+      });
+    });
+    box.addEventListener('click', close);
+    document.addEventListener('keydown', function (e) {
+      if (box.hidden) return;
+      if (e.altKey || e.ctrlKey || e.metaKey) return;
+      if (e.key === 'Escape') close();
+      else if (e.key === 'ArrowRight' && at < row.length - 1) show(at + 1);
+      else if (e.key === 'ArrowLeft' && at > 0) show(at - 1);
+    });
+  })();
+</script>
 </body>
 </html>

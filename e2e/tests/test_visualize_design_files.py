@@ -45,3 +45,9 @@ def test_readme_lists_visualize_design():
     text = read("README.md")
     assert "visualize-design" in text, "README skill table must list visualize-design"
     assert "/aligned:visualize-design" in text, "README must show the invocation"
+
+
+def test_software_template_has_screen_zoom_block():
+    html = (REPO / "skills/brainstorming/references/templates/software-template.html").read_text()
+    assert 'id="screen-zoom"' in html
+    assert html.index("<!-- screen-zoom v1:") < html.rindex("</body>")
