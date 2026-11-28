@@ -12,6 +12,7 @@ with the session id and paths swapped, and CLAUDE_PLUGIN_DATA pointed at a temp 
 
 import json
 import os
+import shlex
 import shutil
 import subprocess
 import sys
@@ -125,8 +126,13 @@ def blocked(out):
 
 
 def started_skills(tmp_path):
-    path = session_dir(tmp_path) / "started.json"
-    return set(json.loads(path.read_text(encoding="utf-8"))["skills"]) if path.exists() else None
+    sdir = session_dir(tmp_path)
+    names = {p.name[len("started-"):] for p in sdir.glob("started-*")} if sdir.exists() else set()
+    return names or None
+
+
+def rerun_lines(reason):
+    return [line for line in reason.splitlines() if line.startswith("Rerun:")]
 
 
 def framework(root, fid, counts=(2, 2)):
@@ -181,6 +187,18 @@ def test_starts_add_up(tmp_path):
     assert started_skills(tmp_path) == {"add-framework", "find-potential-advisors"}
 
 
+def test_parallel_starts_keep_every_skill(tmp_path):
+    for _ in range(5):
+        shutil.rmtree(gate_dir(tmp_path), ignore_errors=True)
+        threads = [threading.Thread(target=start, args=(tmp_path, skill))
+                   for skill in ("add-framework", "add-advisor")]
+        for t in threads:
+            t.start()
+        for t in threads:
+            t.join()
+        assert started_skills(tmp_path) == {"add-framework", "add-advisor"}
+
+
 def test_start_with_bad_stdin_exits_quietly(tmp_path):
     proc = run_hook(tmp_path, "start", "{not json")
     assert proc.returncode == 0 and not proc.stdout.strip()
@@ -214,7 +232,7 @@ def test_bad_stdin_without_a_session_id_exits_quietly(tmp_path):
 def test_no_log_allows_and_writes_nothing(tmp_path):
     start(tmp_path)
     assert stop(tmp_path) == {}
-    assert sorted(p.name for p in session_dir(tmp_path).iterdir()) == ["started.json"]
+    assert sorted(p.name for p in session_dir(tmp_path).iterdir()) == ["started-add-framework"]
 
 
 # --- framework targets ---------------------------------------------------------------
@@ -295,6 +313,49 @@ def test_unrelated_write_makes_no_target(tmp_path):
     assert stop(tmp_path) == {}
 
 
+@pytest.mark.parametrize("rel", ["frameworks/proj/notes.txt", "src/frameworks/react/index.ts"])
+def test_folder_named_frameworks_without_a_framework_makes_no_target(tmp_path, rel):
+    path = tmp_path / rel
+    path.parent.mkdir(parents=True)
+    path.write_text("x\n", encoding="utf-8")
+    start(tmp_path)
+    record(tmp_path, path)
+    assert stop(tmp_path) == {}
+
+
+def test_framework_in_the_registry_without_a_prompt_is_a_target(tmp_path):
+    folder = framework(tmp_path / "proj", "gone")
+    (folder / "prompt.md").unlink()
+    start(tmp_path)
+    record(tmp_path, folder / "prompt.md")
+    out = stop(tmp_path)
+    assert blocked(out) and "prompt.md is missing" in out["reason"]
+
+
+def test_unsafe_framework_name_is_skipped_with_no_command(tmp_path):
+    root = tmp_path / "proj"
+    folder = root / "frameworks" / "x;rm -rf ~"
+    folder.mkdir(parents=True)
+    (folder / "prompt.md").write_text("### PHASE 1: A\n", encoding="utf-8")
+    start(tmp_path)
+    record(tmp_path, folder / "prompt.md")
+    out = stop(tmp_path)
+    assert blocked(out)
+    assert "skipped: unsafe name 'x;rm -rf ~'" in out["reason"]
+    assert not any(";rm" in line for line in rerun_lines(out["reason"]))
+
+
+def test_unsafe_advisor_name_is_skipped_with_no_command(tmp_path):
+    root = build_advisor(tmp_path)
+    research = root / "docs" / "advisors" / "new_advisors" / "v_bad$(id).md"
+    research.write_text("x\n", encoding="utf-8")
+    start(tmp_path, "add-advisor")
+    record(tmp_path, research)
+    out = stop(tmp_path)
+    assert blocked(out) and "skipped: unsafe name 'bad$(id)'" in out["reason"]
+    assert not any("$(id)" in line for line in rerun_lines(out["reason"]))
+
+
 def test_framework_write_does_not_count_when_only_find_potential_advisors_started(tmp_path):
     short = framework(tmp_path / "proj", "short", counts=(1, 2))
     start(tmp_path, "find-potential-advisors")
@@ -334,7 +395,7 @@ def test_prompt_dir_comes_from_the_registry_entry(tmp_path):
     (new_dir / f"{ID}.md").write_text("You are nobody.\n", encoding="utf-8")
     out = stop(tmp_path)
     assert blocked(out)
-    assert f'--prompt-dir "{new_dir}"' in out["reason"]
+    assert f"--prompt-dir {shlex.quote(str(new_dir))}" in out["reason"]
 
 
 def test_md_file_outside_the_prompt_dir_is_not_an_advisor(tmp_path):
@@ -395,6 +456,36 @@ def test_background_task_does_not_allow_for_other_skills(tmp_path):
     assert blocked(stop(tmp_path, background=running))
 
 
+def test_running_workflow_still_checks_advisors(tmp_path):
+    root = build_advisor(tmp_path)
+    (root / "advisors" / "prompts" / f"{ID}.md").write_text("You are nobody.\n", encoding="utf-8")
+    brief = brief_path(root)
+    start(tmp_path, "add-advisor")
+    start(tmp_path, "find-potential-advisors")
+    record(tmp_path, root / "advisors" / "prompts" / f"{ID}.md")
+    record(tmp_path, brief)
+    running = fixture("stop_with_background.json")["background_tasks"]
+    out = stop(tmp_path, background=running)
+    assert blocked(out)
+    assert f"advisor {ID}" in out["reason"]
+    assert f"== brief {brief.name} ==" not in out["reason"]
+
+
+def test_running_non_workflow_task_does_not_allow_a_failing_brief(tmp_path):
+    brief = brief_path(tmp_path / "proj")
+    start(tmp_path, "find-potential-advisors")
+    record(tmp_path, brief)
+    bash = [{"id": "TASK", "type": "bash", "status": "running", "description": "npm test", "name": "t"}]
+    out = stop(tmp_path, background=bash)
+    assert blocked(out) and f"brief {brief.name}" in out["reason"]
+
+
+def test_still_running_must_name_a_started_skill(tmp_path):
+    short_session(tmp_path)
+    assert blocked(stop(tmp_path, "Still running the tests."))
+    assert blocked(stop(tmp_path, "Still running add-advisor: waiting."))
+
+
 # --- logs ---------------------------------------------------------------------------------
 
 
@@ -444,6 +535,33 @@ def test_block_count_resets_after_allow(tmp_path):
     outs = [stop(tmp_path) for _ in range(4)]
     assert [blocked(o) for o in outs] == [True, True, True, False]
     assert "block 1 of 3" in outs[0]["reason"]
+
+
+def test_block_count_starts_over_with_a_new_prompt(tmp_path):
+    short_session(tmp_path)
+    assert "block 1 of 3" in stop(tmp_path)["reason"]
+    assert "block 2 of 3" in stop(tmp_path)["reason"]
+    data = fixture("stop.json")
+    data["prompt_id"] = "PROMPT-2"
+    out = output(run_hook(tmp_path, "stop", data))
+    assert "block 1 of 3" in out["reason"]
+
+
+def test_broken_check_blocks_count_toward_the_cap(tmp_path):
+    short_session(tmp_path)
+    assert blocked(stop(tmp_path)) and blocked(stop(tmp_path))
+    cut = json.dumps(fixture("stop.json"))[:80]
+    third = output(run_hook(tmp_path, "stop", cut))
+    assert blocked(third) and "CHECK NOT VERIFIED" in third["reason"]
+    assert "block 3 of 3" in third["reason"]
+    fourth = stop(tmp_path)
+    assert not blocked(fourth) and fourth["systemMessage"].startswith("CHECK NOT PASSED")
+
+
+def test_log_is_private_to_the_user(tmp_path):
+    start(tmp_path)
+    record(tmp_path, tmp_path / "a.txt")
+    assert (session_dir(tmp_path) / "main.jsonl").stat().st_mode & 0o777 == 0o600
 
 
 def test_many_stops_after_pass_all_allow(tmp_path):
@@ -552,15 +670,16 @@ def test_reason_names_the_command_to_run(tmp_path):
     record(tmp_path, root / "advisors" / "prompts" / f"{ID}.md")
     record(tmp_path, short / "anti-examples.md")
     record(tmp_path, brief)
+    q = shlex.quote
     reason = stop(tmp_path)["reason"]
-    assert f'python3 "{REPO}/skills/add-framework/check_framework.py" "{short}"' in reason
-    assert f'python3 "{REPO}/skills/add-advisor/check_advisor.py" {ID} --root "{root}"' in reason
-    assert f'python3 "{REPO}/skills/_shared/check_quotes.py" "{brief}"' in reason
+    assert f"python3 {q(f'{REPO}/skills/add-framework/check_framework.py')} {q(str(short))}" in reason
+    assert f"python3 {q(f'{REPO}/skills/add-advisor/check_advisor.py')} {ID} --root {q(str(root))}" in reason
+    assert f"python3 {q(f'{REPO}/skills/_shared/check_quotes.py')} {q(str(brief))}" in reason
     assert "paste" in reason.lower()
-    plugin = tmp_path / "installed-plugin"
+    plugin = tmp_path / "installed plugin"
     (session_dir(tmp_path) / "blocks-main.json").unlink()
     reason = stop(tmp_path, CLAUDE_PLUGIN_ROOT=str(plugin))["reason"]
-    assert f'python3 "{plugin}/skills/add-framework/check_framework.py" "{short}"' in reason
+    assert f"python3 '{plugin}/skills/add-framework/check_framework.py' {q(str(short))}" in reason
 
 
 SYSTEM_PYTHON = Path("/usr/bin/python3")

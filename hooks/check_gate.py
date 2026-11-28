@@ -7,19 +7,20 @@ Usage (from hooks/hooks.json, with the hook's JSON on stdin):
   python3 check_gate.py record   PostToolUse on Write|Edit
   python3 check_gate.py stop     Stop
 
-These hooks fire in every session where the plugin is enabled. `start` marks the session in
-<state-dir>/<session_id>/started.json when add-framework, add-advisor or
-find-potential-advisors starts. Without that file, `record` and `stop` exit at once with no
+These hooks fire in every session where the plugin is enabled. `start` marks the session with
+one file per skill, <state-dir>/<session_id>/started-<skill>, when add-framework, add-advisor
+or find-potential-advisors starts. Without a marker, `record` and `stop` exit at once with no
 output: the session owes nothing.
 
 `record` appends {"seq", "path"} to <state-dir>/<session_id>/<agent_id or main>.jsonl. `stop`
 reads every agent's log, groups the written paths into targets (framework folders, advisors,
 find-potential-advisors briefs), runs check_framework, check_advisor (offline) and the saved
 quote check result in-process, and prints {"decision": "block", "reason": ...} while any
-target fails. It allows after 3 blocks in a row, when the last assistant message has a line
-starting "Still running ", and when find-potential-advisors has a background task running.
-When the gate itself breaks in a session that owes a check, it blocks once with
-CHECK NOT VERIFIED and allows the next stop. It always exits 0.
+target fails. It allows after 3 blocks in a row within one prompt, and when the last
+assistant message has a line starting "Still running <skill>:" for a started skill. While a
+find-potential-advisors workflow runs in the background, briefs are not checked yet. When the
+gate itself breaks in a session that owes a check, it blocks once with CHECK NOT VERIFIED
+(counting toward the same cap) and allows the next stop. It always exits 0.
 
 Standard library only, plus the plugin's skills/_shared modules. Python 3.9 or later.
 """
@@ -29,6 +30,7 @@ import json
 import os
 import posixpath
 import re
+import shlex
 import sys
 from pathlib import Path
 from typing import Dict, List, Optional, Tuple
@@ -42,9 +44,11 @@ GATED = ("add-framework", "add-advisor", "find-potential-advisors")
 CAP = 3
 DEFAULT_PROMPT_DIR = "advisors/prompts"
 SAFE_ID = re.compile(r"^[A-Za-z0-9][A-Za-z0-9._-]{0,199}$")
+SAFE_NAME = re.compile(r"^[a-z0-9][a-z0-9-]*$")
 SESSION_IN_TEXT = re.compile(r'"session_id"\s*:\s*"([^"\\]+)"')
 RESEARCH_NAME = re.compile(r"^v_(.+)\.md$")
 BRIEF_NAME = re.compile(r"^.*-find-advisor-.*-brief\.md$")
+MARKER = "started-"
 
 
 class GateBroke(Exception):
@@ -54,29 +58,28 @@ class GateBroke(Exception):
 # --- input ------------------------------------------------------------------------
 
 
-def read_payload() -> Tuple[Optional[dict], str, Optional[str]]:
-    """Return (data, raw text, error). data is None when stdin is not a JSON object."""
-    try:
-        raw = sys.stdin.read()
-    except Exception as exc:  # unreadable stdin
-        return None, "", str(exc)
+def parse(raw: str) -> Tuple[Optional[dict], Optional[str]]:
+    """Return (data, error). data is None when the text is not a JSON object."""
     try:
         data = json.loads(raw)
     except ValueError as exc:
-        return None, raw, str(exc)
+        return None, str(exc)
     if not isinstance(data, dict):
-        return None, raw, "the hook input is not a JSON object"
-    return data, raw, None
+        return None, "the hook input is not a JSON object"
+    return data, None
 
 
-def session_of(data: Optional[dict], raw: str) -> Optional[str]:
-    sid = data.get("session_id") if data is not None else None
-    if sid is None and data is None:
-        m = SESSION_IN_TEXT.search(raw)
-        sid = m.group(1) if m else None
+def safe_session(sid) -> Optional[str]:
     if isinstance(sid, str) and SAFE_ID.match(sid) and sid not in (".", ".."):
         return sid
     return None
+
+
+def session_of(data: Optional[dict], raw: str) -> Optional[str]:
+    if data is not None:
+        return safe_session(data.get("session_id"))
+    m = SESSION_IN_TEXT.search(raw)
+    return safe_session(m.group(1)) if m else None
 
 
 def agent_of(data: dict) -> str:
@@ -85,6 +88,24 @@ def agent_of(data: dict) -> str:
         return "main"
     agent = re.sub(r"[^A-Za-z0-9._-]", "_", agent)[:200]
     return agent if agent.strip(".") else "main"
+
+
+def started_skills(sdir: Path) -> set:
+    try:
+        names = [p.name[len(MARKER):] for p in sdir.glob(MARKER + "*")]
+    except OSError:
+        return set()
+    return {n for n in names if n in GATED}
+
+
+def nothing_owed(raw: str) -> bool:
+    """True when no session id in the raw text has a start marker. Cheap: no JSON parse."""
+    root = state_dir()
+    for sid in SESSION_IN_TEXT.findall(raw):
+        sid = safe_session(sid)
+        if sid and started_skills(root / sid):
+            return False
+    return True
 
 
 def write_json(path: Path, value) -> None:
@@ -136,7 +157,8 @@ def started_by(data: dict) -> set:
     return found
 
 
-def cmd_start(data: Optional[dict], raw: str) -> None:
+def cmd_start(raw: str) -> None:
+    data, _ = parse(raw)
     if data is None:
         return
     sid = session_of(data, raw)
@@ -145,25 +167,24 @@ def cmd_start(data: Optional[dict], raw: str) -> None:
         return
     sdir = state_dir() / sid
     sdir.mkdir(parents=True, exist_ok=True)
-    path = sdir / "started.json"
-    try:
-        old = set(json.loads(path.read_text(encoding="utf-8")).get("skills", []))
-    except (OSError, ValueError, AttributeError, TypeError):
-        old = set()
-    write_json(path, {"skills": sorted(old | skills)})
+    for skill in skills:  # one file per skill, so parallel starts can't drop one
+        (sdir / f"{MARKER}{skill}").touch(exist_ok=True)
 
 
 # --- record -----------------------------------------------------------------------
 
 
-def cmd_record(data: Optional[dict], raw: str) -> None:
+def cmd_record(raw: str) -> None:
+    if nothing_owed(raw):
+        return
+    data, _ = parse(raw)
     if data is None:
         return
     sid = session_of(data, raw)
     if not sid:
         return
     sdir = state_dir() / sid
-    if not (sdir / "started.json").is_file():
+    if not started_skills(sdir):
         return
     try:
         tool_input = data.get("tool_input")
@@ -179,8 +200,12 @@ def cmd_record(data: Optional[dict], raw: str) -> None:
                 seq = f.read().count(b"\n") + 1
         except FileNotFoundError:
             seq = 1
-        with open(log, "a", encoding="utf-8") as f:
-            f.write(json.dumps({"seq": seq, "path": path}) + "\n")
+        line = (json.dumps({"seq": seq, "path": path}) + "\n").encode("utf-8")
+        fd = os.open(str(log), os.O_WRONLY | os.O_APPEND | os.O_CREAT, 0o600)
+        try:
+            os.write(fd, line)
+        finally:
+            os.close(fd)
     except Exception as exc:
         try:
             with open(sdir / "record-error.txt", "a", encoding="utf-8") as f:
@@ -198,10 +223,11 @@ class Target:
         self.name = name
         self.owner = owner
         self.where = where
+        self.safe = kind == "brief" or bool(SAFE_NAME.match(name))
 
     @property
     def label(self) -> str:
-        return f"{self.kind} {self.name}"
+        return f"{self.kind} {self.name}" if self.safe else f"{self.kind} {self.name!r}"
 
 
 def strip_dot_slash(path: str) -> str:
@@ -209,21 +235,28 @@ def strip_dot_slash(path: str) -> str:
 
 
 class Grouper:
-    def __init__(self, started: set):
+    def __init__(self, started: set, skip_briefs: bool):
         self.started = started
-        self.registries: Dict[Path, list] = {}
+        self.skip_briefs = skip_briefs
+        self.registries: Dict[Tuple[Path, str], list] = {}
 
-    def advisor_entries(self, root: Path) -> list:
-        if root not in self.registries:
+    def entries(self, path: Path, key: str) -> list:
+        if (path, key) not in self.registries:
             from registry_yaml import RegistryError, load_entries
             try:
-                self.registries[root] = load_entries(root / "advisors" / "registry.yaml", "advisors")
+                self.registries[(path, key)] = load_entries(path, key) if path.is_file() else []
             except RegistryError:
-                self.registries[root] = []  # check_advisor reports the unreadable registry
-        return self.registries[root]
+                self.registries[(path, key)] = []  # the check reports the unreadable registry
+        return self.registries[(path, key)]
+
+    def is_framework(self, frameworks: Path, fid: str) -> bool:
+        if (frameworks / fid / "prompt.md").is_file():
+            return True
+        return any(isinstance(e, dict) and e.get("id") == fid
+                   for e in self.entries(frameworks / "registry.yaml", "frameworks"))
 
     def prompt_dir(self, root: Path, advisor_id: str) -> str:
-        for entry in self.advisor_entries(root):
+        for entry in self.entries(root / "advisors" / "registry.yaml", "advisors"):
             if isinstance(entry, dict) and entry.get("id") == advisor_id:
                 prompt = entry.get("prompt")
                 if isinstance(prompt, str) and prompt.strip():
@@ -240,10 +273,11 @@ class Grouper:
         if "add-framework" in self.started or "add-advisor" in self.started:
             for i in range(len(parts) - 3, -1, -1):
                 if parts[i] == "frameworks":
-                    folder = Path(*parts[:i + 2])
-                    owner = "add-framework" if "add-framework" in self.started else "add-advisor"
-                    found.append((("framework", folder),
-                                  Target("framework", parts[i + 1], owner, folder=folder)))
+                    frameworks, fid = Path(*parts[:i + 1]), parts[i + 1]
+                    if self.is_framework(frameworks, fid):
+                        owner = "add-framework" if "add-framework" in self.started else "add-advisor"
+                        found.append((("framework", frameworks / fid),
+                                      Target("framework", fid, owner, folder=frameworks / fid)))
                     break
         if "add-advisor" in self.started and p.suffix == ".md":
             m = RESEARCH_NAME.match(p.name)
@@ -257,8 +291,8 @@ class Grouper:
                         if rel == self.prompt_dir(root, p.stem):
                             found.append((("advisor", root, p.stem), self.advisor(root, p.stem)))
                         break
-        if "find-potential-advisors" in self.started and BRIEF_NAME.match(p.name) \
-                and parts[-3:-1] == ("docs", "plans"):
+        if "find-potential-advisors" in self.started and not self.skip_briefs \
+                and BRIEF_NAME.match(p.name) and parts[-3:-1] == ("docs", "plans"):
             found.append((("brief", p), Target("brief", p.name, "find-potential-advisors", path=p)))
         return found
 
@@ -284,8 +318,8 @@ def read_logs(sdir: Path) -> List[str]:
     return paths
 
 
-def group(paths: List[str], started: set) -> List[Target]:
-    grouper = Grouper(started)
+def group(paths: List[str], started: set, skip_briefs: bool = False) -> List[Target]:
+    grouper = Grouper(started, skip_briefs)
     seen: Dict[tuple, Target] = {}
     for path in paths:
         for key, target in grouper.targets_for(Path(path)):
@@ -302,8 +336,14 @@ def plugin_root() -> Path:
     return Path(env) if env else CODE_ROOT
 
 
-def run_check(target: Target) -> Tuple[List[str], List[str], str]:
-    """Return (lines, problems, the command that reruns the check)."""
+def command(*args) -> str:
+    return " ".join(["python3"] + [shlex.quote(str(a)) for a in args])
+
+
+def run_check(target: Target) -> Tuple[List[str], List[str], Optional[str]]:
+    """Return (lines, problems, the command that reruns the check, or None)."""
+    if not target.safe:
+        return [], [f"skipped: unsafe name {target.name!r}"], None
     for sub in ("add-framework", "add-advisor"):
         path = str(CODE_ROOT / "skills" / sub)
         if path not in sys.path:
@@ -313,49 +353,43 @@ def run_check(target: Target) -> Tuple[List[str], List[str], str]:
         import check_framework
         folder = target.where["folder"]
         lines, problems = check_framework.check(folder)
-        return lines, problems, f'python3 "{plugin}/skills/add-framework/check_framework.py" "{folder}"'
+        return lines, problems, command(plugin / "skills" / "add-framework" / "check_framework.py", folder)
     if target.kind == "advisor":
         import check_advisor
         root, prompt_dir = target.where["root"], target.where["prompt_dir"]
         lines, problems = check_advisor.check(target.name, root, prompt_dir, True, CODE_ROOT)
-        command = f'python3 "{plugin}/skills/add-advisor/check_advisor.py" {target.name} --root "{root}"'
+        args = [plugin / "skills" / "add-advisor" / "check_advisor.py", target.name, "--root", root]
         if prompt_dir != root / DEFAULT_PROMPT_DIR:
-            command += f' --prompt-dir "{prompt_dir}"'
-        return lines, problems, command
+            args += ["--prompt-dir", prompt_dir]
+        return lines, problems, command(*args)
     import check_quotes
     path = target.where["path"]
-    command = f'python3 "{plugin}/skills/_shared/check_quotes.py" "{path}"'
+    rerun = command(plugin / "skills" / "_shared" / "check_quotes.py", path)
     if not path.is_file():
-        return [], [f"The brief {path} is missing."], command
+        return [], [f"The brief {path} is missing."], rerun
     result = check_quotes.read_result(path, state_dir())
     if result is None:
-        return [], [f"No quote check result for the current content of {path}."], command
+        return [], [f"No quote check result for the current content of {path}."], rerun
     lines = [f"Quotes: found {result.found}, marked by hand {result.marked}, "
              f"missed {len(result.missed)}"]
-    return lines, list(result.problems), command
+    return lines, list(result.problems), rerun
 
 
 # --- stop -------------------------------------------------------------------------
 
 
-def paused(message) -> bool:
+def paused(message, started: set) -> bool:
     if not isinstance(message, str):
         return False
-    return any(line.lstrip().startswith("Still running ") for line in message.splitlines())
+    prefixes = tuple(f"Still running {skill}:" for skill in started)
+    return bool(prefixes) and any(line.lstrip().startswith(prefixes) for line in message.splitlines())
 
 
-def background_running(data: dict) -> bool:
+def workflow_running(data: dict) -> bool:
     tasks = data.get("background_tasks")
     return isinstance(tasks, list) and any(
-        isinstance(t, dict) and t.get("status") == "running" for t in tasks)
-
-
-def read_blocks(sdir: Path) -> int:
-    try:
-        count = json.loads((sdir / "blocks-main.json").read_text(encoding="utf-8"))["count"]
-        return count if isinstance(count, int) and count >= 0 else 0
-    except (OSError, ValueError, KeyError, TypeError):
-        return 0
+        isinstance(t, dict) and t.get("type") == "workflow" and t.get("status") == "running"
+        for t in tasks)
 
 
 def clear(path: Path) -> None:
@@ -365,33 +399,64 @@ def clear(path: Path) -> None:
         pass
 
 
-def allow(sdir: Path, message: Optional[str] = None) -> Optional[dict]:
-    clear(sdir / "blocks-main.json")
+class Blocks:
+    """The count of blocks in a row, kept per prompt when the payload names one."""
+
+    def __init__(self, sdir: Path, prompt_id):
+        self.path = sdir / "blocks-main.json"
+        self.prompt_id = prompt_id if isinstance(prompt_id, str) else None
+
+    def count(self) -> int:
+        try:
+            stored = json.loads(self.path.read_text(encoding="utf-8"))
+            count = stored["count"]
+        except (OSError, ValueError, KeyError, TypeError):
+            return 0
+        if self.prompt_id is not None and stored.get("prompt_id") != self.prompt_id:
+            return 0  # a new prompt starts the count over
+        return count if isinstance(count, int) and count >= 0 else 0
+
+    def save(self, count: int) -> None:
+        prompt_id = self.prompt_id
+        if prompt_id is None:  # a payload with no prompt id keeps the stored one
+            try:
+                prompt_id = json.loads(self.path.read_text(encoding="utf-8")).get("prompt_id")
+            except (OSError, ValueError, AttributeError):
+                prompt_id = None
+        write_json(self.path, {"count": count, "prompt_id": prompt_id})
+
+    def reset(self) -> None:
+        clear(self.path)
+
+
+def allow(sdir: Path, blocks: Blocks, message: Optional[str] = None) -> Optional[dict]:
+    blocks.reset()
     clear(sdir / "broke")
     return {"systemMessage": message} if message else None
 
 
-def block(sdir: Path, failing: List[Tuple[Target, List[str], List[str], str]]) -> dict:
+def block(sdir: Path, blocks: Blocks, failing) -> dict:
     skills = ", ".join(sorted({t.owner for t, _, _, _ in failing}))
     labels = ", ".join(t.label for t, _, _, _ in failing)
-    count = read_blocks(sdir) + 1
+    count = blocks.count() + 1
     clear(sdir / "broke")
     if count > CAP:
-        clear(sdir / "blocks-main.json")
+        blocks.reset()
         return {"systemMessage": (
             f"CHECK NOT PASSED: {skills}. The check gate blocked {CAP} times in a row and now lets "
             f"the turn end. Still failing: {labels}.")}
-    write_json(sdir / "blocks-main.json", {"count": count})
+    blocks.save(count)
 
     parts = [
         f"The check gate found problems in what {skills} made, so this turn can't end yet. "
         "Fix each problem, rerun the command under it until it prints \"Problems: none\", and "
         "paste that output in your reply.",
     ]
-    for target, lines, problems, command in failing:
+    for target, lines, problems, rerun in failing:
         body = [f"== {target.label} =="] + lines + [f"Problems: {len(problems)}"]
         body += [f"  - {p}" for p in problems]
-        body.append(f"Rerun: {command}")
+        if rerun:
+            body.append(f"Rerun: {rerun}")
         parts.append("\n".join(body))
     parts.append(
         f"This is block {count} of {CAP}. If you are waiting for the user, add a line that starts "
@@ -401,28 +466,30 @@ def block(sdir: Path, failing: List[Tuple[Target, List[str], List[str], str]]) -
     return {"decision": "block", "reason": "\n\n".join(parts)}
 
 
-def broke(sdir: Path, error: Exception) -> dict:
+def broke(sdir: Path, blocks: Blocks, error: Exception) -> dict:
     marker = sdir / "broke"
     text = f"the check gate broke: {error}"
-    if marker.exists():
+    count = blocks.count() + 1
+    if marker.exists() or count > CAP:
         clear(marker)
-        clear(sdir / "blocks-main.json")
+        blocks.reset()
         return {"systemMessage": f"CHECK NOT VERIFIED: {text}"}
     try:
         marker.write_text(text, encoding="utf-8")
+        blocks.save(count)
     except OSError:
         return {"systemMessage": f"CHECK NOT VERIFIED: {text}"}  # can't block only once, so allow
     return {"decision": "block", "reason": (
         f"{text}. The checks did not run, so nobody knows whether what this skill made passes. "
         "Start your reply with \"CHECK NOT VERIFIED\", say what broke, and list the checks a person "
-        "should run by hand. The next stop is allowed.")}
+        f"should run by hand. The next stop is allowed. This is block {count} of {CAP}.")}
 
 
-def decide(data: dict, sdir: Path, started: set) -> Optional[dict]:
-    if paused(data.get("last_assistant_message")):
-        return allow(sdir)
-    if "find-potential-advisors" in started and background_running(data):
-        return allow(sdir)
+def decide(data: dict, sdir: Path, started: set, blocks: Blocks) -> Optional[dict]:
+    if paused(data.get("last_assistant_message"), started):
+        return allow(sdir, blocks)
+    # A running find-potential-advisors workflow is still writing the brief: check it later.
+    skip_briefs = "find-potential-advisors" in started and workflow_running(data)
     errors = sdir / "record-error.txt"
     if errors.exists():
         try:
@@ -431,59 +498,54 @@ def decide(data: dict, sdir: Path, started: set) -> Optional[dict]:
             why = "unknown error"
         clear(errors)
         raise GateBroke(f"a write could not be recorded ({why})")
-    targets = group(read_logs(sdir), started)
+    targets = group(read_logs(sdir), started, skip_briefs)
     if not targets:
-        return allow(sdir)
+        return allow(sdir, blocks)
     results = []
     for target in targets:
-        lines, problems, command = run_check(target)
-        results.append((target, lines, problems, command))
+        lines, problems, rerun = run_check(target)
+        results.append((target, lines, problems, rerun))
     failing = [r for r in results if r[2]]
     if failing:
-        return block(sdir, failing)
+        return block(sdir, blocks, failing)
     labels = ", ".join(t.label for t in targets)
-    return allow(sdir, f"Checked: {labels}. Problems: none.")
+    return allow(sdir, blocks, f"Checked: {labels}. Problems: none.")
 
 
-def read_started(path: Path) -> set:
-    try:
-        skills = json.loads(path.read_text(encoding="utf-8"))["skills"]
-    except (OSError, ValueError, KeyError, TypeError) as exc:
-        raise GateBroke(f"{path} can't be read: {exc}")
-    if not isinstance(skills, list):
-        raise GateBroke(f"{path} has no list of skills")
-    return {s for s in skills if isinstance(s, str)}
-
-
-def cmd_stop(data: Optional[dict], raw: str, error: Optional[str]) -> Optional[dict]:
+def cmd_stop(raw: str) -> Optional[dict]:
+    if nothing_owed(raw):
+        return None
+    data, error = parse(raw)
     sid = session_of(data, raw)
     if not sid:
         return None
     sdir = state_dir() / sid
-    if not (sdir / "started.json").is_file():
+    started = started_skills(sdir)
+    if not started:
         return None
     if data is not None and data.get("agent_id"):
         return None  # only the main session's stop is gated
+    blocks = Blocks(sdir, data.get("prompt_id") if data is not None else None)
     try:
         if data is None:
             raise GateBroke(f"the hook input is not valid JSON ({error})")
-        return decide(data, sdir, read_started(sdir / "started.json"))
+        return decide(data, sdir, started, blocks)
     except Exception as exc:
-        return broke(sdir, exc)
+        return broke(sdir, blocks, exc)
 
 
 def main(argv: List[str]) -> int:
     if len(argv) != 2 or argv[1] not in ("start", "record", "stop"):
         sys.stderr.write("Usage: python3 check_gate.py start|record|stop  (hook JSON on stdin)\n")
         return 0
-    data, raw, error = read_payload()
     try:
+        raw = sys.stdin.read()
         if argv[1] == "start":
-            cmd_start(data, raw)
+            cmd_start(raw)
         elif argv[1] == "record":
-            cmd_record(data, raw)
+            cmd_record(raw)
         else:
-            out = cmd_stop(data, raw, error)
+            out = cmd_stop(raw)
             if out:
                 sys.stdout.write(json.dumps(out) + "\n")
     except Exception as exc:  # never fail a hook for a session that owes nothing
