@@ -180,6 +180,10 @@ def result_path(path: Path, state_dir: Path) -> Path:
     return Path(state_dir) / "quote-checks" / (h.hexdigest() + ".json")
 
 
+_NAT64_A = ipaddress.ip_network("64:ff9b::/96")
+_NAT64_B = ipaddress.ip_network("64:ff9b:1::/48")
+
+
 def _refuse_private_host(url: str) -> None:
     """Raise FetchError when the URL's host resolves to a non-public address."""
     if ALLOW_PRIVATE_HOSTS:
@@ -203,14 +207,21 @@ def _refuse_private_host(url: str) -> None:
                 to_check = [ip.sixtofour]
             elif ip.teredo is not None:
                 to_check = list(ip.teredo)  # (server, client)
+            elif ip in _NAT64_A or ip in _NAT64_B or 2 <= int(ip) < 2 ** 32:
+                # NAT64 (64:ff9b::/96, 64:ff9b:1::/48) and IPv4-compatible (::/96,
+                # not :: or ::1): the low 32 bits are an IPv4 address.
+                to_check = [ipaddress.IPv4Address(int(ip) & 0xFFFFFFFF)]
             else:
                 to_check = [ip]
         else:
             to_check = [ip]
-        # Allow only global addresses. Loopback, private, link-local, shared (100.64/10),
-        # multicast, reserved and unspecified are all not global.
-        if not all(a.is_global for a in to_check):
-            raise FetchError("refused: private address")
+        # Allow only global addresses, and also refuse every special class by name:
+        # on Python 3.9 IPv4 multicast reports is_global true.
+        for a in to_check:
+            if (not a.is_global or a.is_loopback or a.is_private or a.is_link_local
+                    or a.is_multicast or a.is_reserved or a.is_unspecified
+                    or getattr(a, "is_site_local", False)):
+                raise FetchError("refused: private address")
 
 
 class _SafeRedirect(urllib.request.HTTPRedirectHandler):
