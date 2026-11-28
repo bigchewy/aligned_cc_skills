@@ -120,7 +120,6 @@ claude --plugin-dir /path/to/aligned_cc_skills
 
 | Agent | Description |
 |-------|-------------|
-| artifact-verifier | 98% accuracy gate for document fact-checking |
 | critique-interactive-html-generator | Interactive HTML for accept/reject decisions on brainstorming critique findings, with copy-as-prompt round-trip |
 | project-scanner | Fast project scan for brainstorming context |
 
@@ -182,7 +181,7 @@ Semver, pre-1.0. `.claude-plugin/plugin.json` and `.claude-plugin/marketplace.js
 - New `/aligned:org-chart` skill with B2B and B2C org chart pages: every seat, its coverage, its jobs, and the command for each.
 - Narrowed to business and advisory work. Advisors built for single clients moved to those clients' repos as project-local advisors; nonprofit and solo-creator advisors were removed. Coach Eric is now a CEO coach.
 - New advisors since 0.33.1 include Adham Dannaway, Annie Duke, Jason Fried, Aleyda Solis, Michael Bolton, Adam Shostack, Michael Bierut, and Cole Nussbaumer Knaflic.
-- **60 advisors, 100 frameworks, 14 skills, 3 agents.**
+- **60 advisors, 100 frameworks, 14 skills, 2 agents.**
 
 #### 0.33.1: Green Suite (2026-08-14)
 - Test suite is fully green: fixed the `advisors/prompts/**` eval-surface
