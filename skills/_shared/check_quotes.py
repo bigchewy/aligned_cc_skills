@@ -181,7 +181,7 @@ def result_path(path: Path, state_dir: Path) -> Path:
 
 
 _NAT64_A = ipaddress.ip_network("64:ff9b::/96")
-_NAT64_B = ipaddress.ip_network("64:ff9b:1::/48")
+_NAT64_LOCAL = ipaddress.ip_network("64:ff9b:1::/48")
 
 
 def _refuse_private_host(url: str) -> None:
@@ -199,22 +199,23 @@ def _refuse_private_host(url: str) -> None:
         raise FetchError("network error: %s" % e, connection=True)
     for info in infos:
         ip = ipaddress.ip_address(info[4][0].split("%")[0])
-        # An IPv6 address can wrap an IPv4 one. Check the IPv4 inside instead.
+        to_check = [ip]  # the raw address is always checked
         if isinstance(ip, ipaddress.IPv6Address):
+            if ip in _NAT64_LOCAL:
+                # Local-use NAT64 (RFC 8215): the IPv4 is not always in the low 32 bits.
+                raise FetchError("refused: private address")
+            # An IPv6 address can wrap an IPv4 one. Check the IPv4 inside too.
             if ip.ipv4_mapped is not None:
-                to_check = [ip.ipv4_mapped]
+                to_check.append(ip.ipv4_mapped)
             elif ip.sixtofour is not None:
-                to_check = [ip.sixtofour]
+                to_check.append(ip.sixtofour)
             elif ip.teredo is not None:
-                to_check = list(ip.teredo)  # (server, client)
-            elif ip in _NAT64_A or ip in _NAT64_B or 2 <= int(ip) < 2 ** 32:
-                # NAT64 (64:ff9b::/96, 64:ff9b:1::/48) and IPv4-compatible (::/96,
-                # not :: or ::1): the low 32 bits are an IPv4 address.
+                to_check.extend(ip.teredo)  # (server, client)
+            elif ip in _NAT64_A or 2 <= int(ip) < 2 ** 32:
+                # NAT64 (64:ff9b::/96) and IPv4-compatible (::/96, not :: or ::1): the low
+                # 32 bits are an IPv4 address. The raw address of these ranges is marked
+                # reserved by Python, so only the IPv4 inside is checked.
                 to_check = [ipaddress.IPv4Address(int(ip) & 0xFFFFFFFF)]
-            else:
-                to_check = [ip]
-        else:
-            to_check = [ip]
         # Allow only global addresses, and also refuse every special class by name:
         # on Python 3.9 IPv4 multicast reports is_global true.
         for a in to_check:

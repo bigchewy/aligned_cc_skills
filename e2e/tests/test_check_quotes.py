@@ -280,7 +280,7 @@ def test_metadata_address_refused_without_connecting(tmp_path, monkeypatch):
 
 
 @pytest.mark.parametrize("addr", ["100.64.0.1", "::ffff:127.0.0.1", "2002:0a00:0001::1",
-                                  "224.0.0.1", "64:ff9b::7f00:1", "::a00:1", "ff02::1", "::1",
+                                  "224.0.0.1", "64:ff9b::7f00:1", "64:ff9b:1::5db8:d822", "::a00:1", "ff02::1", "::1",
                                   "2001:0:4136:e378:8000:63bf:3fff:fdd2"])
 def test_non_global_addresses_are_refused(tmp_path, monkeypatch, addr):
     import http.client
