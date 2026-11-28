@@ -32,7 +32,7 @@ From `hooks/hooks.json`, SubagentStop fires for a subagent and for a Workflow ag
 
 Yes, in both frontmatter and `hooks.json`. The command `python3 "${CLAUDE_PLUGIN_ROOT}/log.py" post` ran, and the env var `CLAUDE_PLUGIN_ROOT` was also set in the hook's environment, pointing at the `--plugin-dir` folder.
 
-One difference: `CLAUDE_PLUGIN_DATA` was set for `hooks.json` hooks (`~/.claude/plugins/data/<name>-inline` for a `--plugin-dir` plugin) and was not set for frontmatter hooks. The spec's state-dir fallback (`~/.cache/aligned/check-gate`) is needed for the frontmatter case, but not under `hooks.json`.
+One difference: `CLAUDE_PLUGIN_DATA` was set for `hooks.json` hooks (`~/.claude/plugins/data/<name>-inline` for a `--plugin-dir` plugin) and was not set for frontmatter hooks. It is also not set for the model's Bash tool. So the gate does not use it: the state dir is `ALIGNED_CHECK_STATE_DIR` when set, else `~/.cache/aligned/check-gate`, for the hook and the check scripts alike.
 
 ## 4. Is a Stop hook's `systemMessage` shown to the user?
 
@@ -64,7 +64,7 @@ The fallback runs a Python start on every Write, Edit and stop in every session 
 
 ## Task 7 real runs
 
-Run on 2026-11-27 with `claude -p --model haiku --plugin-dir <this worktree> --permission-mode bypassPermissions --output-format stream-json --verbose`, `CLAUDE_PID` unset, with the real `hooks/hooks.json`. No `hooks` field was needed in `.claude-plugin/plugin.json`: `hooks/hooks.json` loaded on its own. The state dir for a `--plugin-dir` plugin was `~/.claude/plugins/data/aligned-inline/check-gate/<session_id>/` (`CLAUDE_PLUGIN_DATA` plus `check-gate`).
+Run on 2026-11-27 with `claude -p --model haiku --plugin-dir <this worktree> --permission-mode bypassPermissions --output-format stream-json --verbose`, `CLAUDE_PID` unset, with the real `hooks/hooks.json`. No `hooks` field was needed in `.claude-plugin/plugin.json`: `hooks/hooks.json` loaded on its own. The state dir at that time was `~/.claude/plugins/data/aligned-inline/check-gate/<session_id>/` (`CLAUDE_PLUGIN_DATA` plus `check-gate`). It is now `~/.cache/aligned/check-gate/<session_id>/` (see the Task 13 section).
 
 - a. Typed `/aligned:add-framework` (told to stop after loading the skill): `started-add-framework` appeared in the session's folder. The UserPromptExpansion hook matched the real payload, so `check_gate.py` needed no change.
 - b. A prompt asking for the Skill tool to load `aligned:add-framework`: `started-add-framework` appeared. The PostToolUse `Skill` hook matched the real payload, so no change here either.

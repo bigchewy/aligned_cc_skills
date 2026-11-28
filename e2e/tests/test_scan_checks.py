@@ -44,7 +44,7 @@ def root(tmp_path):
 
 
 def scan(root, tmp_path):
-    env = dict(os.environ, CLAUDE_PLUGIN_DATA=str(tmp_path / "plugin-data"))
+    env = dict(os.environ, ALIGNED_CHECK_STATE_DIR=str(tmp_path / "plugin-data" / "check-gate"))
     result = subprocess.run(
         [sys.executable, str(SCRIPT), "--root", str(root)],
         capture_output=True, text=True, env=env,

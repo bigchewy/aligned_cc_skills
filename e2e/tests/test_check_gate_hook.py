@@ -7,7 +7,7 @@ targets, runs the checks in-process and blocks the stop while any target fails. 
 sessions get no output and no files.
 
 Every test runs the hook as a subprocess with the spike's real payloads (fixtures/check_gate),
-with the session id and paths swapped, and CLAUDE_PLUGIN_DATA pointed at a temp folder.
+with the session id and paths swapped, and ALIGNED_CHECK_STATE_DIR pointed at a temp folder.
 """
 
 import json
@@ -51,8 +51,10 @@ def fixture(name):
 
 def base_env(tmp_path, **extra):
     env = {k: v for k, v in os.environ.items()
-           if k not in ("CLAUDE_PLUGIN_ROOT", "ALIGNED_NO_PYYAML", "CLAUDE_PLUGIN_DATA")}
-    env["CLAUDE_PLUGIN_DATA"] = str(tmp_path / "plugin-data")
+           if k not in ("CLAUDE_PLUGIN_ROOT", "ALIGNED_NO_PYYAML", "CLAUDE_PLUGIN_DATA",
+                        "ALIGNED_CHECK_STATE_DIR")}
+    env["ALIGNED_CHECK_STATE_DIR"] = str(state_for(tmp_path))
+    env["CLAUDE_PLUGIN_DATA"] = str(tmp_path / "hook-plugin-data")  # hooks get it, the Bash tool does not
     env.update(extra)
     return env
 
@@ -364,6 +366,29 @@ def test_framework_write_does_not_count_when_only_find_potential_advisors_starte
 
 
 # --- advisor and brief targets ---------------------------------------------------------
+
+
+def test_quote_check_from_the_bash_tool_satisfies_the_hook(tmp_path, monkeypatch):
+    """The Bash tool has no CLAUDE_PLUGIN_DATA; hooks do. Both must use the same folder."""
+    root = build_advisor(tmp_path)
+    research = root / "docs" / "advisors" / "new_advisors" / f"v_{ID}.md"
+    start(tmp_path, "add-advisor")
+    record(tmp_path, research)
+    research.write_text(research.read_text(encoding="utf-8") + "\nOne more line.\n", encoding="utf-8")
+    assert blocked(stop(tmp_path))
+    monkeypatch.delenv("CLAUDE_PLUGIN_DATA", raising=False)
+    monkeypatch.setenv("ALIGNED_CHECK_STATE_DIR", str(state_for(tmp_path)))
+    check_quotes.check_file(research, fetch=fetch_for(QUOTES))  # default state dir, as the CLI does
+    assert not blocked(stop(tmp_path, CLAUDE_PLUGIN_DATA=str(tmp_path / "somewhere-else")))
+
+
+def test_state_dir_is_the_same_with_and_without_plugin_data(tmp_path, monkeypatch):
+    import state_dir as state_dir_mod
+    monkeypatch.setenv("ALIGNED_CHECK_STATE_DIR", str(tmp_path / "shared"))
+    monkeypatch.delenv("CLAUDE_PLUGIN_DATA", raising=False)
+    without = state_dir_mod.state_dir()
+    monkeypatch.setenv("CLAUDE_PLUGIN_DATA", str(tmp_path / "hook-data"))
+    assert state_dir_mod.state_dir() == without == tmp_path / "shared"
 
 
 def test_stale_quote_result_blocks(tmp_path):

@@ -22,6 +22,10 @@ find-potential-advisors workflow runs in the background, briefs are not checked 
 gate itself breaks in a session that owes a check, it blocks once with CHECK NOT VERIFIED
 (counting toward the same cap) and allows the next stop. It always exits 0.
 
+The state dir comes from state_dir(): ALIGNED_CHECK_STATE_DIR if set, else
+~/.cache/aligned/check-gate. It does not use CLAUDE_PLUGIN_DATA, which hooks get and the
+model's Bash tool does not, so the hook and the check scripts share one folder.
+
 Standard library only, plus the plugin's skills/_shared modules. Python 3.9 or later.
 """
 from __future__ import annotations

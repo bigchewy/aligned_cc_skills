@@ -235,8 +235,8 @@ def test_two_hosts_failing_dns_is_exit_2_with_problems_line(tmp_path, capsys):
 
 def _cli_main_code(f, tmp_path, fetch):
     import os
-    old = os.environ.get("CLAUDE_PLUGIN_DATA")
-    os.environ["CLAUDE_PLUGIN_DATA"] = str(tmp_path / "pd")
+    old = os.environ.get("ALIGNED_CHECK_STATE_DIR")
+    os.environ["ALIGNED_CHECK_STATE_DIR"] = str(tmp_path / "pd")
     orig = check_quotes.fetch_url
     check_quotes.fetch_url = fetch  # main() looks fetch_url up at call time
     try:
@@ -244,9 +244,9 @@ def _cli_main_code(f, tmp_path, fetch):
     finally:
         check_quotes.fetch_url = orig
         if old is None:
-            del os.environ["CLAUDE_PLUGIN_DATA"]
+            del os.environ["ALIGNED_CHECK_STATE_DIR"]
         else:
-            os.environ["CLAUDE_PLUGIN_DATA"] = old
+            os.environ["ALIGNED_CHECK_STATE_DIR"] = old
 
 
 def test_usage_error_ends_with_problems_line(capsys):
@@ -387,19 +387,25 @@ def test_load_marks_ignores_missing_file(tmp_path):
     assert load_marks(tmp_path / "none.quote-marks.md") == set()
 
 
-def test_state_dir_uses_plugin_data_env(monkeypatch, tmp_path):
-    monkeypatch.setenv("CLAUDE_PLUGIN_DATA", str(tmp_path))
-    assert state_dir_mod.state_dir() == tmp_path / "check-gate"
-    monkeypatch.setenv("CLAUDE_PLUGIN_DATA", "")
+def test_state_dir_uses_override_env(monkeypatch, tmp_path):
+    monkeypatch.setenv("ALIGNED_CHECK_STATE_DIR", str(tmp_path))
+    assert state_dir_mod.state_dir() == tmp_path
+    monkeypatch.setenv("ALIGNED_CHECK_STATE_DIR", "")
     assert state_dir_mod.state_dir() == Path.home() / ".cache" / "aligned" / "check-gate"
-    monkeypatch.delenv("CLAUDE_PLUGIN_DATA")
+    monkeypatch.delenv("ALIGNED_CHECK_STATE_DIR")
+    assert state_dir_mod.state_dir() == Path.home() / ".cache" / "aligned" / "check-gate"
+
+
+def test_state_dir_ignores_plugin_data_env(monkeypatch, tmp_path):
+    monkeypatch.delenv("ALIGNED_CHECK_STATE_DIR", raising=False)
+    monkeypatch.setenv("CLAUDE_PLUGIN_DATA", str(tmp_path))
     assert state_dir_mod.state_dir() == Path.home() / ".cache" / "aligned" / "check-gate"
 
 
 def _cli(tmp_path, f):
     import os
 
-    env = dict(os.environ, CLAUDE_PLUGIN_DATA=str(tmp_path / "plugin-data"))
+    env = dict(os.environ, ALIGNED_CHECK_STATE_DIR=str(tmp_path / "plugin-data"))
     return subprocess.run(
         # Same entry point as the CLI, with the test-only flag set so 127.0.0.1 is allowed.
         [sys.executable, "-c",

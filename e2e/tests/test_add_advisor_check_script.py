@@ -177,7 +177,7 @@ def state_for(tmp_path):
 @pytest.fixture(autouse=True)
 def state_env(tmp_path, monkeypatch):
     """Point the saved quote results at a folder inside tmp_path."""
-    monkeypatch.setenv("CLAUDE_PLUGIN_DATA", str(tmp_path / "plugin-data"))
+    monkeypatch.setenv("ALIGNED_CHECK_STATE_DIR", str(tmp_path / "plugin-data" / "check-gate"))
     return tmp_path
 
 
@@ -193,7 +193,7 @@ def problems_for(root, **kw):
 
 def run_cli(root, *extra, env=None):
     import os
-    full = {**os.environ, "CLAUDE_PLUGIN_DATA": str(root.parent / "plugin-data"), **(env or {})}
+    full = {**os.environ, "ALIGNED_CHECK_STATE_DIR": str(root.parent / "plugin-data" / "check-gate"), **(env or {})}
     return subprocess.run(
         [sys.executable, str(SCRIPT), ID, "--root", str(root), *extra],
         capture_output=True, text=True, env=full)

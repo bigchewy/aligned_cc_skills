@@ -52,7 +52,8 @@ def test_events_and_matchers():
 
 
 def test_record_and_stop_exit_fast_without_marker(tmp_path):
-    env = dict(os.environ, CLAUDE_PLUGIN_ROOT=str(REPO), CLAUDE_PLUGIN_DATA=str(tmp_path / "data"))
+    env = dict(os.environ, CLAUDE_PLUGIN_ROOT=str(REPO), CLAUDE_PLUGIN_DATA=str(tmp_path / "data"),
+               ALIGNED_CHECK_STATE_DIR=str(tmp_path / "data" / "check-gate"))
     cases = {
         "record": FIXTURES / "post_write.json",
         "stop": FIXTURES / "stop.json",
