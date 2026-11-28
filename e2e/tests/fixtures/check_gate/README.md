@@ -61,3 +61,13 @@ The fallback runs a Python start on every Write, Edit and stop in every session 
 - Whether `systemMessage` shows in an interactive session.
 - Whether a Stop block from `hooks.json` inside a subagent (SubagentStop block) is honored. Only logging was tested.
 - Other Claude Code versions. Hook behavior for skills may change; the test file should detect this.
+
+## Task 7 real runs
+
+Run on 2026-11-27 with `claude -p --model haiku --plugin-dir <this worktree> --permission-mode bypassPermissions --output-format stream-json --verbose`, `CLAUDE_PID` unset, with the real `hooks/hooks.json`. No `hooks` field was needed in `.claude-plugin/plugin.json`: `hooks/hooks.json` loaded on its own. The state dir for a `--plugin-dir` plugin was `~/.claude/plugins/data/aligned-inline/check-gate/<session_id>/` (`CLAUDE_PLUGIN_DATA` plus `check-gate`).
+
+- a. Typed `/aligned:add-framework` (told to stop after loading the skill): `started-add-framework` appeared in the session's folder. The UserPromptExpansion hook matched the real payload, so `check_gate.py` needed no change.
+- b. A prompt asking for the Skill tool to load `aligned:add-framework`: `started-add-framework` appeared. The PostToolUse `Skill` hook matched the real payload, so no change here either.
+- c. In a scratch project, load the skill, then Write only `frameworks/demo/prompt.md` (`# Demo`) and end the turn: `record` logged the write to `main.jsonl`, and the Stop hook blocked three times in a row. Each block's reason started "The check gate found problems in what add-framework made, so this turn can't end yet." and the model's replies showed it reading the five problems. The fourth stop was allowed with the `systemMessage` "CHECK NOT PASSED: add-framework. The check gate blocked 3 times in a row and now lets the turn end.", which matches the cap of 3. The model's final reply started "CHECK NOT PASSED: add-framework".
+
+Because both start paths matched, no new fixture or hook change came out of these runs. The scratch session folders were deleted afterward.
