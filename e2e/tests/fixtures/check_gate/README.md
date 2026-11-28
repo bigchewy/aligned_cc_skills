@@ -53,7 +53,15 @@ Frontmatter hooks: no (see 1). `hooks.json` hooks: yes. The `Workflow` tool is r
 
 ## Cost of the fallback
 
-The fallback runs a Python start on every Write, Edit and stop in every session where the plugin is enabled. 100 runs of a script that reads stdin, checks for a missing marker file and exits, under the system `python3` (3.9.6), on a Mac: median 27.5 ms, 90th percentile 33.0 ms, min 22.8 ms, max 37.0 ms (the numbers include the harness's own process start). A node or shell hook was not measured.
+The fallback runs a hook on every Skill call, prompt expansion, Write, Edit and stop in every session where the plugin is enabled.
+
+The first version ran `python3` for each one. 100 runs of a script that reads stdin, checks for a missing marker file and exits, under the system `python3` (3.9.6), on a Mac: median 27.5 ms, 90th percentile 33.0 ms, min 22.8 ms, max 37.0 ms (the numbers include the harness's own process start).
+
+Every hook now runs `sh hooks/check_gate.sh <start|record|stop>`. For `record` and `stop`, the script pulls `session_id` out of the input with grep and sed and exits when that session has no `started-*` marker, so Python never starts. For `start`, Python starts only when the input names add-framework, add-advisor or find-potential-advisors. 100 runs of `record` with no marker, on the same Mac: median 5.3 ms, 90th percentile 5.8 ms, min 5.0 ms, max 6.5 ms.
+
+## Python
+
+The check gate needs Python 3.9 or newer, as `python3` or `python`. `check_gate.sh` looks for one only in a session that started a gated skill, and checks that it really runs, so a Windows Store stub or a missing interpreter counts as none. On a Mac without the Command Line Tools, running `/usr/bin/python3` can open an install dialog; this now happens only in a session that started a gated skill, never in other sessions. Without a working Python, `start` prints a `systemMessage` that the gate can't run on this machine, `record` does nothing, and the first `stop` blocks once with CHECK NOT VERIFIED and writes a `no-python` file in the session folder. Every later stop in that session is allowed.
 
 ## Not tested
 

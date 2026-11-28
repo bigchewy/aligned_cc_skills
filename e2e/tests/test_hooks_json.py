@@ -1,4 +1,5 @@
-"""hooks/hooks.json wires hooks/check_gate.py to the events the check gate needs."""
+"""hooks/hooks.json wires hooks/check_gate.sh (which hands off to check_gate.py) to the events
+the check gate needs."""
 
 import json
 import os
@@ -10,7 +11,7 @@ from pathlib import Path
 REPO = Path(__file__).resolve().parents[2]
 HOOKS_JSON = REPO / "hooks" / "hooks.json"
 FIXTURES = Path(__file__).parent / "fixtures" / "check_gate"
-PREFIX = 'python3 "${CLAUDE_PLUGIN_ROOT}/hooks/check_gate.py" '
+PREFIX = 'sh "${CLAUDE_PLUGIN_ROOT}/hooks/check_gate.sh" '
 
 
 def entries():
@@ -36,7 +37,13 @@ def test_every_command_uses_plugin_root_and_points_at_a_real_file():
     for _, _, command, _ in found:
         assert command.startswith(PREFIX), command
         assert re.fullmatch(r"(start|record|stop)", command[len(PREFIX):]), command
+        assert (REPO / "hooks" / "check_gate.sh").is_file()
         assert (REPO / "hooks" / "check_gate.py").is_file()
+
+
+def test_no_command_runs_python_directly():
+    for _, _, command, _ in entries():
+        assert "python" not in command, command
 
 
 def test_events_and_matchers():
