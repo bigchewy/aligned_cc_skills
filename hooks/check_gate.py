@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """The check gate: runs the skills' checks at each stop, and blocks the stop while one fails.
 
-Usage (from hooks/hooks.json, with the hook's JSON on stdin):
+Usage (from hooks/check_gate.sh, with the hook's JSON on stdin):
 
   python3 check_gate.py start    PostToolUse on Skill, and UserPromptExpansion
   python3 check_gate.py record   PostToolUse on Write|Edit
@@ -16,11 +16,20 @@ output: the session owes nothing.
 reads every agent's log, groups the written paths into targets (framework folders, advisors,
 find-potential-advisors briefs), runs check_framework, check_advisor (offline) and the saved
 quote check result in-process, and prints {"decision": "block", "reason": ...} while any
-target fails. It allows after 3 blocks in a row within one prompt, and when the last
-assistant message has a line starting "Still running <skill>:" for a started skill. While a
+target fails. It allows after 3 blocks in a row within one prompt, and saves the targets
+still failing with a hash of their files: later stops skip them until their files change.
+When the last assistant message has a line starting "Still running <skill>:" for a started
+skill, it allows the stop, with a systemMessage naming any target that still fails. A marks
+file (*.quote-marks.md) the main session wrote is a problem for its advisor or brief. While a
 find-potential-advisors workflow runs in the background, briefs are not checked yet. When the
 gate itself breaks in a session that owes a check, it blocks once with CHECK NOT VERIFIED
 (counting toward the same cap) and allows the next stop. It always exits 0.
+
+`start` also removes session folders whose newest file is more than 30 days old, and saved
+quote results more than 30 days old.
+
+hooks/hooks.json runs this file through hooks/check_gate.sh, which exits before Python starts
+in a session with no start marker, and reports a missing Python 3.9 in one that has one.
 
 The state dir comes from state_dir(): ALIGNED_CHECK_STATE_DIR if set, else
 ~/.cache/aligned/check-gate. It does not use CLAUDE_PLUGIN_DATA, which hooks get and the
@@ -34,8 +43,11 @@ import json
 import os
 import posixpath
 import re
+import hashlib
 import shlex
+import shutil
 import sys
+import time
 from pathlib import Path
 from typing import Dict, List, Optional, Tuple
 
@@ -54,7 +66,14 @@ RESEARCH_NAME = re.compile(r"^v_(.+)\.md$")
 MARKS_NAME = re.compile(r"^v_(.+)\.quote-marks\.md$")
 BRIEF_NAME = re.compile(r"^.*-find-advisor-.*-brief\.md$")
 BRIEF_MARKS_SUFFIX = ".quote-marks.md"
+MARKS_SUFFIX = ".quote-marks.md"
 MARKER = "started-"
+FRAMEWORK_FILES = ("prompt.md", "examples.md", "anti-examples.md", "sources.md")
+QUOTE_CHECKS = "quote-checks"
+MAX_AGE_DAYS = 30
+CAPPED = "capped.json"
+MARKS_BY_MAIN = ("the marks file was written by the main session; only the fresh check agent "
+                 "writes it")
 
 
 class GateBroke(Exception):
@@ -163,6 +182,41 @@ def started_by(data: dict) -> set:
     return found
 
 
+def newest_mtime(folder: Path) -> float:
+    """The newest mtime of any file under folder, or the folder's own when it holds none."""
+    newest = None
+    for dirpath, _, files in os.walk(str(folder)):
+        for name in files:
+            mtime = os.lstat(os.path.join(dirpath, name)).st_mtime
+            newest = mtime if newest is None else max(newest, mtime)
+    return newest if newest is not None else os.lstat(str(folder)).st_mtime
+
+
+def clean_old_state(root: Path, keep: str) -> None:
+    """Remove session folders whose newest file is older than MAX_AGE_DAYS, and saved quote
+    results older than that. Each removal fails on its own, quietly."""
+    cutoff = time.time() - MAX_AGE_DAYS * 24 * 3600
+    try:
+        children = list(root.iterdir())
+    except OSError:
+        return
+    for child in children:
+        try:
+            if child.is_symlink() or not child.is_dir() or child.name == keep:
+                continue
+            if child.name == QUOTE_CHECKS:
+                for f in child.iterdir():
+                    try:
+                        if f.is_file() and f.lstat().st_mtime < cutoff:
+                            f.unlink()
+                    except OSError:
+                        pass
+            elif newest_mtime(child) < cutoff:
+                shutil.rmtree(str(child))
+        except Exception:  # noqa: BLE001  (cleanup must never break start)
+            pass
+
+
 def cmd_start(raw: str) -> None:
     data, _ = parse(raw)
     if data is None:
@@ -175,6 +229,10 @@ def cmd_start(raw: str) -> None:
     sdir.mkdir(parents=True, exist_ok=True)
     for skill in skills:  # one file per skill, so parallel starts can't drop one
         (sdir / f"{MARKER}{skill}").touch(exist_ok=True)
+    try:
+        clean_old_state(state_dir(), keep=sid)
+    except Exception:  # noqa: BLE001
+        pass
 
 
 # --- record -----------------------------------------------------------------------
@@ -230,10 +288,52 @@ class Target:
         self.owner = owner
         self.where = where
         self.safe = kind == "brief" or bool(SAFE_NAME.match(name))
+        self.extra: List[str] = []  # problems the hook finds itself, before the check runs
 
     @property
     def label(self) -> str:
         return f"{self.kind} {self.name}" if self.safe else f"{self.kind} {self.name!r}"
+
+    @property
+    def key(self) -> str:
+        where = {k: str(v) for k, v in sorted(self.where.items())}
+        return json.dumps([self.kind, self.name, where])
+
+    def files(self) -> List[Path]:
+        """The files whose bytes decide this target's check result."""
+        w = self.where
+        if self.kind == "framework":
+            folder = w["folder"]
+            found = sorted(p for p in folder.rglob("*") if p.is_file()) if folder.is_dir() else []
+            return found + [folder.parent / "registry.yaml"]
+        if self.kind == "advisor":
+            research = w["root"] / "docs" / "advisors" / "new_advisors" / f"v_{self.name}.md"
+            return [research, research.with_name(f"v_{self.name}{MARKS_SUFFIX}"),
+                    w["prompt_dir"] / f"{self.name}.md", w["root"] / "advisors" / "registry.yaml"]
+        path = w["path"]
+        return [path, path.with_name(path.stem + MARKS_SUFFIX)]
+
+    def quoted_file(self) -> Optional[Path]:
+        if self.kind == "advisor":
+            return self.where["root"] / "docs" / "advisors" / "new_advisors" / f"v_{self.name}.md"
+        return self.where["path"] if self.kind == "brief" else None
+
+
+def target_hash(target: Target) -> Optional[str]:
+    """A hash of the target's files and its saved quote result, or None when one can't be read."""
+    h = hashlib.sha256()
+    try:
+        for path in target.files():
+            h.update(str(path).encode("utf-8") + b"\0")
+            h.update(path.read_bytes() if path.is_file() else b"\0missing\0")
+        quoted = target.quoted_file()
+        if quoted is not None and quoted.is_file():
+            import check_quotes
+            result = check_quotes.result_path(quoted, state_dir())
+            h.update(result.read_bytes() if result.is_file() else b"\0no result\0")
+    except Exception:  # noqa: BLE001  (unreadable: treat as changed)
+        return None
+    return h.hexdigest()
 
 
 def strip_dot_slash(path: str) -> str:
@@ -277,14 +377,19 @@ class Grouper:
         found = []
         parts = p.parts
         if "add-framework" in self.started or "add-advisor" in self.started:
+            owner = "add-framework" if "add-framework" in self.started else "add-advisor"
             for i in range(len(parts) - 3, -1, -1):
                 if parts[i] == "frameworks":
                     frameworks, fid = Path(*parts[:i + 1]), parts[i + 1]
                     if self.is_framework(frameworks, fid):
-                        owner = "add-framework" if "add-framework" in self.started else "add-advisor"
                         found.append((("framework", frameworks / fid),
                                       Target("framework", fid, owner, folder=frameworks / fid)))
                     break
+            # App-specific layouts (src/lib/frameworks/prompts/<id>/): a framework file names
+            # its folder as a framework, wherever it sits.
+            if p.name in FRAMEWORK_FILES and SAFE_NAME.match(p.parent.name):
+                found.append((("framework", p.parent),
+                              Target("framework", p.parent.name, owner, folder=p.parent)))
         if "add-advisor" in self.started and p.suffix == ".md":
             # v_<id>.quote-marks.md is the marks file of v_<id>.md: a marks edit re-checks <id>.
             m = MARKS_NAME.match(p.name) or RESEARCH_NAME.match(p.name)
@@ -309,7 +414,8 @@ class Grouper:
         return found
 
 
-def read_logs(sdir: Path) -> List[str]:
+def read_logs(sdir: Path) -> List[Tuple[str, str]]:
+    """Return (agent, path) for every recorded write. The agent is the log's name: main or an id."""
     paths = []
     for log in sorted(sdir.glob("*.jsonl")):
         try:
@@ -326,16 +432,22 @@ def read_logs(sdir: Path) -> List[str]:
                 raise GateBroke(f"line {number} of the write log {log} is not a write record")
             if not isinstance(path, str):
                 raise GateBroke(f"line {number} of the write log {log} has no path")
-            paths.append(path)
+            paths.append((log.stem, path))
     return paths
 
 
-def group(paths: List[str], started: set, skip_briefs: bool = False) -> List[Target]:
+def group(writes: List[Tuple[str, str]], started: set, skip_briefs: bool = False) -> List[Target]:
     grouper = Grouper(started, skip_briefs)
     seen: Dict[tuple, Target] = {}
-    for path in paths:
-        for key, target in grouper.targets_for(Path(path)):
-            seen.setdefault(key, target)
+    for agent, path in writes:
+        p = Path(path)
+        for key, target in grouper.targets_for(p):
+            target = seen.setdefault(key, target)
+            # Only the fresh check agent writes a marks file (add-advisor Step 10, the
+            # find-potential-advisors Check agent), never the session that wrote the quotes.
+            if agent == "main" and p.name.endswith(MARKS_SUFFIX) \
+                    and target.kind in ("advisor", "brief") and MARKS_BY_MAIN not in target.extra:
+                target.extra.append(MARKS_BY_MAIN)
     order = {"framework": 0, "advisor": 1, "brief": 2}
     return sorted(seen.values(), key=lambda t: (order[t.kind], t.name, str(t.where)))
 
@@ -454,6 +566,7 @@ def block(sdir: Path, blocks: Blocks, failing) -> dict:
     clear(sdir / "broke")
     if count > CAP:
         blocks.reset()
+        save_capped(sdir, [t for t, _, _, _ in failing])
         return {"systemMessage": (
             f"CHECK NOT PASSED: {skills}. The check gate blocked {CAP} times in a row and now lets "
             f"the turn end. Still failing: {labels}.")}
@@ -471,11 +584,38 @@ def block(sdir: Path, blocks: Blocks, failing) -> dict:
             body.append(f"Rerun: {rerun}")
         parts.append("\n".join(body))
     parts.append(
-        f"This is block {count} of {CAP}. If you are waiting for the user, add a line that starts "
-        f"\"Still running <skill>: \" and says what you are waiting for. If you can't fix "
-        f"everything, the gate lets the turn end after block {CAP}: then start your reply with "
-        f"\"CHECK NOT PASSED: {skills}\", paste what the check printed, and list what is unfinished.")
+        f"This is block {count} of {CAP}. If you can't fix everything, the gate lets the turn end "
+        f"after block {CAP}: then start your reply with \"CHECK NOT PASSED: {skills}\", paste what "
+        f"the check printed, and list what is unfinished.")
     return {"decision": "block", "reason": "\n\n".join(parts)}
+
+
+def load_capped(sdir: Path) -> Dict[str, str]:
+    """Targets the cap let through, with the hash of their files at that time."""
+    try:
+        stored = json.loads((sdir / CAPPED).read_text(encoding="utf-8"))
+    except (OSError, ValueError):
+        return {}
+    if not isinstance(stored, dict):
+        return {}
+    return {k: v for k, v in stored.items() if isinstance(k, str) and isinstance(v, str)}
+
+
+def save_capped(sdir: Path, targets: List[Target], drop: Tuple[str, ...] = ()) -> None:
+    capped = load_capped(sdir)
+    for key in drop:
+        capped.pop(key, None)
+    for target in targets:
+        digest = target_hash(target)
+        if digest is not None:
+            capped[target.key] = digest
+    try:
+        if capped:
+            write_json(sdir / CAPPED, capped)
+        else:
+            clear(sdir / CAPPED)
+    except OSError:
+        pass  # the next turn checks these targets again: costs blocks, loses nothing
 
 
 def broke(sdir: Path, blocks: Blocks, error: Exception) -> dict:
@@ -497,11 +637,38 @@ def broke(sdir: Path, blocks: Blocks, error: Exception) -> dict:
         f"should run by hand. The next stop is allowed. This is block {count} of {CAP}.")}
 
 
+def check_all(sdir: Path, targets: List[Target]):
+    """Run each target's check, skipping a target the cap let through while its files are
+    unchanged. Return (results, skipped)."""
+    capped = load_capped(sdir)
+    results, skipped, rechecked = [], [], []
+    for target in targets:
+        if target.key in capped:
+            if capped[target.key] == target_hash(target):
+                skipped.append(target)
+                continue
+            rechecked.append(target.key)
+        lines, problems, rerun = run_check(target)
+        results.append((target, lines, target.extra + problems, rerun))
+    if rechecked:
+        save_capped(sdir, [], drop=tuple(rechecked))
+    return results, skipped
+
+
 def decide(data: dict, sdir: Path, started: set, blocks: Blocks) -> Optional[dict]:
-    if paused(data.get("last_assistant_message"), started):
-        return allow(sdir, blocks)
     # A running find-potential-advisors workflow is still writing the brief: check it later.
     skip_briefs = "find-potential-advisors" in started and workflow_running(data)
+    if paused(data.get("last_assistant_message"), started):
+        # The session waits for the user: let it stop, but say what still fails.
+        try:
+            results, _ = check_all(sdir, group(read_logs(sdir), started, skip_briefs))
+        except Exception as exc:  # noqa: BLE001
+            return allow(sdir, blocks, f"Paused; the checks could not run: {exc}.")
+        failing = [r for r in results if r[2]]
+        if failing:
+            labels = ", ".join(t.label for t, _, _, _ in failing)
+            return allow(sdir, blocks, f"Paused with failing checks: {labels}.")
+        return allow(sdir, blocks)
     errors = sdir / "record-error.txt"
     if errors.exists():
         try:
@@ -513,15 +680,17 @@ def decide(data: dict, sdir: Path, started: set, blocks: Blocks) -> Optional[dic
     targets = group(read_logs(sdir), started, skip_briefs)
     if not targets:
         return allow(sdir, blocks)
-    results = []
-    for target in targets:
-        lines, problems, rerun = run_check(target)
-        results.append((target, lines, problems, rerun))
+    results, skipped = check_all(sdir, targets)
     failing = [r for r in results if r[2]]
     if failing:
         return block(sdir, blocks, failing)
-    labels = ", ".join(t.label for t in targets)
-    return allow(sdir, blocks, f"Checked: {labels}. Problems: none.")
+    notes = []
+    if results:
+        notes.append(f"Checked: {', '.join(t.label for t, _, _, _ in results)}. Problems: none.")
+    if skipped:
+        notes.append("Not checked again, unchanged since the gate let a turn end with "
+                     f"CHECK NOT PASSED: {', '.join(t.label for t in skipped)}.")
+    return allow(sdir, blocks, " ".join(notes))
 
 
 def cmd_stop(raw: str) -> Optional[dict]:

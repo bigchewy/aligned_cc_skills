@@ -436,3 +436,40 @@ def test_cli_exit_0_when_clean(tmp_path, site):
     out = _cli(tmp_path, f)
     assert out.returncode == 0
     assert out.stdout.splitlines()[-1] == "Problems: none"
+
+
+SCRIPT = SHARED / "check_quotes.py"
+
+
+def _real_cli(tmp_path, f, state):
+    import os
+
+    env = dict(os.environ, ALIGNED_CHECK_STATE_DIR=str(state))
+    return subprocess.run([sys.executable, str(SCRIPT), str(f)],
+                          capture_output=True, text=True, env=env, timeout=60)
+
+
+@pytest.mark.parametrize("url", ["https://example.com:99999/p", "http://[::1/p"])
+def test_bad_url_is_a_miss_with_reason_bad_url(tmp_path, url):
+    f = write(tmp_path, '- "alpha beta" — %s\n' % url)
+    out = _real_cli(tmp_path, f, tmp_path / "state")
+    assert "Traceback" not in out.stderr, out.stderr
+    assert out.returncode == 1
+    lines = out.stdout.splitlines()
+    assert "Missed: 1" in lines
+    assert any("(bad URL)" in line for line in lines)
+    assert "Problems: 1" in lines
+    r = check_file(f, state_dir=tmp_path / "state2")
+    assert [m.reason for m in r.missed] == ["bad URL"]
+
+
+def test_result_that_cannot_be_saved_is_a_problem_and_exit_2(tmp_path):
+    f = write(tmp_path, '- "a quote with no url"\n')
+    state = tmp_path / "not-a-folder"
+    state.write_text("x", encoding="utf-8")  # mkdir under a file fails, even for root
+    out = _real_cli(tmp_path, f, state)
+    assert "Traceback" not in out.stderr, out.stderr
+    assert out.returncode == 2
+    lines = out.stdout.splitlines()
+    assert lines[-2] == "Problems: 1"
+    assert lines[-1].startswith("  - the result could not be saved to %s: " % result_path(f, state))

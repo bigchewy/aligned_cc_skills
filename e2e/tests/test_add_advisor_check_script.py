@@ -353,6 +353,24 @@ def test_no_quote_result_for_current_content_fails_offline(tmp_path):
     assert mentions(problems_for(root), "quote check")
 
 
+def test_run_line_is_shell_quoted_when_the_plugin_root_has_a_space(tmp_path):
+    import shlex
+    import shutil
+    plugin = tmp_path / "installed plugin"
+    for sub in ("_shared", "add-advisor", "add-framework"):
+        shutil.copytree(REPO / "skills" / sub, plugin / "skills" / sub,
+                        ignore=shutil.ignore_patterns("__pycache__"))
+    root = build_advisor(tmp_path, save_result=False)
+    import os
+    env = {**os.environ, "ALIGNED_CHECK_STATE_DIR": str(state_for(tmp_path))}
+    out = subprocess.run(
+        [sys.executable, str(plugin / "skills" / "add-advisor" / "check_advisor.py"), ID,
+         "--root", str(root), "--offline"], capture_output=True, text=True, env=env)
+    script = plugin / "skills" / "_shared" / "check_quotes.py"
+    expected = f"Run: python3 {shlex.quote(str(script.resolve()))} docs/advisors/new_advisors/v_{ID}.md"
+    assert expected in out.stdout, out.stdout + out.stderr
+
+
 def test_edit_after_the_quote_check_fails_offline(tmp_path):
     root = build_advisor(tmp_path)
     path = root / "docs" / "advisors" / "new_advisors" / f"v_{ID}.md"

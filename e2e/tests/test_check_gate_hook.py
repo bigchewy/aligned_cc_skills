@@ -201,6 +201,71 @@ def test_parallel_starts_keep_every_skill(tmp_path):
         assert started_skills(tmp_path) == {"add-framework", "add-advisor"}
 
 
+DAY = 24 * 3600
+
+
+def aged(path, days):
+    t = time.time() - days * DAY
+    os.utime(path, (t, t))
+
+
+def old_session(root, name, days, files=("started-add-framework", "main.jsonl")):
+    folder = root / name
+    folder.mkdir(parents=True)
+    for f in files:
+        (folder / f).write_text("x\n", encoding="utf-8")
+        aged(folder / f, days)
+    aged(folder, days)
+    return folder
+
+
+def test_start_removes_session_folders_older_than_30_days(tmp_path):
+    root = gate_dir(tmp_path)
+    old = old_session(root, "old-sess", 31)
+    recent = old_session(root, "recent-sess", 29)
+    mixed = old_session(root, "mixed-sess", 40)
+    (mixed / "main.jsonl").write_text("new\n", encoding="utf-8")  # one new file keeps it
+    checks = root / "quote-checks"
+    checks.mkdir()
+    (checks / "old.json").write_text("{}", encoding="utf-8")
+    aged(checks / "old.json", 31)
+    (checks / "new.json").write_text("{}", encoding="utf-8")
+    aged(checks, 60)
+    start(tmp_path)
+    assert not old.exists()
+    assert recent.exists() and mixed.exists()
+    assert sorted(p.name for p in checks.iterdir()) == ["new.json"]
+    assert started_skills(tmp_path) == {"add-framework"}
+
+
+def test_start_cleanup_failure_does_not_break_start(tmp_path):
+    if os.geteuid() == 0:
+        pytest.skip("root can delete any file")
+    root = gate_dir(tmp_path)
+    old = old_session(root, "old-sess", 31)
+    locked = old_session(root, "locked-sess", 31)
+    inner = locked / "inner"
+    inner.mkdir()
+    (inner / "f").write_text("x", encoding="utf-8")
+    aged(inner / "f", 31)
+    aged(inner, 31)
+    aged(locked, 31)
+    inner.chmod(0o500)  # its file can't be removed
+    try:
+        proc = start(tmp_path)
+        assert not proc.stderr.strip()
+        assert started_skills(tmp_path) == {"add-framework"}
+        assert not old.exists()
+    finally:
+        inner.chmod(0o700)
+
+
+def test_start_for_an_ungated_skill_does_not_clean(tmp_path):
+    old = old_session(gate_dir(tmp_path), "old-sess", 31)
+    run_hook(tmp_path, "start", skill_call("aligned:use-framework"))
+    assert old.exists()
+
+
 def test_start_with_bad_stdin_exits_quietly(tmp_path):
     proc = run_hook(tmp_path, "start", "{not json")
     assert proc.returncode == 0 and not proc.stdout.strip()
@@ -325,6 +390,27 @@ def test_folder_named_frameworks_without_a_framework_makes_no_target(tmp_path, r
     assert stop(tmp_path) == {}
 
 
+def test_app_specific_framework_layout_is_a_target(tmp_path):
+    folder = tmp_path / "proj" / "src" / "lib" / "frameworks" / "prompts" / "demo"
+    folder.mkdir(parents=True)
+    (folder / "prompt.md").write_text("# Demo\n", encoding="utf-8")
+    start(tmp_path)
+    record(tmp_path, folder / "prompt.md")
+    out = stop(tmp_path)
+    assert blocked(out)
+    assert "== framework demo ==" in out["reason"]
+    assert "framework prompts" not in out["reason"]
+
+
+def test_app_specific_layout_with_an_unsafe_folder_name_makes_no_target(tmp_path):
+    folder = tmp_path / "proj" / "src" / "Bad Name"
+    folder.mkdir(parents=True)
+    (folder / "prompt.md").write_text("# Demo\n", encoding="utf-8")
+    start(tmp_path)
+    record(tmp_path, folder / "prompt.md")
+    assert stop(tmp_path) == {}
+
+
 def test_framework_in_the_registry_without_a_prompt_is_a_target(tmp_path):
     folder = framework(tmp_path / "proj", "gone")
     (folder / "prompt.md").unlink()
@@ -410,7 +496,7 @@ def test_marks_file_write_rechecks_the_advisor_not_a_bogus_target(tmp_path):
     marks = research.with_name(f"v_{ID}.quote-marks.md")
     marks.write_text('- "Quote number 1 said plainly": read it at 41:10\n', encoding="utf-8")
     start(tmp_path, "add-advisor")
-    record(tmp_path, marks)
+    record(tmp_path, marks, agent="CHECKER")  # only the fresh check agent writes marks
     out = stop(tmp_path)
     assert blocked(out)  # the marks changed the hash, so the saved quote check is stale
     assert f"advisor {ID}:" in out["reason"] or f"advisor {ID} " in out["reason"]
@@ -464,13 +550,43 @@ def test_brief_marks_file_write_rechecks_the_brief_not_a_bogus_target(tmp_path):
     marks = brief.with_name(brief.stem + ".quote-marks.md")
     marks.write_text('- "Quote number 1 said plainly": read it at 41:10\n', encoding="utf-8")
     start(tmp_path, "find-potential-advisors")
-    record(tmp_path, marks)
+    record(tmp_path, marks, agent="CHECKER")
     out = stop(tmp_path)
     assert blocked(out)  # no saved quote result for the brief and its marks yet
     assert f"brief {brief.name}" in out["reason"]
     assert "quote-marks" not in out["reason"]
     check_quotes.check_file(brief, fetch=fetch_for(QUOTES), state_dir=state_for(tmp_path))
     assert not blocked(stop(tmp_path))
+
+
+MARKS_BY_MAIN = "the marks file was written by the main session; only the fresh check agent writes it"
+
+
+def test_marks_file_written_by_the_main_session_is_a_problem_for_the_advisor(tmp_path):
+    root = build_advisor(tmp_path)
+    research = root / "docs" / "advisors" / "new_advisors" / f"v_{ID}.md"
+    marks = research.with_name(f"v_{ID}.quote-marks.md")
+    marks.write_text('- "Quote number 1 said plainly": read it at 41:10\n', encoding="utf-8")
+    check_quotes.check_file(research, fetch=fetch_for(QUOTES), state_dir=state_for(tmp_path))
+    start(tmp_path, "add-advisor")
+    record(tmp_path, marks)
+    out = stop(tmp_path)
+    assert blocked(out)
+    assert f"== advisor {ID} ==" in out["reason"]
+    assert MARKS_BY_MAIN in out["reason"]
+
+
+def test_marks_file_written_by_the_main_session_is_a_problem_for_the_brief(tmp_path):
+    brief = brief_path(tmp_path / "proj")
+    marks = brief.with_name(brief.stem + ".quote-marks.md")
+    marks.write_text('- "Quote number 1 said plainly": read it at 41:10\n', encoding="utf-8")
+    check_quotes.check_file(brief, fetch=fetch_for(QUOTES), state_dir=state_for(tmp_path))
+    start(tmp_path, "find-potential-advisors")
+    record(tmp_path, marks)
+    out = stop(tmp_path)
+    assert blocked(out)
+    assert f"== brief {brief.name} ==" in out["reason"]
+    assert MARKS_BY_MAIN in out["reason"]
 
 
 # --- pauses and background work ----------------------------------------------------------
@@ -482,10 +598,27 @@ def short_session(tmp_path, skill="add-framework"):
     record(tmp_path, short / "examples.md")
 
 
-def test_still_running_line_allows(tmp_path):
-    short_session(tmp_path)
+def test_still_running_line_with_passing_checks_allows_quietly(tmp_path):
+    folder = framework(tmp_path / "proj", "method")
+    start(tmp_path)
+    record(tmp_path, folder / "prompt.md")
     message = "Here is PHASE 1.\n\nStill running add-framework: waiting for your answer."
     assert stop(tmp_path, message) == {}
+
+
+def test_still_running_line_with_failing_checks_allows_and_names_them(tmp_path):
+    short_session(tmp_path)
+    message = "Here is PHASE 1.\n\nStill running add-framework: waiting for your answer."
+    out = stop(tmp_path, message)
+    assert not blocked(out)
+    assert out["systemMessage"] == "Paused with failing checks: framework short."
+
+
+def test_block_reason_does_not_teach_the_pause_line(tmp_path):
+    short_session(tmp_path)
+    out = stop(tmp_path)
+    assert blocked(out)
+    assert "Still running" not in out["reason"]
 
 
 def test_still_running_inside_a_sentence_does_not_count(tmp_path):
@@ -585,7 +718,7 @@ def test_fourth_block_allows_with_check_not_passed(tmp_path):
 def test_block_count_resets_after_allow(tmp_path):
     short_session(tmp_path)
     assert blocked(stop(tmp_path)) and blocked(stop(tmp_path))
-    assert stop(tmp_path, "Still running add-framework: waiting for you.") == {}
+    assert not blocked(stop(tmp_path, "Still running add-framework: waiting for you."))
     outs = [stop(tmp_path) for _ in range(4)]
     assert [blocked(o) for o in outs] == [True, True, True, False]
     assert "block 1 of 3" in outs[0]["reason"]
@@ -599,6 +732,32 @@ def test_block_count_starts_over_with_a_new_prompt(tmp_path):
     data["prompt_id"] = "PROMPT-2"
     out = output(run_hook(tmp_path, "stop", data))
     assert "block 1 of 3" in out["reason"]
+
+
+def stop_with_prompt(tmp_path, prompt_id):
+    data = fixture("stop.json")
+    data["prompt_id"] = prompt_id
+    return output(run_hook(tmp_path, "stop", data))
+
+
+def test_after_the_cap_an_unchanged_target_is_not_blocked_again_next_turn(tmp_path):
+    short_session(tmp_path)
+    outs = [stop_with_prompt(tmp_path, "PROMPT-1") for _ in range(4)]
+    assert [blocked(o) for o in outs] == [True, True, True, False]
+    later = stop_with_prompt(tmp_path, "PROMPT-2")
+    assert not blocked(later)
+    assert "framework short" in later["systemMessage"]
+
+
+def test_after_the_cap_a_changed_target_is_checked_again(tmp_path):
+    short_session(tmp_path)
+    outs = [stop_with_prompt(tmp_path, "PROMPT-1") for _ in range(4)]
+    assert not blocked(outs[3])
+    examples = tmp_path / "proj" / "frameworks" / "short" / "examples.md"
+    examples.write_text(examples.read_text(encoding="utf-8") + "\nmore\n", encoding="utf-8")
+    record(tmp_path, examples)
+    out = stop_with_prompt(tmp_path, "PROMPT-2")
+    assert blocked(out) and "framework short" in out["reason"]
 
 
 def test_broken_check_blocks_count_toward_the_cap(tmp_path):

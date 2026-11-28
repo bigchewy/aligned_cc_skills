@@ -21,6 +21,7 @@ from __future__ import annotations
 
 import json
 import re
+import shlex
 import sys
 from pathlib import Path
 from typing import List, Optional, Tuple
@@ -180,7 +181,7 @@ def check_quote_result(path: Path, display: str, offline: bool, lines: List[str]
         if result is None:
             problems.append(
                 f"No quote check result for the current content of {display}. "
-                f"Run: python3 {script} {display}"
+                f"Run: python3 {shlex.quote(str(script))} {shlex.quote(display)}"
             )
             return
     else:

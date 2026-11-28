@@ -48,6 +48,15 @@ class FetchError(Exception):
         self.connection = connection
 
 
+class ResultNotSaved(Exception):
+    """The check ran but its result file could not be written."""
+
+    def __init__(self, path: Path, error: OSError):
+        super().__init__("the result could not be saved to %s: %s" % (path, error))
+        self.path = path
+        self.error = error
+
+
 @dataclass
 class Quote:
     line_no: int
@@ -188,12 +197,15 @@ def _refuse_private_host(url: str) -> None:
     """Raise FetchError when the URL's host resolves to a non-public address."""
     if ALLOW_PRIVATE_HOSTS:
         return
-    parts = urllib.parse.urlsplit(url)
-    host = parts.hostname
+    try:
+        parts = urllib.parse.urlsplit(url)
+        host, port = parts.hostname, parts.port
+    except ValueError:
+        raise FetchError("bad URL")
     if not host:
         raise FetchError("refused: no host")
     try:
-        infos = socket.getaddrinfo(host, parts.port or (443 if parts.scheme == "https" else 80),
+        infos = socket.getaddrinfo(host, port or (443 if parts.scheme == "https" else 80),
                                    type=socket.SOCK_STREAM)
     except socket.gaierror as e:
         raise FetchError("network error: %s" % e, connection=True)
@@ -285,7 +297,21 @@ def check_file(path: Path, fetch: Callable[[str], str] = fetch_url,
         if q.url is None:
             result.problems.append('line %d: quote has no URL: "%s"' % (q.line_no, q.words))
             continue
-        scheme = urllib.parse.urlsplit(q.url).scheme.lower()
+        try:
+            parts = urllib.parse.urlsplit(q.url)
+            parts.port  # raises ValueError on a port out of range
+        except ValueError:
+            parts = None
+        if parts is None:
+            reason = "bad URL"
+            result.missed.append(Miss(q.line_no, q.words, q.url, reason))
+            if normalize(q.words) in marks:
+                result.marked += 1
+            else:
+                result.problems.append(
+                    'line %d: quote not found at %s (%s): "%s"' % (q.line_no, q.url, reason, q.words))
+            continue
+        scheme = parts.scheme.lower()
         if scheme not in ("http", "https"):
             result.problems.append(
                 "line %d: %s is not checkable, only http and https URLs are allowed" % (q.line_no, q.url))
@@ -325,8 +351,11 @@ def check_file(path: Path, fetch: Callable[[str], str] = fetch_url,
         return result  # not saved: a later read_result must not treat this failure as a real result
 
     out = result_path(path, sdir)
-    out.parent.mkdir(parents=True, exist_ok=True)
-    out.write_text(json.dumps(asdict(result), indent=2), encoding="utf-8")
+    try:
+        out.parent.mkdir(parents=True, exist_ok=True)
+        out.write_text(json.dumps(asdict(result), indent=2), encoding="utf-8")
+    except OSError as e:
+        raise ResultNotSaved(out, e)
     return result
 
 
@@ -354,7 +383,13 @@ def main(argv: List[str]) -> int:
         print("Problems: 1")
         print("  - could not read the file")
         return 2
-    r = check_file(path, fetch=fetch_url)  # fetch_url is looked up now, so tests can patch it
+    try:
+        r = check_file(path, fetch=fetch_url)  # fetch_url is looked up now, so tests can patch it
+    except ResultNotSaved as e:
+        print("The quotes were checked, but the result could not be saved.")
+        print("Problems: 1")
+        print("  - %s" % e)
+        return 2
     if r.no_network:
         reason = r.missed[0].reason if r.missed else "unknown"
         print("The quotes could not be checked from this machine (every fetch failed: %s)." % reason)
