@@ -1,0 +1,55 @@
+[
+  {
+    "name": "Cara Low",
+    "books": [{ "title": "No link book", "url": "" }],
+    "talks": [{ "title": "No link talk", "url": "", "minutes": 300 }],
+    "distinctive_terms": [{ "term": "unsourced", "url": "not a url" }]
+  },
+  {
+    "name": "Bob Medium",
+    "books": [{ "title": "One Book", "url": "https://example.com/book" }],
+    "talks": [{ "title": "Short talk", "url": "https://example.com/t1", "minutes": 60 }],
+    "distinctive_terms": [{ "term": "alpha", "url": "https://example.com/a" }]
+  },
+  {
+    "name": "Eve High",
+    "books": [
+      { "title": "Book A", "url": "https://example.com/e1" },
+      { "title": "Book B", "url": "https://example.com/e2" }
+    ],
+    "talks": [{ "title": "Five hours", "url": "https://example.com/e3", "minutes": 300 }],
+    "distinctive_terms": [
+      { "term": "a", "url": "https://example.com/ea" },
+      { "term": "b", "url": "https://example.com/eb" },
+      { "term": "c", "url": "https://example.com/ec" }
+    ]
+  },
+  {
+    "name": "Gus Low",
+    "books": [],
+    "talks": [{ "title": "Zero minutes", "url": "https://example.com/g1", "minutes": 0 }],
+    "distinctive_terms": []
+  },
+  {
+    "name": "Alice High",
+    "books": [
+      { "title": "Book A", "url": "https://example.com/a1" },
+      { "title": "Book B", "url": "http://example.com/a2" }
+    ],
+    "talks": [
+      { "title": "Talk 1", "url": "https://example.com/a3", "minutes": 180 },
+      { "title": "Talk 2", "url": "https://example.com/a4", "minutes": 180 }
+    ],
+    "distinctive_terms": [
+      { "term": "a", "url": "https://example.com/aa" },
+      { "term": "b", "url": "https://example.com/ab" },
+      { "term": "c", "url": "https://example.com/ac" }
+    ]
+  },
+  {
+    "name": "Dan Medium",
+    "books": [],
+    "talks": [{ "title": "Two hours", "url": "https://example.com/d1", "minutes": 120 }],
+    "distinctive_terms": [{ "term": "d", "url": "https://example.com/dd" }]
+  }
+]

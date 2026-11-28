@@ -15,7 +15,8 @@ domain: trauma, leadership, design, growth, medicine, negotiation.
 to end its turn, and won't let the turn end while one fails. It checks the brief's quotes: the
 brief needs a saved quote check result for its current content. Write the brief with the Write
 or Edit tool, never with a shell command (sed, echo, a script), because the plugin only sees
-Write and Edit. While the workflow runs in the background, the plugin does not check the brief.
+Write and Edit. While the workflow runs in the background, the plugin does not check the brief. Once the workflow
+finishes, the plugin checks the brief at the next stop.
 After three blocks in a row the plugin lets the turn end. Then the reply must start with
 `CHECK NOT PASSED: find-potential-advisors` and list what is unfinished.
 
@@ -155,8 +156,12 @@ Make a task list with one item per agent below. Check each item off when its age
 3. **Profile, then evaluate.** Split the candidates into groups of 3. For each group, start a
    Profile agent. When it returns, start an Evaluate agent for the same names. The evaluator
    must be a different agent, and it gets the names only.
-4. **Ratings.** Work out each rating yourself with the rubric under Evaluation in
-   `report-template.md`. Count only items with URLs. Show the minutes and their sum.
+4. **Ratings.** Write the evaluations to a JSON file: an array with one object per candidate,
+   holding `name`, `books`, `talks` (each with `minutes`) and `distinctive_terms`. Count only
+   items with URLs. Run `node {base-directory}/rate.js <file>`. It prints each candidate with the
+   counted books, talk minutes, hours, counted terms and the rating, sorted High to Low. Use
+   those ratings as they are. The rubric under Evaluation in `report-template.md` says what each
+   rating means.
 5. **Too few?** If fewer than 2 candidates are High or Medium, start a Write agent for the
    sections up to Evaluation. Then stop and give the user the three choices.
 6. **Finalists.** One agent. Give it the strong candidates, ranked, with their profiles and
