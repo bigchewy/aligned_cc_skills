@@ -195,10 +195,21 @@ def _refuse_private_host(url: str) -> None:
         raise FetchError("network error: %s" % e, connection=True)
     for info in infos:
         ip = ipaddress.ip_address(info[4][0].split("%")[0])
-        if getattr(ip, "ipv4_mapped", None):
-            ip = ip.ipv4_mapped
-        if (ip.is_loopback or ip.is_private or ip.is_link_local or ip.is_multicast
-                or ip.is_reserved or ip.is_unspecified):
+        # An IPv6 address can wrap an IPv4 one. Check the IPv4 inside instead.
+        if isinstance(ip, ipaddress.IPv6Address):
+            if ip.ipv4_mapped is not None:
+                to_check = [ip.ipv4_mapped]
+            elif ip.sixtofour is not None:
+                to_check = [ip.sixtofour]
+            elif ip.teredo is not None:
+                to_check = list(ip.teredo)  # (server, client)
+            else:
+                to_check = [ip]
+        else:
+            to_check = [ip]
+        # Allow only global addresses. Loopback, private, link-local, shared (100.64/10),
+        # multicast, reserved and unspecified are all not global.
+        if not all(a.is_global for a in to_check):
             raise FetchError("refused: private address")
 
 

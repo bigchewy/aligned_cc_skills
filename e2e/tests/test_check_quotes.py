@@ -1,4 +1,5 @@
 """Tests for skills/_shared/check_quotes.py. No real network: a local http.server serves the pages."""
+import socket
 import sys
 import subprocess
 import threading
@@ -276,6 +277,32 @@ def test_metadata_address_refused_without_connecting(tmp_path, monkeypatch):
     f = write(tmp_path, '- "alpha" — http://169.254.169.254/latest/meta-data/\n')
     r = check_file(f, state_dir=tmp_path / "state")
     assert r.missed[0].reason == "refused: private address"
+
+
+@pytest.mark.parametrize("addr", ["100.64.0.1", "::ffff:127.0.0.1", "2002:0a00:0001::1",
+                                  "2001:0:4136:e378:8000:63bf:3fff:fdd2"])
+def test_non_global_addresses_are_refused(tmp_path, monkeypatch, addr):
+    import http.client
+
+    family = socket.AF_INET6 if ":" in addr else socket.AF_INET
+    monkeypatch.setattr(check_quotes.socket, "getaddrinfo",
+                        lambda *a, **k: [(family, socket.SOCK_STREAM, 6, "", (addr, 80))])
+
+    def no_connect(self):
+        raise AssertionError("connection attempted")
+
+    monkeypatch.setattr(http.client.HTTPConnection, "connect", no_connect)
+    monkeypatch.setattr(check_quotes, "ALLOW_PRIVATE_HOSTS", False)
+    f = write(tmp_path, '- "alpha" — http://example.test/x\n')
+    r = check_file(f, state_dir=tmp_path / "state")
+    assert r.missed[0].reason == "refused: private address"
+
+
+def test_global_address_is_allowed_through_the_host_check(monkeypatch):
+    monkeypatch.setattr(check_quotes.socket, "getaddrinfo",
+                        lambda *a, **k: [(socket.AF_INET, socket.SOCK_STREAM, 6, "", ("93.184.216.34", 80))])
+    monkeypatch.setattr(check_quotes, "ALLOW_PRIVATE_HOSTS", False)
+    check_quotes._refuse_private_host("http://example.test/x")  # no exception
 
 
 def test_redirect_to_ftp_is_refused(tmp_path, site):
