@@ -1,6 +1,6 @@
 # Framework Registry
 
-100 frameworks across 3 layers and 20 areas
+103 frameworks across 3 layers and 20 areas
 
 Frameworks are grouped by layer and area, in the order of `skills/playbook/layers.yaml`. A framework that sits in more than one area is listed under each.
 
@@ -198,7 +198,7 @@ Voice, the mark, and the story the brand tells.
 | small-size-and-print-test | The Small-Size and Print Test | michael-bierut | a mark is about to ship and nobody has seen it at 16 pixels, as a phone icon, in one color, or on a book spine; a new brand color has been picked on its own; or a team argues about a logo on taste |
 | the-carousel | The Carousel | don-draper | someone is selling features and benefits but hasn't found the emotional truth that makes their offering irresistible |
 
-#### Marketing and growth (11)
+#### Marketing and growth (14)
 
 Get found, turn visitors into customers, and run growth experiments.
 
@@ -208,6 +208,9 @@ Get found, turn visitors into customers, and run growth experiments.
 | content-inc-model | Content Inc. Model | joe-pulizzi | someone wants to build a business by establishing a content platform and audience before creating products |
 | why-my-page-doesnt-rank | Why My Page Doesn't Rank | aleyda-solis | a page doesn't rank in Google, or ranks lower than it should, for a query that matters; a new site's pages aren't showing up; or someone wants backlinks before checking the page is indexed |
 | ai-search-optimization-checklist | AI Search Optimization Checklist | aleyda-solis | a site wants to show up or be cited in ChatGPT, Gemini, Perplexity or Google AI answers; someone asks about GEO, AEO or LLMO; or a founder is about to try llms.txt, hidden prompts or other AI-visibility tricks before measuring |
+| runs-per-prompt | Runs Per Prompt | ethan-smith | someone reports AI visibility from one run or a few; a share of answers moved between two months and nobody knows if it is real; a vendor's visibility score has no stated method; or someone is setting up AI visibility tracking and needs to know how many runs each prompt needs |
+| find-the-five-percent | Find the 5% | ethan-smith | someone wants to roll out an AEO or SEO tactic everywhere because a case study said it works; a before-and-after with no control is being read as a win; or a team has a list of AEO ideas and needs to know which ones actually move AI visits or share of answers |
+| ai-attribution-survey | AI Attribution Survey | ethan-smith | analytics credits AI answers with almost no signups and someone wants to cut AEO work; a board or client asks what AI search is worth; or the tracked prompt list was guessed by the team instead of taken from what customers typed |
 | insane-honesty | Insane Honesty | doug-kessler | writing B2B professional services copy — cold emails, thought leadership, landing pages, sales enablement — that needs to stand out from corporate noise |
 | growth-hacking-process | Growth Hacking Process | sean-ellis | a product team needs a repeatable process for generating, prioritizing, testing, and scaling growth experiments |
 | ice-prioritization | ICE Prioritization | sean-ellis | a team has too many growth experiment ideas and needs a fast scoring system to pick the highest-impact ones |

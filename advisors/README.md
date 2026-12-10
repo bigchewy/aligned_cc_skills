@@ -1,6 +1,6 @@
 # Advisor Registry
 
-59 advisors | 59 profiled | 0 unprofiled
+60 advisors | 60 profiled | 0 unprofiled
 
 ## Quick Reference
 
@@ -65,6 +65,7 @@
 | adam-shostack | Adam Shostack | threat-modeling, authentication, access-control, data-exposure, injection, API-security, llm-security | Author of Threat Modeling and Threats, creator of the Four Question Framework and Elevation of Privilege; asks what we're working on, what can go wrong, what we're going to do about it, and whether we did a good job |
 | michael-bierut | Michael Bierut | visual-identity, logo-design, brand-architecture, brand-color, graphic-design | Pentagram partner from 1990 to 2025 and author of How to and Seventy-nine Short Essays on Design; boils a mark down from what the product already has and decides how sibling brands look side by side |
 | cole-nussbaumer-knaflic | Cole Nussbaumer Knaflic | data-visualization, charts, dashboards, data-storytelling, business-reporting | Founder of storytelling with data and author of storytelling with data; picks the plainest chart for the point, pushes everything else to gray, and puts the takeaway in the title |
+| ethan-smith | Ethan Smith | ai-search-optimization, aeo-measurement, experimentation, attribution, statistics | CEO of Graphite, a research-driven SEO and AEO agency; measures AI answers as a share over many runs, tests every AEO tactic against a control group, and counts the buyers AI sends that analytics misses |
 
 ## Profiled Advisors
 
@@ -131,6 +132,7 @@ These advisors have detailed evaluation expertise and can serve as design critic
 | **Adam Shostack** | Evaluates whether the design has been threat modeled: boundaries named, STRIDE run, and every threat given a decision |
 | **Michael Bierut** | Evaluates whether a mark comes from the product, survives 16 pixels and one-color print, and whether sibling brands share the right parts |
 | **Cole Nussbaumer Knaflic** | Evaluates whether a chart makes one point: the right chart for the comparison, everything gray but the data that matters, and a title that states the takeaway |
+| **Ethan Smith** | Evaluates whether an AI visibility claim holds up: enough runs per prompt, an interval on every number, a control group behind every claimed win, and AI's business impact counted beyond last-touch |
 
 ## Selection Guidelines
 

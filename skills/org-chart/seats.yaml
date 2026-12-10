@@ -318,6 +318,12 @@ seats:
         framework: why-my-page-doesnt-rank
       - do: Get the company named in AI answers
         framework: ai-search-optimization-checklist
+      - do: Tell whether a change in AI visibility is real or noise
+        framework: runs-per-prompt
+      - do: Prove an AI search tactic works before rolling it out
+        framework: find-the-five-percent
+      - do: Count the buyers AI answers send that analytics misses
+        framework: ai-attribution-survey
     also_ask: [joanna-wiebe, donald-miller]
 
   - id: growth

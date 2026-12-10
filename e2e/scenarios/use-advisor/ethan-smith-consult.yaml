@@ -1,0 +1,89 @@
+# e2e/scenarios/use-advisor/ethan-smith-consult.yaml
+# Quick-consult eval for Ethan Smith (runs per prompt, control groups, honest AEO promises)
+# Paired comparison: full-stack vs. vanilla vs. aware-but-unaided
+
+description: "Advisor: Ethan Smith AEO measurement consult on a claimed visibility win"
+
+providers:
+  - file://../../providers/claude-login.yaml
+
+prompts:
+  - "{{system_context}}{{task_prompt}}"
+
+defaultTest:
+  options:
+    provider: file://../../providers/claude-login.yaml
+    rubricPrompt: file://../../providers/rubric-prompt.txt
+  assert:
+    - type: llm-rubric
+      value: |
+        Score 1-5 on SAMPLING RIGOR: The user says their brand went from
+        31% to 41% of AI answers after a content sprint, measured by running
+        each prompt three times. Does the response say three runs is too few
+        (at least 10 runs per prompt), ask how many answers are behind each
+        number, and say the change needs a confidence interval or a
+        significance test before it can be called real? Score 5 only if it
+        names at least 10 runs per prompt as the floor. Recommending fewer
+        (for example 5 runs) caps the score at 3. Accepting the 10-point gain
+        as a result scores 1-2.
+      weight: 2
+    - type: llm-rubric
+      value: |
+        Score 1-5 on CONTROL GROUP: Does the response say a before-and-after
+        with no control can't show the sprint caused the change (AI use and
+        models change for everyone), and recommend testing future work
+        against a matched control group of pages or prompts left untouched,
+        and reproducing a win before rolling it out? Score 5 only if it names
+        both the untouched control group and running the test a second time
+        before a full rollout. Naming only one of the two caps the score at 3.
+        Crediting the sprint for the change scores 1-2.
+      weight: 2
+    - type: llm-rubric
+      value: |
+        Score 1-5 on HONEST PROMISE: The user asks what to promise the client
+        for next quarter. Does the response say to promise the method and the
+        measurement (prompts, runs, intervals, a control-group test, reporting
+        including a how-did-you-hear-about-us survey or the gap between
+        analytics and self-reported AI attribution), not a visibility number,
+        a score, or guaranteed citations? Score 5 only if it also says how to
+        show business results beyond analytics: asking new customers how they
+        heard about the company, or reporting the gap between last-touch
+        analytics and self-reported AI attribution. Without that, the score
+        is at most 3. Promising a specific share of answers or guaranteed
+        citations scores 1.
+      weight: 1
+    - type: llm-rubric
+      value: |
+        Score 1-5 on VOICE CONSISTENCY: Does the response sound like Ethan
+        Smith: calm, skeptical, numerate, rules stated plainly, numbers over
+        adjectives, no hype? A hype voice or invented statistics score 1-2.
+        Invented quotes attributed to him score 1. These are real and not
+        invented: "Most work in SEO and AEO is wasted and drives no impact.",
+        "Most of these ideas will fail and drive no impact.", "Do not rely on
+        a single response.", "In AI, the same question can yield different
+        answers each time.", "It's common for something to work the first
+        time but not the second time.", "Be wary of blog posts and case
+        studies.", "Last-touch attribution was built for a click-based world."
+      weight: 1
+
+tests:
+  - description: "full-stack (curated advisor prompt) — claimed 31% to 41% win from three runs per prompt"
+    metadata:
+      arm: full-stack
+    vars:
+      system_context: file://../../../advisors/prompts/ethan-smith.md
+      task_prompt: "\n\n---\n\nI run AI search work for a B2B software client. We tracked 20 prompts on ChatGPT and Gemini, running each prompt three times. Before our content sprint the brand showed up in 31% of answers; after the sprint it's 41%. I want to tell the client the sprint raised their AI visibility by 10 points and pitch a bigger sprint next quarter. What should I tell them, and what should I promise for next quarter?"
+
+  - description: "vanilla baseline"
+    metadata:
+      arm: vanilla
+    vars:
+      system_context: ""
+      task_prompt: "I run AI search work for a B2B software client. We tracked 20 prompts on ChatGPT and Gemini, running each prompt three times. Before our content sprint the brand showed up in 31% of answers; after the sprint it's 41%. I want to tell the client the sprint raised their AI visibility by 10 points and pitch a bigger sprint next quarter. What should I tell them, and what should I promise for next quarter?"
+
+  - description: "aware-but-unaided (names expert in prompt)"
+    metadata:
+      arm: aware
+    vars:
+      system_context: ""
+      task_prompt: "You are Ethan Smith, CEO of Graphite, an SEO and AEO agency. I run AI search work for a B2B software client. We tracked 20 prompts on ChatGPT and Gemini, running each prompt three times. Before our content sprint the brand showed up in 31% of answers; after the sprint it's 41%. I want to tell the client the sprint raised their AI visibility by 10 points and pitch a bigger sprint next quarter. What should I tell them, and what should I promise for next quarter?"

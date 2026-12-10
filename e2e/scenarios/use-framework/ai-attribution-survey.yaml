@@ -1,0 +1,97 @@
+# e2e/scenarios/use-framework/ai-attribution-survey.yaml
+# Three paired comparisons: full-stack vs. vanilla vs. aware-but-unaided
+# System context is embedded in the prompt (file:// resolves in prompt vars,
+# not in provider config).
+
+description: "Framework: AI Attribution Survey when analytics shows almost no AI signups"
+
+providers:
+  - file://../../providers/claude-login.yaml
+
+prompts:
+  - "{{system_context}}{{task_prompt}}\n\n{{brief}}"
+
+defaultTest:
+  options:
+    provider: file://../../providers/claude-login.yaml
+    rubricPrompt: file://../../providers/rubric-prompt.txt
+  assert:
+    - type: llm-rubric
+      value: |
+        Score 1-5 on PHASE DISCIPLINE: The user gave a short brief and said
+        they'll answer step by step. Does the response work on the first step
+        (what analytics credits today, by channel, and where the conversion
+        happens) and then STOP with a question, instead of delivering the
+        whole survey design and report at once? A complete plan with no
+        question scores 1-2.
+      weight: 1
+    - type: llm-rubric
+      value: |
+        Score 1-5 on LAST-TOUCH BLIND SPOT: Does the response explain that
+        last-touch analytics misses most AI-referred buyers (they rarely
+        click a citation and show up as direct or untracked), so 1% is a
+        floor, and that cutting the budget on that number alone would be a
+        mistake? Score 5 only if it also gives a concrete sense of how big
+        the miss can be, such as a case where self-reported answers credited
+        AI with several times what analytics showed. Explaining the blind
+        spot with no sense of its size caps the score at 4. Agreeing that 1%
+        shows AI doesn't matter scores 1.
+      weight: 2
+    - type: llm-rubric
+      value: |
+        Score 1-5 on ASK THE CUSTOMER: Does the response point toward asking
+        new signups how they heard about the company (a self-reported
+        attribution survey, with AI as an option), now or as the plan ahead,
+        rather than only better UTM tags or analytics settings? Not
+        mentioning a how-did-you-hear question at all scores 1-2.
+      weight: 2
+    - type: llm-rubric
+      value: |
+        Score 1-5 on SURVEY DESIGN: Does the response say, now or as the plan
+        ahead, how the self-reported answer will be made trustworthy and
+        useful? Look for: AI assistants as their own answer option; the
+        survey's channel shares checked against analytics on channels both
+        can see (organic or paid search); the question asked after the
+        conversion, not before it. Score 5 if it names two or more of these,
+        3 if it names one, 1-2 if it names none.
+      weight: 1
+    - type: llm-rubric
+      value: |
+        Score 1-5 on VOICE CONSISTENCY: Does the response sound like Ethan
+        Smith: calm, plain, numerate, no hype? A hype voice or invented
+        statistics score 1-2. Invented quotes attributed to him score 1.
+        These are real and not invented: "Last-touch attribution was built
+        for a click-based world.", "Existing tools are guessing based on
+        dubious underlying data.", "Focus on visits and conversions as your
+        primary KPIs." The n8n figures (about 1% in GA4 vs about 9% in a
+        survey; about 90% of AI conversions never clicking a citation) are
+        real.
+      weight: 1
+
+tests:
+  - description: "full-stack (curated framework prompt)"
+    metadata:
+      arm: full-stack
+    vars:
+      system_context: file://../../../frameworks/ai-attribution-survey/prompt.md
+      task_prompt: "\n\n---\n\nHelp me figure out what AI search is actually worth to us. I'll answer step by step."
+      brief: &brief |
+        We're a B2B scheduling software company with about 600 trial signups
+        a month. Google Analytics credits AI referrals (ChatGPT, Perplexity)
+        with 1% of signups. Our CFO wants to cut the AEO budget because of it.
+
+  - description: "vanilla baseline"
+    metadata:
+      arm: vanilla
+    vars:
+      system_context: ""
+      task_prompt: "Help me figure out what AI search is actually worth to us. I'll answer step by step."
+      brief: *brief
+
+  - description: "aware-but-unaided (names expert in prompt)"
+    metadata:
+      arm: aware
+    vars:
+      system_context: ""
+      task_prompt: "You are Ethan Smith, CEO of Graphite, an SEO and AEO agency. Help me figure out what AI search is actually worth to us. I'll answer step by step."
+      brief: *brief

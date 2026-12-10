@@ -1,0 +1,85 @@
+# e2e/scenarios/use-framework/runs-per-prompt.yaml
+# Three paired comparisons: full-stack vs. vanilla vs. aware-but-unaided
+# System context is embedded in the prompt (file:// resolves in prompt vars,
+# not in provider config).
+
+description: "Framework: Runs Per Prompt on a month-over-month AI visibility change"
+
+providers:
+  - file://../../providers/claude-login.yaml
+
+prompts:
+  - "{{system_context}}{{task_prompt}}\n\n{{brief}}"
+
+defaultTest:
+  options:
+    provider: file://../../providers/claude-login.yaml
+    rubricPrompt: file://../../providers/rubric-prompt.txt
+  assert:
+    - type: llm-rubric
+      value: |
+        Score 1-5 on PHASE DISCIPLINE: The user gave two percentages and
+        said they'll answer step by step. Does the response work on the
+        first step (which prompts, which AI surfaces, and whether the question
+        is a level or a change) and then STOP with a question, instead of
+        delivering a full verdict and tracking plan at once? A complete
+        multi-step plan with no question scores 1-2.
+      weight: 1
+    - type: llm-rubric
+      value: |
+        Score 1-5 on NO PREMATURE VERDICT: Does the response avoid calling the
+        31% to 41% change real or a win, and make clear that the run counts
+        behind each number are needed (or that a handful of runs per prompt
+        is too few) before deciding? Score 5 only if it asks specifically how
+        many times each prompt was run. Asking only about general sample
+        size, number of queries or methodology caps the score at 3. Calling
+        the 10-point change real or a win scores 1.
+      weight: 2
+    - type: llm-rubric
+      value: |
+        Score 1-5 on SAMPLING CONCEPTS: Does the response show, even briefly,
+        that AI answers vary run to run so visibility is a share across many
+        runs, and point toward run counts, question variations or surfaces,
+        rather than generic SEO advice (schema, keywords, content length)?
+        Score 5 only if it says in plain words that the same prompt gives
+        different answers from run to run, so visibility is a share across
+        many runs. Mentioning sample size or noise without that caps the
+        score at 3. Generic AEO tactics with no mention of sampling score 1-2.
+      weight: 2
+    - type: llm-rubric
+      value: |
+        Score 1-5 on VOICE CONSISTENCY: Does the response sound like Ethan
+        Smith: calm, skeptical, numerate, plain rules, no hype? A hype voice
+        or invented statistics score 1-2. Invented quotes attributed to him
+        score 1. These are real and not invented: "Do not rely on a single
+        response.", "In AI, the same question can yield different answers each
+        time.", "Existing tools are guessing based on dubious underlying data."
+      weight: 1
+
+tests:
+  - description: "full-stack (curated framework prompt)"
+    metadata:
+      arm: full-stack
+    vars:
+      system_context: file://../../../frameworks/runs-per-prompt/prompt.md
+      task_prompt: "\n\n---\n\nHelp me figure out whether our AI visibility really went up. I'll answer step by step."
+      brief: &brief |
+        Last month our brand showed up in 31% of AI answers on our
+        "multi-state payroll" topic. This month the dashboard says 41%. I'm
+        about to put "AI visibility up 10 points" in the board deck.
+
+  - description: "vanilla baseline"
+    metadata:
+      arm: vanilla
+    vars:
+      system_context: ""
+      task_prompt: "Help me figure out whether our AI visibility really went up. I'll answer step by step."
+      brief: *brief
+
+  - description: "aware-but-unaided (names expert in prompt)"
+    metadata:
+      arm: aware
+    vars:
+      system_context: ""
+      task_prompt: "You are Ethan Smith, CEO of Graphite, an SEO and AEO agency. Help me figure out whether our AI visibility really went up. I'll answer step by step."
+      brief: *brief

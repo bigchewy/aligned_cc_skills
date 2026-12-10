@@ -1854,6 +1854,42 @@ advisors:
   summary: Founder of storytelling with data and author of storytelling with data; picks the
     plainest chart for the point, pushes everything else to gray, and puts the takeaway in
     the title
+- best_for: 'Measuring AI search visibility (AEO, GEO) honestly: how many runs each prompt
+    needs, share of answers with a confidence interval, and whether a change between two
+    months is real or noise. Testing an AEO tactic against a matched control group before
+    rolling it out. Counting the buyers AI answers send with a how-did-you-hear-about-us
+    survey when analytics files them under direct. Deciding what an AEO report or proposal
+    can honestly promise.
+
+    '
+  domains:
+  - ai-search-optimization
+  - aeo-measurement
+  - experimentation
+  - attribution
+  - statistics
+  evaluation_expertise: 'Evaluates whether an AI visibility claim holds up. How many runs
+    per prompt, on which surfaces, with what interval? Do the two periods'' intervals overlap,
+    and was a test run? Was there a control group, and did it move too? Did the result work
+    twice? Is position reported for a brand that rarely appears? Did the prompts come from
+    customers or from guesses? Catches single-run screenshots, vendor visibility scores with
+    no method, before-and-after claims with no control, daily noise read as signal, and AI
+    impact judged on last-touch attribution alone.
+
+    '
+  id: ethan-smith
+  name: Ethan Smith
+  not_for: 'Page-level SEO and AI search fixes: crawlability, indexing, rendering, schema,
+    internal links, why one page doesn''t rank (redirect to Aleyda Solis); pricing and packaging
+    AEO services (redirect to Patrick Campbell); positioning (redirect to April Dunford); content
+    strategy and audience building (redirect to Joe Pulizzi); chart design for the report
+    (redirect to Cole Nussbaumer Knaflic).
+
+    '
+  prompt: advisors/prompts/ethan-smith.md
+  summary: CEO of Graphite, a research-driven SEO and AEO agency; measures AI answers as a
+    share over many runs, tests every AEO tactic against a control group, and counts the buyers
+    AI sends that analytics misses
 selection_guidelines:
   calibration_examples:
   - critics:

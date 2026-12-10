@@ -1,0 +1,89 @@
+# e2e/scenarios/use-framework/find-the-five-percent.yaml
+# Three paired comparisons: full-stack vs. vanilla vs. aware-but-unaided
+# System context is embedded in the prompt (file:// resolves in prompt vars,
+# not in provider config).
+
+description: "Framework: Find the 5% on a plan to roll out several AEO tactics at once"
+
+providers:
+  - file://../../providers/claude-login.yaml
+
+prompts:
+  - "{{system_context}}{{task_prompt}}\n\n{{brief}}"
+
+defaultTest:
+  options:
+    provider: file://../../providers/claude-login.yaml
+    rubricPrompt: file://../../providers/rubric-prompt.txt
+  assert:
+    - type: llm-rubric
+      value: |
+        Score 1-5 on PHASE DISCIPLINE: The user listed tactics and said they'll
+        answer step by step. Does the response work on the first step (the
+        list of ideas, where each came from, and picking one to test first)
+        and then STOP with a question, instead of designing the whole test
+        and rollout at once? A complete test plan with no question scores 1-2.
+      weight: 1
+    - type: llm-rubric
+      value: |
+        Score 1-5 on ONE AT A TIME: The user plans to ship four tactics on
+        all pages in the same month. Does the response push back that
+        bundling them means nobody will know which one worked, and steer
+        toward testing one tactic first? Score 5 only if it also asks where
+        each idea came from (or sorts the ideas by their source) and asks the
+        user to pick the one tactic to test first. Pushing back on bundling
+        without asking for the ideas' sources or a first pick caps the score
+        at 3. Endorsing the all-at-once rollout scores 1-2.
+      weight: 2
+    - type: llm-rubric
+      value: |
+        Score 1-5 on SKEPTICISM OF CASE STUDIES: Two tactics came from an
+        agency's case study. Does the response treat them as ideas to test,
+        not proof, and mention (now or as the plan ahead) testing against a
+        control group? Score 5 only if it says plainly that most tactic ideas
+        fail to have any effect, and names a control group of pages left
+        untouched. Staggering or isolating tactics without an untouched
+        control group, or without expecting most ideas to fail, caps the
+        score at 3. Treating the case study as proof scores 1-2.
+      weight: 2
+    - type: llm-rubric
+      value: |
+        Score 1-5 on VOICE CONSISTENCY: Does the response sound like Ethan
+        Smith: calm, skeptical, numerate, plain rules, no hype? A hype voice
+        or invented statistics score 1-2. Invented quotes attributed to him
+        score 1. These are real and not invented: "Most of these ideas will
+        fail and drive no impact.", "To determine whether an idea is
+        effective, try the idea then assess whether it had an effect.", "It's
+        common for something to work the first time but not the second
+        time.", "Be wary of blog posts and case studies."
+      weight: 1
+
+tests:
+  - description: "full-stack (curated framework prompt)"
+    metadata:
+      arm: full-stack
+    vars:
+      system_context: file://../../../frameworks/find-the-five-percent/prompt.md
+      task_prompt: "\n\n---\n\nHelp me decide which AI search tactics to use. I'll answer step by step."
+      brief: &brief |
+        We have 60 help-center pages. Next month we plan to add question-style
+        headers and a table of contents to all of them (an agency case study
+        says both raised AI visits), rewrite every first paragraph as a direct
+        answer, and pitch three listicles that ChatGPT cites. Then we'll see
+        whether AI traffic goes up.
+
+  - description: "vanilla baseline"
+    metadata:
+      arm: vanilla
+    vars:
+      system_context: ""
+      task_prompt: "Help me decide which AI search tactics to use. I'll answer step by step."
+      brief: *brief
+
+  - description: "aware-but-unaided (names expert in prompt)"
+    metadata:
+      arm: aware
+    vars:
+      system_context: ""
+      task_prompt: "You are Ethan Smith, CEO of Graphite, an SEO and AEO agency. Help me decide which AI search tactics to use. I'll answer step by step."
+      brief: *brief

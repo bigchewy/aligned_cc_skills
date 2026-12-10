@@ -2349,3 +2349,94 @@ frameworks:
   use_when: a chart is busy or uses the tool's default colors, gridlines, legend and
     labels; it looks fine but people miss its point; or a chart needs one series to
     stand out and a title that says the takeaway
+- advisor: ethan-smith
+  default_critic_advisors:
+  - ethan-smith
+  - aleyda-solis
+  deliverable_type: analysis
+  domains:
+  - ai-search-optimization
+  - aeo-measurement
+  - statistics
+  - reporting
+  helpful_documents:
+  - doc: real customer prompts
+    from: ai-attribution-survey
+  - doc: past AI visibility numbers, with how many runs each came from
+    from: outside
+  id: runs-per-prompt
+  name: Runs Per Prompt
+  purpose: deciding how many times to run each AI prompt, reading visibility as a share
+    of answers with a confidence interval, and checking whether a change between two
+    periods is real or noise
+  required_documents:
+  - doc: the prompts to measure, and the AI surfaces to run them on
+    from: outside
+  stages:
+  - nail-it
+  - scale-it
+  - milk-it
+  use_when: someone reports AI visibility from one run or a few; a share of answers moved
+    between two months and nobody knows if it is real; a vendor's visibility score has
+    no stated method; or someone is setting up AI visibility tracking and needs to know
+    how many runs each prompt needs
+- advisor: ethan-smith
+  default_critic_advisors:
+  - ethan-smith
+  - sean-ellis
+  deliverable_type: plan
+  domains:
+  - ai-search-optimization
+  - experimentation
+  - control-groups
+  - aeo-measurement
+  helpful_documents:
+  - doc: AI visibility measurement plan
+    from: runs-per-prompt
+  - doc: weekly AI visits and conversions by page, from analytics
+    from: outside
+  id: find-the-five-percent
+  name: Find the 5%
+  purpose: turning one AEO tactic into a test on a group of pages or prompts against a
+    matched control group, checking whether the difference is significant, and reproducing
+    it before calling it a win
+  required_documents:
+  - doc: the AEO tactic to test, and the pages or prompts it would change
+    from: outside
+  stages:
+  - nail-it
+  - scale-it
+  - milk-it
+  use_when: someone wants to roll out an AEO or SEO tactic everywhere because a case study
+    said it works; a before-and-after with no control is being read as a win; or a team
+    has a list of AEO ideas and needs to know which ones actually move AI visits or share
+    of answers
+- advisor: ethan-smith
+  default_critic_advisors:
+  - ethan-smith
+  - patrick-campbell
+  deliverable_type: plan
+  domains:
+  - attribution
+  - ai-search-optimization
+  - analytics
+  - customer-research
+  helpful_documents:
+  - doc: conversions by channel from analytics (last-touch)
+    from: outside
+  id: ai-attribution-survey
+  name: AI Attribution Survey
+  purpose: adding "how did you hear about us?", "which AI did you use?" and "what did
+    you type?" to the point where people sign up, then comparing the answers with analytics
+    to count the buyers AI answers send that last-touch attribution misses, and collecting
+    the prompts real customers type
+  required_documents:
+  - doc: the signup, demo or lead form where new customers convert
+    from: outside
+  stages:
+  - nail-it
+  - scale-it
+  - milk-it
+  use_when: analytics credits AI answers with almost no signups and someone wants to cut
+    AEO work; a board or client asks what AI search is worth; or the tracked prompt list
+    was guessed by the team instead of taken from what customers typed

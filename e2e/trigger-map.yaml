@@ -442,6 +442,32 @@ triggers:
       - scenarios/use-framework/ai-search-optimization-checklist.yaml
 
   - paths:
+      - advisors/prompts/ethan-smith.md
+    scenarios:
+      - scenarios/use-advisor/ethan-smith-consult.yaml
+
+  - paths:
+      - frameworks/runs-per-prompt/prompt.md
+      - frameworks/runs-per-prompt/examples.md
+      - frameworks/runs-per-prompt/anti-examples.md
+    scenarios:
+      - scenarios/use-framework/runs-per-prompt.yaml
+
+  - paths:
+      - frameworks/find-the-five-percent/prompt.md
+      - frameworks/find-the-five-percent/examples.md
+      - frameworks/find-the-five-percent/anti-examples.md
+    scenarios:
+      - scenarios/use-framework/find-the-five-percent.yaml
+
+  - paths:
+      - frameworks/ai-attribution-survey/prompt.md
+      - frameworks/ai-attribution-survey/examples.md
+      - frameworks/ai-attribution-survey/anti-examples.md
+    scenarios:
+      - scenarios/use-framework/ai-attribution-survey.yaml
+
+  - paths:
       - advisors/prompts/michael-bolton.md
     scenarios:
       - scenarios/use-advisor/michael-bolton-consult.yaml
