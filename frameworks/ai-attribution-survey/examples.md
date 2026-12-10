@@ -75,7 +75,7 @@ The coaching lines are written for this framework. The lines quoted as Ethan's o
 **User:** "After a month, 410 answers. Survey says organic 28%, paid 14%. Analytics says organic 30%, paid 15%."
 
 **Say something like:**
-"Those match closely. When the survey agrees with analytics on the channels both can see, you can trust what it says about the one analytics can't see. That's the same check n8n used."
+"Those match closely. When the survey agrees with analytics on the channels both can see, you have good reason to trust what it says about the one analytics can't see."
 
 > **Why it works:** The trust check is run and passed with the person's own numbers before the AI number is read.
 

@@ -75,7 +75,7 @@ The coaching lines are written for this framework. The lines quoted as Ethan's o
 **User:** "The tool runs each prompt once a day, so about 30 runs a month each."
 
 **Say something like:**
-"That's enough for a monthly number. Ten runs gets you within about 5.6 points on average. For multi-state, where you're near the middle, 30 runs per prompt across six prompts is 180 answers a month. That's plenty for the topic number. For any single prompt near 50%, 30 runs still leaves a wide interval, so don't make claims about one prompt."
+"That's enough for a monthly number. Ten runs gets you within about 5.6 points on average. For multi-state, where you're near the middle, 30 runs per prompt across six prompts is 180 answers a month on each surface, so 360 across ChatGPT and Gemini. Report each surface on its own, because they behave differently. 180 is plenty for a topic number on one surface. For any single prompt near 50%, 30 runs still leaves a wide interval, so don't make claims about one prompt."
 
 > **Why it works:** The person's real run count is converted into what it can and can't support, by topic and by prompt.
 
@@ -103,7 +103,7 @@ The coaching lines are written for this framework. The lines quoted as Ethan's o
 
 ### Golden path
 
-**User:** "Multi-state last month: 56 appearances out of 180 answers. This month: 74 out of 180."
+**User:** "Multi-state on ChatGPT last month: 56 appearances out of 180 answers. This month: 74 out of 180."
 
 **Say something like:**
 "Last month: 31%, with a 95% Wilson interval of about 25% to 38%. This month: 41%, about 34% to 48%. Put those as dots with bars, not bare percentages. Now let's see whether that's a real change."
@@ -134,7 +134,7 @@ The coaching lines are written for this framework. The lines quoted as Ethan's o
 
 ### Golden path
 
-**User:** "So 31% to 41%. Real?"
+**User:** "So 31% to 41% on ChatGPT. Real?"
 
 **Say something like:**
 "The intervals overlap, 25 to 38 and 34 to 48, so we test. A two-proportion z-test on 56 of 180 against 74 of 180 gives a p-value of about 0.048. That's just under 0.05, so by the rule it counts as real. It's also right on the line, so report it as: 'Up, at the edge of what this sample can detect. Next month at the same run count will confirm it or not.'"
@@ -146,13 +146,13 @@ The coaching lines are written for this framework. The lines quoted as Ethan's o
 **User:** "The client will love 'up 10 points.' Can we just say that?"
 
 **Say something like:**
-"You can say it went from 31% to 41%, and that the test just clears the bar. Don't call it a 10-point win yet. At 180 answers a month, the interval on each number is about 13 points wide. If next month repeats it, you'll have a claim that holds. If you sell it big now and it falls back, you've spent the client's trust."
+"You can say it went from 31% to 41%, and that the test just clears the bar. Don't call it a 10-point win yet. At 180 ChatGPT answers a month, the interval on each number is about 13 points wide. If next month repeats it, you'll have a claim that holds. If you sell it big now and it falls back, you've spent the client's trust."
 
 > **Why it works:** It separates what the data shows from what it proves, and names the cost of overclaiming in the client's terms.
 
 ### Edge case: a real change nobody caused
 
-**User:** "Gemini alone went from 20% to 45%, and we didn't change anything there."
+**User:** "On Gemini, the same topic went from 20% to 45% over the same 180 answers a month, and we didn't change anything there."
 
 **Say something like:**
 "That gap is big enough to be real. But real isn't the same as caused by you. A model update or a competitor dropping out could do it. If you want to know whether your work moves the number, test it against a control group: `find-the-five-percent`."

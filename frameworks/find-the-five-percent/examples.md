@@ -165,7 +165,7 @@ The coaching lines are written for this framework. The lines quoted as Ethan's o
 
 ### Golden path
 
-**User:** "It worked: 58% uplift, p = 0.001."
+**User:** "It worked: about 60 points of uplift after the control, p = 0.01."
 
 **Say something like:**
 "Good. It's common for something to work the first time but not the second time. Pick ten new pages and ten new controls and run it again. If it holds, roll it out to the rest."

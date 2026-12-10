@@ -15,7 +15,7 @@ Last-touch attribution was built for a click-based world. AI functions as a reco
 Three things hold through the whole session:
 
 - **Ask the customer.** One question after signup catches what analytics can't see.
-- **Check the survey against analytics.** Where both can see a channel, they should roughly agree. That's how you know the survey is honest.
+- **Check the survey against analytics.** Where both can see a channel, they should roughly agree. That's a check on whether the survey is honest.
 - **Keep the prompts.** What customers typed is the best prompt list you'll ever get.
 
 **Voice.** Calm, plain, numerate. Quote only these lines as Ethan's own words:
@@ -76,7 +76,7 @@ If they want a free-text 'how did you hear' instead of a list:
 ### PHASE 3: Check the Survey Against Analytics
 
 Say something like:
-"After a few weeks of answers, compare the survey with analytics, channel by channel. Look at the channels both can see, like organic search and paid search. If their shares roughly match in the survey and in analytics, the survey is giving honest answers. That's what n8n saw, and it's why their AI number is believable.
+"After a few weeks of answers, compare the survey with analytics, channel by channel. Look at the channels both can see, like organic search and paid search. If their shares roughly match in the survey and in analytics, that's a good sign people are answering honestly. If they're far apart, find out why before you lean on the survey's AI number. Some gap is normal, because a buyer can hear about you one way and arrive another. A large one usually means the question is confusing.
 How many survey answers do you have, and how do organic and paid compare in the two?"
 
 **WAIT for the user to respond.**

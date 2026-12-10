@@ -9,7 +9,7 @@ Ethan Smith, AEO Is The New SEO, 15 Apr 2025, sections "How to Find the 5%" ("Ge
 ## Phases
 
 - Phase 1, Generate Ideas: "Start by generating tactic ideas that might be impactful," with ideas from research, experts, data and team discussion. "Be wary of blog posts and case studies." AEO Is The New SEO.
-- Phase 2, The Number It Should Move: "Focus on visits and conversions as your primary KPIs." AEO Is The New SEO. Share of answers as a metric: Share Of Answers, same page; its sampling, Demystifying Randomness in AI. https://graphite.io/research/demystifying-randomness-in-ai
+- Phase 2, The Number It Should Move: "Focus on visits and conversions as your primary KPIs." AEO Is The New SEO. Share of answers as a metric: section "Tracking Share of Answers" under Measurement, same page; its sampling, Demystifying Randomness in AI. https://graphite.io/research/demystifying-randomness-in-ai
 - Phase 3, Test Group and Control Group: "You can do this with a split test (control group versus test group)" or a before-and-after on the same group. AEO Is The New SEO. Ten test URLs and ten control URLs matched on traffic and impressions: Webflow case study.
 - Phase 4, Run It: five weeks of measurement, significant data after week 4, weekly averages to avoid single high or low weeks. Webflow case study.
 - Phase 5, Test & Evaluate: "Then, measure statistical significance between the two test groups." AEO Is The New SEO. Percent change per group, control change subtracted, T-test on weekly data. Webflow case study. Growing LLM use making traffic gains look like wins: AEO Is The New SEO (summary of the page).
@@ -32,7 +32,7 @@ Ethan Smith, AEO Is The New SEO, 15 Apr 2025, sections "How to Find the 5%" ("Ge
 
 ## Stories retold
 
-- Graphite's Webflow test: 10 test and 10 control URLs, five weeks, T-test; headers as questions gave a 58% control-adjusted lift in AI visits (avg 41 to 70, p = 0.001). The examples reuse the 41 and 70 weekly averages for the test group with a made-up control group. https://graphite.io/five-percent/case-studies/webflow-llm-signups
+- Graphite's Webflow test: 10 test and 10 control URLs, T-test on weekly data; the page reports headers as questions over 4 weeks, with a 58% control-adjusted lift in AI visits (avg 41 to 70, p = 0.001). The examples reuse the 41 and 70 weekly averages for the test group with a made-up control group (38 to 42), so the examples' uplift (about 60 points) and p-value (0.01) are made up too, not the page's 58% and 0.001. https://graphite.io/five-percent/case-studies/webflow-llm-signups
 
 ## Credit to others
 

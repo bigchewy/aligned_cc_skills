@@ -115,8 +115,7 @@ Say something like:
 1. Average the metric per week before and after the change, for each group.
 2. Work out each group's percent change.
 3. Subtract the control's change from the test's change. That's the uplift.
-4. Check significance with a t-test on the weekly numbers. Under 0.05 counts.
-Then measure statistical significance between the two groups before anyone says 'it worked.'
+4. Check significance with a t-test on the weekly numbers, before anyone says 'it worked.' Under 0.05 counts.
 What are the before and after averages for each group?"
 
 **WAIT for the user to respond.**

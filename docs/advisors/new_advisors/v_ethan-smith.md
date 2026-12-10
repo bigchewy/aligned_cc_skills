@@ -84,7 +84,9 @@ bio was too long for the fetch tool to return word for word.
 - Sequential sampling: add responses in small batches and stop when the confidence interval is narrow enough. It
   cut the responses needed by about 34% to 40% in their data (summary).
 - Real change or noise: if the 95% intervals for two periods don't overlap, the difference is significant. If
-  they overlap, run a significance test (z-test for visibility, t-test for position) (summary). With 10
+  they overlap, run a statistical significance test, for visibility and for position (summary; formulas in the
+  study's Appendix). Neither page names a z-test or t-test; those names are ours. The study names the Wilson
+  score interval for visibility. With 10
   responses per period you can tell 75% from 25%, but not 75% from 50%. With 50 you can tell 50% from 30%, but
   not 50% from 40% (summary).
 - "Track weekly or biweekly." "If tracking daily, take care not to interpret noise as signal." Be most skeptical
@@ -106,8 +108,10 @@ bio was too long for the fetch tool to return word for word.
 ### Attribution (n8n attribution gap; How To Gather Real AI Prompts)
 
 - n8n compared GA4 last-touch attribution with a post-signup "how did you hear about us?" survey. GA4 credited
-  AEO with about 1% of conversions, the survey about 9%. Organic and paid search matched across both, which the
-  page uses as evidence the survey is reliable. About 90% of AEO conversions never click a citation link
+  AEO with about 1% of conversions, the survey about 9%. The page's text says organic and paid search showed
+  similar proportions in both, as evidence the survey is reliable, but its own chart shows Google Search at
+  about 7% in GA4 against about 30% in the survey. The text and the chart disagree, so the frameworks don't
+  cite n8n's search numbers as matching. About 90% of AEO conversions never click a citation link
   (summary).
 - Why analytics miss it: "Last-touch attribution was built for a click-based world."
 - How AI sends buyers: "AI functions as a recommendation engine rather than a referral link."
