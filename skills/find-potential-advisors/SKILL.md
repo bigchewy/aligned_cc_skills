@@ -86,9 +86,11 @@ yourself from the interview.
 
 ## Phases 2 to 6: Run the workflow
 
-If the Workflow tool is available in this session, call it:
+If the Workflow tool is available in this session, use it. It refuses a script that is outside the
+project, and the plugin usually is. Copy `{base-directory}/workflow.js` into your scratchpad
+directory with `cp`, or into the project's folder if you have no scratchpad. Then call the tool:
 
-- `scriptPath`: `{base-directory}/workflow.js`
+- `scriptPath`: the copy's absolute path
 - `args`:
   - `brief_path`: the brief's absolute path
   - `skill_dir`: `{base-directory}`
@@ -100,19 +102,25 @@ If the Workflow tool is available in this session, call it:
 The script runs each phase with its own agents:
 1. One research agent per question.
 2. One agent picks the candidates.
-3. Profile agents take 3 candidates each. A different agent then evaluates each group.
+3. Each candidate gets a profile agent. A different agent then evaluates them.
 4. The script works out each rating from the counted items that have URLs.
 5. One agent picks the finalists.
 6. One agent writes the brief.
 7. A fresh agent checks the brief, with one round of fixes.
 
-With 10 candidates and 4 questions, that's about 16 agents.
+With 10 candidates and 4 questions, that's about 30 agents.
 
 It runs in the background. Tell the user in one or two sentences that it has started and
 roughly how many agents it will use. Then carry on. If this skill was started from inside
 another task, go back to that task while the workflow runs.
 
-When the workflow finishes, read its result:
+When the workflow finishes, first write the evidence file. Run
+`node {base-directory}/evidence.js <output file> <brief path>`, where the output file is the one
+named in the finish notice. It writes every source for every candidate to the brief's stem plus
+`.evidence.md`, beside the brief. If the run failed before it had candidates, the script says
+there is nothing to write. Skip it then.
+
+Then read the result:
 
 - **`done`:** read the brief. Run the quote check below. Then give the user its Chat summary
   section. If `problems` isn't empty, add each problem to the "What was skipped or not verified"
@@ -153,9 +161,9 @@ Make a task list with one item per agent below. Check each item off when its age
    its question. Wait for all of them.
 2. **Candidates.** One agent. Give it the brief path, the candidate count, the names to leave
    out, and all the research results.
-3. **Profile, then evaluate.** Split the candidates into groups of 3. For each group, start a
-   Profile agent. When it returns, start an Evaluate agent for the same names. The evaluator
-   must be a different agent, and it gets the names only.
+3. **Profile, then evaluate.** Start one Profile agent per candidate, all at once. When one
+   returns, start an Evaluate agent for the same person. The evaluator must be a different agent,
+   and it gets the name only.
 4. **Ratings.** Write the evaluations to a JSON file: an array with one object per candidate,
    holding `name`, `books`, `talks` (each with `minutes`) and `distinctive_terms`. Count only
    items with URLs. Run `node {base-directory}/rate.js <file>`. It prints each candidate with the
@@ -166,9 +174,14 @@ Make a task list with one item per agent below. Check each item off when its age
    sections up to Evaluation. Then stop and give the user the three choices.
 6. **Finalists.** One agent. Give it the strong candidates, ranked, with their profiles and
    evaluations.
-7. **Write.** One agent. Give it all the results as JSON.
-8. **Check.** A fresh agent with the brief path. If it finds problems, start a Fix agent, then a
-   second Check agent.
+7. **Write.** Save all the results as one JSON file with the fields `research`, `candidates`,
+   `profiles`, `evaluations` (as `rate.js` printed them) and `skipped`. Run
+   `node {base-directory}/evidence.js <file> <brief path>`, which writes the evidence file beside
+   the brief. Then start one Write agent. Give it the research, a line and the rating for each
+   candidate, the full profiles and evaluations of the finalists only, the finalists, and the
+   evidence file's path.
+8. **Check.** A fresh agent with the brief path and the ratings from `rate.js`. If it finds
+   problems, start a Fix agent, then a second Check agent.
 9. **Quote check.** After the brief is written and checked, the main session runs
    `python3 {base-directory}/../_shared/check_quotes.py <brief path>`. A Check agent gets the
    misses and the brief path. For each miss it reads the source, then either writes a line
@@ -189,7 +202,8 @@ counts, who was left out, **What was skipped or not verified**, the brief's path
 question of which to add.
 
 When they pick, write the choice into the brief. Then tell them the next step is
-`/aligned:add-advisor <name>` with the brief as its research file.
+`/aligned:add-advisor <name>` with the brief as its research file. The evidence file has more
+sources for that person, and has them for anyone who wasn't a finalist.
 
 ## Red flags
 
@@ -210,6 +224,8 @@ If you catch yourself thinking any of these, stop and run the step as written:
 ## Files
 
 - `workflow.js`: the Workflow script for Phases 2 to 6.
+- `evidence.js`: writes the evidence file from the run's saved result.
+- `rate.js`: works out the ratings when the Workflow tool isn't available.
 - `agent-prompts.md`: instructions for each agent. The script and the fallback both use it.
 - `report-template.md`: the brief's sections, the rating rubric, and the Chat summary shape.
 - `examples.md`: evidence done right, from a real run.

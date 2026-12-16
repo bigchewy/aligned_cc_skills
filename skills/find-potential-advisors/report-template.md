@@ -4,6 +4,10 @@ The brief file uses this template. Phase 1 writes the Brief section. The Write a
 rest, in this order. Every section is required. A field with nothing in it says why it's empty.
 It is never left out.
 
+The brief holds what the user needs to choose a finalist. Aim for about 20 KB
+after the Brief section. Every source, quote and gap for every candidate goes in the evidence file beside it,
+`<brief stem>.evidence.md`, which `evidence.js` writes from the run data.
+
 ---
 
 ## Brief
@@ -26,16 +30,16 @@ One subsection per research question:
 
 ### <Question>
 
-- What the best sources agree on, in 2 to 4 bullets. Each bullet ends with its URL.
-- Where sources disagree, if they do.
-- Approaches with the best support, each with its URLs.
+- What the best sources agree on, in 2 or 3 bullets of one or two sentences. Each bullet ends with
+  its URL.
+- Where sources disagree, if they do, in one bullet.
 
 ## Candidates
 
-A table with one row per candidate:
+A table with one row per candidate. Each cell is one short sentence, with no URLs:
 
-| Name | Credentials | Approach | Key works (with URLs) | Fit for this brief |
-|------|-------------|----------|-----------------------|--------------------|
+| Name | Approach | Fit for this brief |
+|------|----------|--------------------|
 
 ## Evaluation
 
@@ -47,16 +51,17 @@ How the rating is worked out. Only items with a URL count:
 | Medium | (1+ book OR 2+ hours) AND 1+ distinctive term |
 | Low | anything less |
 
-One row per candidate, sorted High, then Medium, then Low:
+One row per candidate, sorted High, then Medium, then Low. Numbers only, copied from the computed
+ratings. The hours are the sum of the counted minutes:
 
-| Name | Books (count, each with URL) | Talks: minutes per item and their sum in hours (each with URL) | Distinctive terms (with URLs) | Rating |
-|------|------------------------------|-------------------------------------------------------------|-------------------------------|--------|
+| Name | Books | Hours of talks | Terms | Rating |
+|------|-------|----------------|-------|--------|
 
-Below the table, for each candidate rated High or Medium: 2 or 3 real quotes, word for word,
-each with its URL. Then a line on what is free and what is behind a paywall.
+Under the table, write: "Counting stops at 2 hours for anyone with fewer than 2 books, because
+High needs 2 books. Each source is in the evidence file." Finalists' sources are under Finalists.
 
-**Quote line format.** Every quote in the brief is one line in exactly this form, here and under
-each voice sample: `- "the quoted words, exactly" — https://example.com/page`. The dash is the
+**Quote line format.** Every quote in the brief is one line in exactly this form, under each voice
+sample: `- "the quoted words, exactly" — https://example.com/page`. The dash is the
 one em dash this brief keeps. `check_quotes.py` reads these lines and fetches each page.
 
 ## Finalists
@@ -73,6 +78,8 @@ One subsection per finalist (2 or 3):
   quote used below the sample, one line each, in the quote line format
   (quote, then its URL).
 - **Trade-offs:** what they're good and bad at compared with the other finalists.
+- **Evidence:** the counted books, talks (with minutes) and distinctive terms, each with its URL.
+  Then one line on what is free and what is behind a paywall.
 
 ## Recommendation
 
@@ -80,12 +87,13 @@ The recommended finalist and the reason, in one or two sentences.
 
 ## What was skipped or not verified
 
-One bullet per item. Pull them from three places:
-- agents that failed, and what was lost because of it,
-- facts in profiles marked "From memory, not checked:",
-- items the evaluators couldn't find or open (`not_found`).
+One bullet per item, one line each. Pull them from three places:
+- agents that failed, and what was lost because of it, for any candidate,
+- facts in the finalists' profiles marked "From memory, not checked:",
+- items the finalists' evaluators couldn't find or open (`not_found`).
 
-Write "Nothing" only when all three are empty.
+Keep an item when it could change the choice or the rating. Write "Nothing" only when all three
+are empty. End with: "The full list, for every candidate, is in `<evidence file name>`."
 
 ## Run record
 
@@ -105,5 +113,5 @@ What the main session says to the user, in this order:
    counts ("2 books, 6.1 hours, 4 terms"), and their biggest weakness.
 3. Strong candidates who were left out, one line each with the reason.
 4. **What was skipped or not verified:** the items from that section, or "Nothing."
-5. The brief's path.
+5. The brief's path and the evidence file's path.
 6. The question: which finalist to add.

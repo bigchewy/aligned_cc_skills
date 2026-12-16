@@ -5,7 +5,7 @@ export const meta = {
   phases: [
     { title: 'Research', detail: 'one agent per research question' },
     { title: 'Candidates', detail: 'pick candidates from the research' },
-    { title: 'Profile and evaluate', detail: 'profile 3 candidates per agent, then a different agent counts their sources' },
+    { title: 'Profile and evaluate', detail: 'one agent profiles each candidate, then a different agent counts their sources' },
     { title: 'Finalists', detail: 'pick 2-3 finalists from the strong candidates' },
     { title: 'Write', detail: 'fill the report template in the brief' },
     { title: 'Check', detail: 'a fresh agent checks the brief against the template and the sources' },
@@ -18,7 +18,6 @@ const SKILL_DIR = args.skill_dir
 const QUESTIONS = args.research_questions || []
 const COUNT = args.candidate_count || 10
 const EXCLUDE = args.exclude || []
-const BATCH = 3
 
 if (!BRIEF || !SKILL_DIR || QUESTIONS.length === 0) {
   throw new Error('find-potential-advisors needs args.brief_path, args.skill_dir and at least one research question')
@@ -147,9 +146,6 @@ const candidates = picked.candidates.slice(0, COUNT)
 if (picked.candidates.length > COUNT) log(`Kept ${COUNT} of ${picked.candidates.length} candidates`)
 
 // --- Profile, then a different agent evaluates --------------------------------
-const batches = []
-for (let i = 0; i < candidates.length; i += BATCH) batches.push(candidates.slice(i, i + BATCH))
-
 const hasUrl = (x) => typeof x.url === 'string' && /^https?:\/\//.test(x.url)
 
 function rate(e) {
@@ -172,43 +168,42 @@ function rate(e) {
 }
 
 phase('Profile and evaluate')
-const batchResults = await pipeline(
-  batches,
-  (batch, _item, i) => {
+// One candidate per pair of agents, so nobody waits on a slow groupmate.
+const pairResults = await pipeline(
+  candidates,
+  (candidate, _item, i) => {
     count('profile')
     return agent(
-      `${instructions('Profile')}\n\nBrief: ${BRIEF}\nCandidates:\n${json(batch)}`,
+      `${instructions('Profile')}\n\nBrief: ${BRIEF}\nCandidate:\n${json(candidate)}`,
       { label: `profile:${i + 1}`, phase: 'Profile and evaluate', schema: PROFILES },
     )
   },
-  (profiled, batch, i) => {
+  (profiled, candidate, i) => {
     if (!profiled) {
-      skipped.push(`Profiles of ${batch.map((c) => c.name).join(', ')}: the agent failed, so they were not profiled or evaluated.`)
+      skipped.push(`Profile of ${candidate.name}: the agent failed, so they were not profiled or evaluated.`)
       return null
     }
     count('evaluate')
     return agent(
-      `${instructions('Evaluate')}\n\nCandidates (names only; find every source yourself):\n` +
-      `${batch.map((c) => `- ${c.name}`).join('\n')}`,
+      `${instructions('Evaluate')}\n\nCandidate (name only; find every source yourself): ${candidate.name}`,
       { label: `evaluate:${i + 1}`, phase: 'Profile and evaluate', schema: EVALUATIONS },
-    ).then((evaluated) => ({ batch, profiled, evaluated }))
+    ).then((evaluated) => ({ name: candidate.name, profiled, evaluated }))
   },
 )
 
 const evaluations = []
 const profiles = []
-batchResults.forEach((r) => {
+pairResults.forEach((r) => {
   if (!r) return
-  const { batch, profiled, evaluated } = r
-  for (const c of batch) {
-    const p = profiled.profiles.find((x) => x.name === c.name)
-    const e = evaluated && evaluated.evaluations.find((x) => x.name === c.name)
-    if (!p) skipped.push(`Profile of ${c.name}: the agent returned none.`)
-    if (!e) skipped.push(`Evaluation of ${c.name}: the agent failed or returned none, so ${c.name} has no rating.`)
-    if (p && e) {
-      profiles.push(p)
-      evaluations.push(rate(e))
-    }
+  const { name } = r
+  const p = r.profiled.profiles[0]
+  const e = r.evaluated && r.evaluated.evaluations[0]
+  if (!p) skipped.push(`Profile of ${name}: the agent returned none.`)
+  if (!e) skipped.push(`Evaluation of ${name}: the agent failed or returned none, so ${name} has no rating.`)
+  if (p && e) {
+    // Agents sometimes add a middle initial. Later steps match on the candidate's name.
+    profiles.push({ ...p, name })
+    evaluations.push(rate({ ...e, name }))
   }
 })
 
@@ -217,7 +212,29 @@ evaluations.sort((a, b) => order[a.rating] - order[b.rating] || b.hours - a.hour
 const strong = evaluations.filter((e) => e.rating !== 'Low')
 log(`${strong.length} of ${evaluations.length} evaluated candidates rated High or Medium`)
 
-const data = () => ({ brief_path: BRIEF, research: answered, candidates, profiles, evaluations, skipped, agents_run: agentsRun, pages_opened: pagesOpened })
+// The finish notice cuts the result off after about 10 KB, so the short fields go first.
+const data = () => ({ brief_path: BRIEF, skipped, agents_run: agentsRun, pages_opened: pagesOpened, research: answered, candidates, profiles, evaluations })
+
+// The ratings for everyone, without the links behind them.
+const ratings = evaluations.map((e) => ({ name: e.name, books: e.books_counted, hours: e.hours, terms: e.terms_counted, rating: e.rating }))
+
+// What the brief is written from: a line for everyone, and the sources only for the people named.
+// evidence.js writes the rest to the evidence file after the run, so no agent has to copy it.
+const briefData = (names) => ({
+  brief_path: BRIEF,
+  evidence_path: BRIEF.replace(/\.md$/, '') + '.evidence.md',
+  research: answered.map(({ question, findings, approaches }) => ({ question, findings, approaches })),
+  candidates: candidates.map((c) => {
+    const p = profiles.find((x) => x.name === c.name)
+    return { name: c.name, why_considered: c.why_considered, ...(p && { approach: p.approach, fit: p.fit }) }
+  }),
+  ratings,
+  profiles: profiles.filter((p) => names.includes(p.name)),
+  evaluations: evaluations.filter((e) => names.includes(e.name)),
+  skipped,
+  agents_run: agentsRun,
+  pages_opened: pagesOpened,
+})
 
 // Fewer than 2 strong candidates: write what we have and hand the choice back.
 if (strong.length < 2) {
@@ -225,7 +242,7 @@ if (strong.length < 2) {
   count('write')
   await agent(
     `${instructions('Write')}\n\nThis run stopped before finalists: fewer than 2 candidates rated High or Medium. ` +
-    `Fill every section up to Evaluation, plus "What was skipped or not verified" and "Run record".\n\nRun data:\n${json(data())}`,
+    `Fill every section up to Evaluation, plus "What was skipped or not verified" and "Run record".\n\nRun data:\n${json(briefData(strong.map((e) => e.name)))}`,
     { label: 'write', phase: 'Write', schema: WRITTEN },
   )
   return { status: 'too_few', ...data() }
@@ -248,8 +265,12 @@ if (!chosen) {
 // --- Write the brief -----------------------------------------------------------
 phase('Write')
 count('write')
+const finalistNames = chosen.finalists.map((f) => f.name)
+finalistNames
+  .filter((name) => !evaluations.some((e) => e.name === name))
+  .forEach((name) => skipped.push(`Finalist ${name}: no evaluation has exactly this name, so the brief has no sources for them.`))
 const written = await agent(
-  `${instructions('Write')}\n\nRun data:\n${json({ ...data(), finalists: chosen.finalists, recommendation: chosen.recommendation, recommendation_reason: chosen.recommendation_reason })}`,
+  `${instructions('Write')}\n\nRun data:\n${json({ ...briefData(finalistNames), finalists: chosen.finalists, recommendation: chosen.recommendation, recommendation_reason: chosen.recommendation_reason })}`,
   { label: 'write', phase: 'Write', schema: WRITTEN },
 )
 if (!written) {
@@ -260,7 +281,8 @@ if (!written) {
 // --- A fresh agent checks the brief; one fix round -----------------------------
 phase('Check')
 count('check')
-let checked = await agent(`${instructions('Check')}\n\nBrief: ${BRIEF}`, { label: 'check:1', phase: 'Check', schema: CHECKED })
+const checkPrompt = `${instructions('Check')}\n\nBrief: ${BRIEF}\nComputed ratings:\n${json(ratings)}`
+let checked = await agent(checkPrompt, { label: 'check:1', phase: 'Check', schema: CHECKED })
 let problems = checked ? checked.problems : ['The check agent failed, so the brief was not checked.']
 if (checked && problems.length > 0) {
   count('fix')
@@ -269,14 +291,14 @@ if (checked && problems.length > 0) {
     { label: 'fix', phase: 'Check', schema: FIXED },
   )
   count('check')
-  checked = await agent(`${instructions('Check')}\n\nBrief: ${BRIEF}`, { label: 'check:2', phase: 'Check', schema: CHECKED })
+  checked = await agent(checkPrompt, { label: 'check:2', phase: 'Check', schema: CHECKED })
   problems = checked ? checked.problems : ['The second check agent failed, so the fixes were not checked.']
 }
 
 return {
   status: 'done',
+  problems,
+  recommendation: chosen.recommendation,
   ...data(),
   finalists: chosen.finalists,
-  recommendation: chosen.recommendation,
-  problems,
 }
