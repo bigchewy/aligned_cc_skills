@@ -57,9 +57,8 @@ that shows their standing.
 
 ## Profile
 
-You profile 2 or 3 candidates in depth. Read the brief first.
+You profile one candidate in depth. Read the brief first.
 
-For each candidate:
 1. Open their own site or bio page, and their publisher or employer page. Confirm their current
    role there.
 2. Open at least one source in their own words, such as an essay, a talk page or an interview
@@ -74,21 +73,26 @@ Return `profiles`: name, credentials, approach, key works with URLs, fit, the UR
 
 ## Evaluate
 
-You did not pick these people and you did not profile them. Your job is to count their public
-material, not to argue for them. You get names only. Find every source yourself.
+You did not pick this person and you did not profile them. Your job is to count their public
+material, not to argue for them. You get a name only. Find every source yourself.
 
-For each candidate:
+Go in this order. The book count decides how many hours of talks are worth finding.
+
 1. **Books.** Open the publisher page or the author's own books page. List each book with its
    year and that URL. A book you can't find on a page goes in `not_found`.
-2. **Talks and podcasts.** Open each episode or video page. Write down the length shown on the
-   page in minutes, with the URL. Never estimate a length. If the page doesn't show one, write 0
-   and add the episode to `not_found`. Only count a recording someone can play. A conference
-   schedule slot or a webinar sign-up page shows a planned length, not a recording, so it counts
-   as 0. Keep going until you've listed at least 5 hours, or until you run out after 6 searches.
-3. **Distinctive terms.** List 3 to 6 terms or phrases that are theirs, each with the URL of a
+2. **Distinctive terms.** List 3 to 6 terms or phrases that are theirs, each with the URL of a
    page where they use it. A page by someone else that writes about them doesn't count.
-4. **Quotes.** Copy 2 or 3 real sentences from a page you opened, each under 30 words, with the
+3. **Quotes.** Copy 2 or 3 real sentences from a page you opened, each under 30 words, with the
    URL. Copy them word for word. Don't paraphrase.
+4. **Talks and podcasts, last.** Open each episode or video page. Write down the length shown on
+   the page in minutes, with the URL. Never estimate a length. If the page doesn't show one,
+   write 0 and add the episode to `not_found`. Only count a recording someone can play. A
+   conference schedule slot or a webinar sign-up page shows a planned length, not a recording, so
+   it counts as 0. Open the longest episodes first. Stop at the first of these:
+   - Fewer than 2 books: stop at 2 hours. High needs 2 books, so more hours can't change the
+     rating.
+   - 2 or more books: stop at 5 hours. That is all High needs.
+   - You have run 6 searches for talks. Return what you have, even if it's under the target.
 5. **Availability.** Say what is free to read or watch and what is behind a paywall.
 
 Return `evaluations` with those fields and `not_found`. Don't give a rating. The script works it
@@ -101,8 +105,11 @@ You pick 2 or 3 finalists from the strong candidates. Their ratings are already 
 sources. Don't change them.
 
 1. Read the brief, including the hypothetical situation in it.
-2. Pick 2 or 3 finalists. Weigh fit to the brief first, then the rating.
+2. Pick 2 or 3 finalists. Weigh fit to the brief first, then the rating. Don't prefer one Medium
+   over another for having more hours. The count stops at 2 hours for anyone with fewer than 2
+   books, so it says nothing about how much more they have.
 3. For each finalist, write:
+   - `name`: exactly as it is written in the evaluation.
    - `summary`: who they are and their approach, in 2 or 3 sentences.
    - `differentiation`: how they differ from each board member named as nearby in the brief.
    - `framework_potential`: 1 to 3 frameworks that could be built from their published method.
@@ -120,13 +127,18 @@ You fill in the report in the brief file. You get the run data as JSON.
 1. Read `report-template.md` in the same folder as this file. Then read the brief.
 2. Leave the Brief section as it is. Add the other sections after it, in the template's order.
 3. Fill every field from the run data only. Don't add a fact, a work or a quote that isn't in the
-   data.
-4. Build "What was skipped or not verified" from three places: `skipped`, every profile's
-   `unverified`, and every evaluation's `not_found`. Write "Nothing" only if all three are empty.
+   data. Aim for about 20 KB after the Brief section. Write it once, and don't go back to trim it
+   unless it's over 30 KB. `evidence_path` names a file that a
+   script fills with every source for every candidate, so don't copy the rest of the data in.
+4. Build "What was skipped or not verified" from three places: `skipped`, and the `unverified`
+   and `not_found` lists in the data. Those lists cover the finalists only. Keep an item when it
+   could change the choice or the rating, and give it one line. Write "Nothing" only if all three
+   are empty. End the section with the line that points at the evidence file.
 5. Fill the Run record from `agents_run` and `pages_opened`.
 6. Fill the Chat summary last. The main session pastes it to the user.
 
-If the run stopped before finalists, fill the sections up to Evaluation. Fill "What was skipped
+If the run stopped before finalists, fill the sections up to Evaluation. If one candidate rated
+High or Medium, put their Evidence lines under the Evaluation table. Fill "What was skipped
 or not verified", the Run record and the Chat summary too. In the Chat summary, say that fewer
 than 2 candidates rated High or Medium. Then give the three choices: widen the search, lower the
 bar, or go ahead with the best candidate.
@@ -140,9 +152,11 @@ read the brief. Look for problems.
 
 1. **Sections.** Is every section from the template there and filled? Is "What was skipped or
    not verified" present even when it says "Nothing"?
-2. **Ratings.** For each candidate in the Evaluation table, recount from the listed items using
-   the rubric. Do the books, minutes and terms each have a URL? Does the hour total equal the sum
-   of the minutes listed?
+2. **Ratings.** Compare the Evaluation table with the computed ratings you were given. Is every
+   candidate there, with the same books, hours, terms and rating? Then recount each finalist from
+   their Evidence lines. Does each item have a URL? Does the hour total equal the sum of the
+   minutes listed? The evidence file for the other candidates is written after this check, so a
+   missing file is not a problem.
 3. **Sources.** For each finalist, open 3 of their cited URLs: the first, one from the middle,
    and the last. Does each page support what the brief says it does? Is the book on the page?
    Is the length shown? Does the quote appear word for word?

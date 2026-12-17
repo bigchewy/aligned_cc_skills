@@ -347,3 +347,103 @@ def test_a_failed_evaluation_is_reported_as_skipped(tmp_path):
     skipped = " ".join(out["result"]["skipped"]).lower()
     assert "evaluat" in skipped
     assert out["result"]["status"] == "too_few"
+
+
+# --- speed and brief size (2026-12-16) -------------------------------------------
+# Five timed runs took 17 to 24 minutes and wrote briefs of 56 to 87 KB. Evaluators hunted for
+# 5 hours of talks for people whose book count already ruled out High, each group of three
+# candidates waited on its slowest member, and the brief carried every link for everyone.
+
+
+def test_each_agent_gets_one_candidate(tmp_path):
+    out = _run(tmp_path)
+    for role in ("profile", "evaluate"):
+        prompts = [c["prompt"] for c in out["calls"] if c["role"] == role]
+        assert len(prompts) == len(PEOPLE)
+        for prompt in prompts:
+            assert len([n for n in PEOPLE if n in prompt]) == 1
+
+
+def test_evaluator_counts_books_first_and_stops_when_hours_cannot_matter():
+    evaluate = _section(_read(PROMPTS), "## Evaluate")
+    flat = " ".join(evaluate.split())
+    assert flat.index("**Books.**") < flat.index("**Talks and podcasts, last.**")
+    assert "Fewer than 2 books: stop at 2 hours" in flat
+    assert "2 or more books: stop at 5 hours" in flat
+    assert "6 searches" in flat
+
+
+def test_finalists_agent_is_told_not_to_compare_capped_hours():
+    finalists = _section(_read(PROMPTS), "## Finalists")
+    assert "stops at 2 hours" in " ".join(finalists.split())
+
+
+def _write_prompt(out):
+    return next(c["prompt"] for c in out["calls"] if c["role"] == "write")
+
+
+def test_write_agent_gets_sources_only_for_the_finalists(tmp_path):
+    people = {name: dict(p) for name, p in PEOPLE.items()}
+    people["Cy Low"] = _person(books=1, minutes=90, terms=2)  # strong, but not picked
+    for name, person in people.items():
+        person["quotes"] = [{"text": f"quote by {name}", "url": "https://x"}]
+        person["not_found"] = [f"missing for {name}"]
+    out = _run(tmp_path, people=people)
+    prompt = _write_prompt(out)
+    chosen = {f["name"] for f in out["result"]["finalists"]}
+    assert len(chosen) == 2
+    for name in people:
+        # Everyone gets a row, so every name and rating is there.
+        assert name in prompt
+        assert (f"quote by {name}" in prompt) == (name in chosen)
+        assert (f"missing for {name}" in prompt) == (name in chosen)
+
+
+def test_the_result_still_holds_the_evidence_for_everyone(tmp_path):
+    result = _run(tmp_path)["result"]
+    assert {e["name"] for e in result["evaluations"]} == set(PEOPLE)
+    assert all(e["quotes"] for e in result["evaluations"])
+
+
+def test_check_agent_gets_the_computed_ratings(tmp_path):
+    out = _run(tmp_path, first_check_problems=["x"])
+    for call in out["calls"]:
+        if call["role"] == "check":
+            for name in PEOPLE:
+                assert name in call["prompt"]
+
+
+def test_problems_come_before_the_long_data_in_the_result(tmp_path):
+    # The finish notice cuts the result off after about 10 KB, so the main session must see these first.
+    keys = list(_run(tmp_path)["result"])
+    assert keys.index("problems") < keys.index("research")
+    assert keys.index("skipped") < keys.index("research")
+
+
+def test_template_keeps_sources_for_finalists_and_points_at_the_evidence_file():
+    text = _read(TEMPLATE)
+    assert ".evidence.md" in text
+    assert "20 KB" in text
+    assert "each with URL" not in _section(text, "## Evaluation")
+    assert "**Evidence:**" in _section(text, "## Finalists")
+
+
+def test_size_is_a_target_so_the_writer_does_not_spend_minutes_trimming():
+    # In a trial on 2026-12-16 a hard 20 KB limit doubled the writing time: the first draft was
+    # about 24 KB, and the agent made 25 more edits to get it to 19,989 bytes.
+    write = " ".join(_section(_read(PROMPTS), "## Write").split())
+    assert "Aim for about 20 KB" in write
+    assert "Write it once" in write
+    assert "over 30 KB" in write
+
+
+def test_both_paths_write_the_evidence_file():
+    text = _read(SKILL)
+    for heading in ("## Phases 2 to 6: Run the workflow", "## If the Workflow tool is not available"):
+        assert "node {base-directory}/evidence.js" in _section(text, heading)
+
+
+def test_skill_copies_the_script_somewhere_the_workflow_tool_can_read():
+    # Every first run from another project was refused: the plugin folder is outside the project.
+    section = " ".join(_section(_read(SKILL), "## Phases 2 to 6: Run the workflow").split())
+    assert "Copy `{base-directory}/workflow.js` into your scratchpad directory" in section
