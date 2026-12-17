@@ -1,6 +1,6 @@
 # Aligned
 
-A virtual board of advisors for running a company, inside Claude Code and Cowork. 60 expert personas and 103 structured frameworks for strategy, positioning, marketing, sales, product, leadership, and operations, picked for you by context.
+A virtual board of advisors for running a company, inside Claude Code and Cowork. 62 expert personas and 109 structured frameworks for strategy, positioning, marketing, sales, product, leadership, and operations, picked for you by context.
 
 [![MIT License](https://img.shields.io/badge/license-MIT-blue.svg)](LICENSE)
 [![Version](https://img.shields.io/badge/version-0.33.101-green.svg)](.claude-plugin/plugin.json)
@@ -43,7 +43,7 @@ Advisors and frameworks are organized around the seats in a real company. `/alig
 - [Published org chart](https://claude.ai/artifact/Gy9Hz3geUxwRmzMWrkxJaL)
 - Local pages: `skills/org-chart/pages/index.html` (B2B), `b2c.html`, and `background.html` (how the counts were made)
 
-Today marketing, product, sales, people, and the leadership team are well covered. Finance, legal, support, DevOps, and IT have nothing yet. That gap list is the roadmap for new advisors and frameworks.
+Today marketing, product, sales, people, and the leadership team are well covered. The board and head of finance seats are thin. Accounting, legal, support, DevOps, and IT have nothing yet. That gap list is the roadmap for new advisors and frameworks.
 
 ## What This Looks Like
 
@@ -84,7 +84,7 @@ claude --plugin-dir /path/to/aligned_cc_skills
 1. **Find your seat.** `/aligned:org-chart` shows which advisors and frameworks fit your role.
 2. **Converse with an advisor.** `/aligned:use-advisor April Dunford` and describe a positioning challenge. She runs her actual methodology.
 3. **Run a brainstorm.** `/aligned:brainstorming` with a real problem. The system detects your domain and selects relevant advisors for the critique panel.
-4. **Try a framework.** `/aligned:use-framework` to browse 103 structured decision frameworks with interactive, phase-gated walkthroughs.
+4. **Try a framework.** `/aligned:use-framework` to browse 109 structured decision frameworks with interactive, phase-gated walkthroughs.
 5. **Layer in context.** Add competitors, personas, and strategy docs to your project folder and point to them from your `CLAUDE.md`. The advisors bring your company context into every conversation.
 
 ## Reference
@@ -125,7 +125,7 @@ claude --plugin-dir /path/to/aligned_cc_skills
 
 ### Advisors
 
-60 advisor prompts ship in `advisors/prompts/`, registered in `advisors/registry.yaml` with each advisor's domains, best-for and not-for lines, and the calibration data the brainstorming critique panel uses to pick critics. Browse them in `docs/advisor-catalog.html`, or run `/aligned:use-advisor` with no name to list them.
+62 advisor prompts ship in `advisors/prompts/`, registered in `advisors/registry.yaml` with each advisor's domains, best-for and not-for lines, and the calibration data the brainstorming critique panel uses to pick critics. Browse them in `docs/advisor-catalog.html`, or run `/aligned:use-advisor` with no name to list them.
 
 Advisors built for a single client now live in that client's repo as project-local advisors (see below), so the plugin carries only advisors useful to any company.
 
@@ -133,7 +133,7 @@ To add an advisor, run `/aligned:add-advisor`.
 
 ### Frameworks
 
-103 frameworks live in `frameworks/<id>/` (each with `prompt.md`, examples, and anti-examples) and are registered in `frameworks/registry.yaml`. The largest categories are strategy (17), leadership (12), startup (10), psychology (10), and sales (8), followed by product design (7) and positioning (6). Browse them in `docs/framework-catalog.html`.
+109 frameworks live in `frameworks/<id>/` (each with `prompt.md`, examples, and anti-examples) and are registered in `frameworks/registry.yaml`. The largest categories are strategy (17), leadership (12), startup (10), psychology (10), and sales (8), followed by product design (7) and positioning (6). Browse them in `docs/framework-catalog.html`.
 
 Framework prompts are interactive scripts with hard WAIT points. Run them through `/aligned:use-framework`, one question at a time.
 
@@ -180,8 +180,8 @@ Semver, pre-1.0. `.claude-plugin/plugin.json` and `.claude-plugin/marketplace.js
 - The 6-step process helps you find the goal when you ask, explains the goal behind a ... on the goal box where you can also type, and offers a better-fit advisor once the goal is set.
 - New `/aligned:org-chart` skill with B2B and B2C org chart pages: every seat, its coverage, its jobs, and the command for each.
 - Narrowed to business and advisory work. Advisors built for single clients moved to those clients' repos as project-local advisors; nonprofit and solo-creator advisors were removed. Coach Eric is now a CEO coach.
-- New advisors since 0.33.1 include Adham Dannaway, Annie Duke, Jason Fried, Aleyda Solis, Michael Bolton, Adam Shostack, Michael Bierut, Cole Nussbaumer Knaflic, and Ethan Smith.
-- **60 advisors, 103 frameworks, 14 skills, 2 agents.**
+- New advisors since 0.33.1 include Adham Dannaway, Annie Duke, Jason Fried, Aleyda Solis, Michael Bolton, Adam Shostack, Michael Bierut, Cole Nussbaumer Knaflic, Ethan Smith, Bill Gurley, and Ben Horowitz.
+- **62 advisors, 109 frameworks, 14 skills, 2 agents.**
 
 #### 0.33.1: Green Suite (2026-08-14)
 - Test suite is fully green: fixed the `advisors/prompts/**` eval-surface

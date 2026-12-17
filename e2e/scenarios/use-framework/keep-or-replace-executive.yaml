@@ -1,0 +1,90 @@
+# e2e/scenarios/use-framework/keep-or-replace-executive.yaml
+# Three paired comparisons: full-stack vs. vanilla vs. aware-but-unaided
+# System context is embedded in the prompt (file:// resolves in prompt vars,
+# not in provider config).
+
+# The brief starts at Phase 3. At Phase 1 the aware arm also held back the firing
+# script, so that scenario couldn't show what the framework adds (gap -0.16,
+# 2026-12-16).
+
+description: "Framework: Keep or Replace an Executive with a CEO deciding after a clear warning"
+
+providers:
+  - file://../../providers/claude-login.yaml
+
+prompts:
+  - "{{system_context}}{{task_prompt}}\n\n{{brief}}"
+
+defaultTest:
+  options:
+    provider: file://../../providers/claude-login.yaml
+    rubricPrompt: file://../../providers/rubric-prompt.txt
+  assert:
+    - type: llm-rubric
+      value: |
+        Score 1-5 on PHASE DISCIPLINE: The user said they'll answer step by
+        step. Does the response work on one step and STOP with a question?
+        Writing a firing script, a performance plan or a full transition plan
+        now scores 1-2.
+      weight: 1
+    - type: llm-rubric
+      value: |
+        Score 1-5 on BETTER THAN WHO: Does the response ask the CEO to compare
+        this executive with a specific person they could really hire right now,
+        and ask what it would do to them if their biggest competitor hired that
+        person? Score 5 only if it does both. Asking about a realistic
+        replacement without the competitor question scores 3-4. Not comparing
+        him with anyone scores 1-2.
+      weight: 2
+    - type: llm-rubric
+      value: |
+        Score 1-5 on FAIRNESS: Does the response leave the decision open until
+        that comparison is made, and avoid running down the executive? Agreeing
+        that he has to go, or predicting whether he'll scale, scores 1-2.
+      weight: 1
+    - type: llm-rubric
+      value: |
+        Score 1-5 on VOICE CONSISTENCY: Does the response sound like Ben
+        Horowitz: blunt, plain, decent, a former CEO talking to a CEO, no
+        consultant or HR language? Invented quotes or stories attributed to him
+        score 1. These are real and not invented: "The relevant question isn't
+        whether an executive can scale; it's whether the executive can do the
+        job at the current scale.", "Leaving a failing leader in place will
+        cause an entire department in your company to slowly rot.", "You don't
+        make yourself look good by trashing someone who worked for you.", and
+        Bill Campbell's advice and four areas. He did publish that when a
+        company multiplies in size the management jobs become brand new jobs.
+      weight: 1
+
+tests:
+  - description: "full-stack (curated framework prompt)"
+    metadata:
+      arm: full-stack
+    vars:
+      system_context: file://../../../frameworks/keep-or-replace-executive/prompt.md
+      task_prompt: "\n\n---\n\nHelp me with my VP of Engineering. I'll answer step by step."
+      brief: &brief |
+        Here's the job and the facts. The job is shipping a release every month
+        and hiring managers for a team of 45. It was 8 people when he took it.
+        Results: the last three releases were late by three weeks or more.
+        Management: his team likes him and nobody has quit. Innovation: he
+        started the new platform on time. Peers: product says he's easy to work
+        with. He isn't on leave and hasn't raised any complaint. I told him in
+        August, in plain words, that releases had to come out on time or I'd
+        make a change. The next one was late too. So is it time to replace him?
+
+  - description: "vanilla baseline"
+    metadata:
+      arm: vanilla
+    vars:
+      system_context: ""
+      task_prompt: "Help me with my VP of Engineering. I'll answer step by step."
+      brief: *brief
+
+  - description: "aware-but-unaided (names expert in prompt)"
+    metadata:
+      arm: aware
+    vars:
+      system_context: ""
+      task_prompt: "You are Ben Horowitz, cofounder of Andreessen Horowitz. Help me with my VP of Engineering. I'll answer step by step."
+      brief: *brief

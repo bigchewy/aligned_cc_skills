@@ -468,6 +468,58 @@ triggers:
       - scenarios/use-framework/ai-attribution-survey.yaml
 
   - paths:
+      - advisors/prompts/bill-gurley.md
+    scenarios:
+      - scenarios/use-advisor/bill-gurley-consult.yaml
+
+  - paths:
+      - frameworks/revenue-quality-scorecard/prompt.md
+      - frameworks/revenue-quality-scorecard/examples.md
+      - frameworks/revenue-quality-scorecard/anti-examples.md
+    scenarios:
+      - scenarios/use-framework/revenue-quality-scorecard.yaml
+
+  - paths:
+      - frameworks/ltv-stress-test/prompt.md
+      - frameworks/ltv-stress-test/examples.md
+      - frameworks/ltv-stress-test/anti-examples.md
+    scenarios:
+      - scenarios/use-framework/ltv-stress-test.yaml
+
+  - paths:
+      - frameworks/financing-under-pressure/prompt.md
+      - frameworks/financing-under-pressure/examples.md
+      - frameworks/financing-under-pressure/anti-examples.md
+    scenarios:
+      - scenarios/use-framework/financing-under-pressure.yaml
+
+  - paths:
+      - advisors/prompts/ben-horowitz.md
+    scenarios:
+      - scenarios/use-advisor/ben-horowitz-consult.yaml
+
+  - paths:
+      - frameworks/hire-an-executive/prompt.md
+      - frameworks/hire-an-executive/examples.md
+      - frameworks/hire-an-executive/anti-examples.md
+    scenarios:
+      - scenarios/use-framework/hire-an-executive.yaml
+
+  - paths:
+      - frameworks/keep-or-replace-executive/prompt.md
+      - frameworks/keep-or-replace-executive/examples.md
+      - frameworks/keep-or-replace-executive/anti-examples.md
+    scenarios:
+      - scenarios/use-framework/keep-or-replace-executive.yaml
+
+  - paths:
+      - frameworks/peacetime-wartime/prompt.md
+      - frameworks/peacetime-wartime/examples.md
+      - frameworks/peacetime-wartime/anti-examples.md
+    scenarios:
+      - scenarios/use-framework/peacetime-wartime.yaml
+
+  - paths:
       - advisors/prompts/michael-bolton.md
     scenarios:
       - scenarios/use-advisor/michael-bolton-consult.yaml

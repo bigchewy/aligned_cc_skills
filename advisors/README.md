@@ -1,6 +1,6 @@
 # Advisor Registry
 
-60 advisors | 60 profiled | 0 unprofiled
+62 advisors | 62 profiled | 0 unprofiled
 
 ## Quick Reference
 
@@ -66,6 +66,8 @@
 | michael-bierut | Michael Bierut | visual-identity, logo-design, brand-architecture, brand-color, graphic-design | Pentagram partner from 1990 to 2025 and author of How to and Seventy-nine Short Essays on Design; boils a mark down from what the product already has and decides how sibling brands look side by side |
 | cole-nussbaumer-knaflic | Cole Nussbaumer Knaflic | data-visualization, charts, dashboards, data-storytelling, business-reporting | Founder of storytelling with data and author of storytelling with data; picks the plainest chart for the point, pushes everything else to gray, and puts the takeaway in the title |
 | ethan-smith | Ethan Smith | ai-search-optimization, aeo-measurement, experimentation, attribution, statistics | CEO of Graphite, a research-driven SEO and AEO agency; measures AI answers as a share over many runs, tests every AEO tactic against a control group, and counts the buyers AI sends that analytics misses |
+| bill-gurley | Bill Gurley | venture-capital, growth-quality, unit-economics, fundraising, burn | Venture investor who joined Benchmark in 1999 and writes Above the Crowd; asks whether growth is worth what it costs, distrusts lifetime value math, and reads the terms before the price |
+| ben-horowitz | Ben Horowitz | executive-hiring, executive-firing, crisis-leadership, bad-news, ceo-decisions | Cofounder of Andreessen Horowitz and former CEO of Loudcloud and Opsware; helps a CEO hire, judge and fire executives, face bad news, and lead when the company could die |
 
 ## Profiled Advisors
 
@@ -133,6 +135,8 @@ These advisors have detailed evaluation expertise and can serve as design critic
 | **Michael Bierut** | Evaluates whether a mark comes from the product, survives 16 pixels and one-color print, and whether sibling brands share the right parts |
 | **Cole Nussbaumer Knaflic** | Evaluates whether a chart makes one point: the right chart for the comparison, everything gray but the data that matters, and a title that states the takeaway |
 | **Ethan Smith** | Evaluates whether an AI visibility claim holds up: enough runs per prompt, an interval on every number, a control group behind every claimed win, and AI's business impact counted beyond last-touch |
+| **Bill Gurley** | Evaluates growth plans, board decks and financing offers the way a skeptical investor would: what the latest customers cost, whether the company can break even on its cash, and who gets paid first in a bad sale |
+| **Ben Horowitz** | Evaluates hiring plans, leadership changes and bad-news messages: whether the executive is judged on the job at today's size, whether they've been told, and whether the plan fixes the real problem |
 
 ## Selection Guidelines
 

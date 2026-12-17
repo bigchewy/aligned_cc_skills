@@ -56,7 +56,7 @@ layers:
         name: Org design and people
         note: Who owns what, whether each person is in the right seat, and whether they work at the level the seat needs.
         start: rules-of-structure
-        frameworks: [rules-of-structure, psiu-role-fit, performance-standards-by-level]
+        frameworks: [rules-of-structure, psiu-role-fit, performance-standards-by-level, hire-an-executive, keep-or-replace-executive]
       - id: learning
         name: Learning and change
         note: When people know what to do and still do not do it.
@@ -71,7 +71,7 @@ layers:
         name: Strategy
         note: Which stage the company is in, what is hard, and what we will do about it.
         start: lifecycle-strategy
-        frameworks: [lifecycle-strategy, finding-the-crux, kernel-of-good-strategy, proximate-objectives, four-quadrant-focus]
+        frameworks: [lifecycle-strategy, finding-the-crux, kernel-of-good-strategy, proximate-objectives, four-quadrant-focus, peacetime-wartime, revenue-quality-scorecard, financing-under-pressure]
       - id: operations
         name: Operations
         note: Fix a process that keeps breaking.
@@ -101,7 +101,7 @@ layers:
         name: Marketing and growth
         note: Get found, turn visitors into customers, and run growth experiments.
         start: storybrand-homepage
-        frameworks: [storybrand-homepage, content-inc-model, why-my-page-doesnt-rank, ai-search-optimization-checklist, runs-per-prompt, find-the-five-percent, ai-attribution-survey, insane-honesty, growth-hacking-process, ice-prioritization, 3b-behavioral-design, cognitive-friction-audit, homer-vs-spock, science-of-design]
+        frameworks: [storybrand-homepage, content-inc-model, why-my-page-doesnt-rank, ai-search-optimization-checklist, runs-per-prompt, find-the-five-percent, ai-attribution-survey, insane-honesty, growth-hacking-process, ice-prioritization, 3b-behavioral-design, cognitive-friction-audit, homer-vs-spock, science-of-design, ltv-stress-test]
       - id: sales
         name: Sales
         note: Find where revenue leaks and fix it.

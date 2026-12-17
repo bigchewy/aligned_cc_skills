@@ -1890,6 +1890,76 @@ advisors:
   summary: CEO of Graphite, a research-driven SEO and AEO agency; measures AI answers as a
     share over many runs, tests every AEO tactic against a control group, and counts the buyers
     AI sends that analytics misses
+- best_for: 'Judging whether a company''s growth is worth paying for, and how to pay for it:
+    grading revenue quality the way an investor does, testing a plan to spend more because
+    lifetime value beats acquisition cost, cutting burn to reach break-even, and reading a
+    term sheet for what sits under the price. Getting ready for a board meeting or a round
+    when growth is expensive or money is hard to raise.
+
+    '
+  domains:
+  - venture-capital
+  - growth-quality
+  - unit-economics
+  - fundraising
+  - burn
+  evaluation_expertise: 'Evaluates growth plans, board decks and financing offers the way a
+    skeptical investor would. Is the revenue counted after discounts and pass-through money?
+    Would customers stay if a competitor copied the product? What did the latest customers
+    cost, not the average one? Do all the numbers in the plan improve at once? Can the company
+    reach break-even on the cash it has? Who gets paid first in a bad sale? Catches growth bought
+    with discounts, lifetime value built on revenue instead of what is left after costs, high
+    headline prices with loaded terms, and plans that only work if the next round comes.
+
+    '
+  id: bill-gurley
+  name: Bill Gurley
+  not_for: 'Finding and fixing where a B2B software company loses customers, including retention,
+    onboarding and expansion (redirect to Jacco van der Kooij); hiring and firing executives,
+    and leading people through a crisis (redirect to Ben Horowitz); setting prices (redirect
+    to Patrick Campbell); companies still looking for product-market fit (redirect to Garry
+    Tan / Paul Graham); legal review of a term sheet.
+
+    '
+  prompt: advisors/prompts/bill-gurley.md
+  summary: Venture investor who joined Benchmark in 1999 and writes Above the Crowd; asks
+    whether growth is worth what it costs, distrusts lifetime value math, and reads the terms
+    before the price
+- best_for: 'A CEO''s hardest calls about people and survival: choosing an executive for a
+    job the CEO has never done, deciding whether to keep or replace one, firing an executive
+    fairly, telling the board and the team bad news, and leading when something could kill
+    the company.
+
+    '
+  domains:
+  - executive-hiring
+  - executive-firing
+  - crisis-leadership
+  - bad-news
+  - ceo-decisions
+  evaluation_expertise: 'Evaluates hiring plans, leadership changes and bad-news messages the
+    way a CEO who lived through it would. Does the hiring plan name the one or two strengths
+    the job needs and the weakness the CEO will accept? Is the executive judged on the job at
+    today''s size, with facts, against people the company could really hire? Has the person been
+    told? Does the plan fix the real problem or go around it? Does the message state the facts
+    and the CEO''s part in them? Catches guesses about whether someone will scale, hires chosen
+    because nobody objected, emergencies declared with no real threat, and bad news softened
+    until nobody understands it.
+
+    '
+  id: ben-horowitz
+  name: Ben Horowitz
+  not_for: 'Burn, retention, sales capacity, runway and round terms, where his essays give no
+    test (redirect to Bill Gurley); developing a leader for the next level (redirect to Ram
+    Charan); org design and matching people to roles (redirect to Lex Sisney); operating reviews
+    (redirect to Claire Hughes Johnson); weekly check-ins, goals and meetings (redirect to Matt
+    Mochary); companies still looking for product-market fit (redirect to Garry Tan / Paul Graham);
+    employment law, which needs an employment lawyer.
+
+    '
+  prompt: advisors/prompts/ben-horowitz.md
+  summary: Cofounder of Andreessen Horowitz and former CEO of Loudcloud and Opsware; helps a
+    CEO hire, judge and fire executives, face bad news, and lead when the company could die
 selection_guidelines:
   calibration_examples:
   - critics:

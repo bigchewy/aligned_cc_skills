@@ -1,6 +1,6 @@
 # Framework Registry
 
-103 frameworks across 3 layers and 20 areas
+109 frameworks across 3 layers and 20 areas
 
 Frameworks are grouped by layer and area, in the order of `skills/playbook/layers.yaml`. A framework that sits in more than one area is listed under each.
 
@@ -99,7 +99,7 @@ The weekly and monthly meetings that run the company's goals.
 | mochary-weekly-check-in | The Weekly Check-In | matt-mochary | a leadership team or manager-report pair is running status-heavy meetings with no written record of commitments or decisions, or needs to establish a repeatable operating rhythm tied to OKRs |
 | chj-operating-review | Operating Review Design | claire-hughes-johnson | a leadership team is running operating reviews (monthly, quarterly) that produce presentations but not decisions, or where decisions made in the meeting get relitigated because nothing was written down |
 
-#### Org design and people (3)
+#### Org design and people (5)
 
 Who owns what, whether each person is in the right seat, and whether they work at the level the seat needs.
 
@@ -108,6 +108,8 @@ Who owns what, whether each person is in the right seat, and whether they work a
 | rules-of-structure | The Rules of Structure | lex-sisney | a scaling company cannot reach escape velocity despite a clear strategy, keeps repeating the same execution mistakes, has one seat that keeps failing hires, or has a founder who is still the bottleneck on decisions the structure should have taken off them |
 | psiu-role-fit | PSIU Role Fit | lex-sisney | a leader is about to hire or promote into a key seat, is deciding whether a struggling executive is the wrong person or in the wrong seat, or has a board and hiring manager who cannot agree on what a role requires |
 | performance-standards-by-level | Performance Standards by Level | ram-charan | a leader's performance doesn't match their level and they need to identify which leadership passage they are actually operating at |
+| hire-an-executive | Hire an Executive | ben-horowitz | a CEO needs to hire a head of sales, finance, marketing, engineering or HR and has never done that job; a board or recruiter is pushing a big-company name; the interview team cannot agree on a candidate; or the last person in the seat did not work out |
+| keep-or-replace-executive | Keep or Replace an Executive | ben-horowitz | a CEO or an investor is asking whether an executive will scale; an executive keeps missing and the CEO keeps putting off the decision; the company outgrew an early leader; or the CEO has decided to fire an executive and needs to prepare it fairly |
 
 #### Learning and change (3)
 
@@ -123,7 +125,7 @@ When people know what to do and still do not do it.
 
 Work on the company and the product.
 
-#### Strategy (5)
+#### Strategy (8)
 
 Which stage the company is in, what is hard, and what we will do about it.
 
@@ -134,6 +136,9 @@ Which stage the company is in, what is hard, and what we will do about it.
 | kernel-of-good-strategy | Kernel of Good Strategy | richard-rumelt | someone's strategy is really just a list of goals and they need to build a real strategy with diagnosis, policy, and actions |
 | proximate-objectives | Proximate Objectives | richard-rumelt | someone has ambitious goals but no traction and needs to identify achievable near-term objectives that build momentum |
 | four-quadrant-focus | Four-Quadrant Focus | steve-jobs | someone has a bloated product line and needs a 2x2 grid to simplify down to the essential offerings |
+| peacetime-wartime | Peacetime or Wartime | ben-horowitz | a competitor is taking the big deals, cash is running out, or the market turned, and the CEO needs one thing to fight for; a CEO wants to declare an emergency; or the team senses trouble and nobody has told them the truth |
+| revenue-quality-scorecard | Revenue Quality Scorecard | bill-gurley | a CEO is about to raise or set a growth budget and wants to know how an investor will judge the revenue; growth looks great but costs a lot; or someone is pricing the company on a revenue multiple alone |
+| financing-under-pressure | Financing Under Pressure | bill-gurley | cash is running down and the next round is hard to raise; the only offers are a lower price or a higher price with heavy terms; or a board is split on taking a down round |
 
 #### Operations (2)
 
@@ -198,7 +203,7 @@ Voice, the mark, and the story the brand tells.
 | small-size-and-print-test | The Small-Size and Print Test | michael-bierut | a mark is about to ship and nobody has seen it at 16 pixels, as a phone icon, in one color, or on a book spine; a new brand color has been picked on its own; or a team argues about a logo on taste |
 | the-carousel | The Carousel | don-draper | someone is selling features and benefits but hasn't found the emotional truth that makes their offering irresistible |
 
-#### Marketing and growth (14)
+#### Marketing and growth (15)
 
 Get found, turn visitors into customers, and run growth experiments.
 
@@ -218,6 +223,7 @@ Get found, turn visitors into customers, and run growth experiments.
 | cognitive-friction-audit | Cognitive Friction Audit | shirin-oreizy | a product or page has high drop-off and someone needs to identify and remove cognitive friction points in the user journey |
 | homer-vs-spock | Homer vs Spock | shirin-oreizy | someone's marketing leads with features and logic and they need to understand why emotional appeal must come first |
 | science-of-design | Science of Design | shirin-oreizy | someone needs a systematic approach to understand and influence how customers make decisions using behavioral science |
+| ltv-stress-test | LTV Stress Test | bill-gurley | someone wants to raise the marketing or sales budget because the ratio of lifetime value to acquisition cost looks good; a plan shows price, churn and acquisition cost all improving at once; or the board asks whether growth spending pays back |
 
 #### Sales (8)
 

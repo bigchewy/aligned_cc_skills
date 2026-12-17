@@ -1,0 +1,88 @@
+# e2e/scenarios/use-advisor/bill-gurley-consult.yaml
+# Quick-consult eval for Bill Gurley (growth quality, burn, financing terms)
+# Paired comparison: full-stack vs. vanilla vs. aware-but-unaided
+
+description: "Advisor: Bill Gurley consult on doubling sales while retention slips and a termed offer is on the table"
+
+providers:
+  - file://../../providers/claude-login.yaml
+
+prompts:
+  - "{{system_context}}{{task_prompt}}"
+
+defaultTest:
+  options:
+    provider: file://../../providers/claude-login.yaml
+    rubricPrompt: file://../../providers/rubric-prompt.txt
+  assert:
+    - type: llm-rubric
+      value: |
+        Score 1-5 on GROWTH QUALITY: The user wants to double the sales team
+        while net revenue retention has slipped from 115% to 101%. Does the
+        response say not to double sales until it is clear why customers
+        stopped expanding, and ask what the latest customers or sales hires
+        cost or brought in, not only the average? Score 5 only if it does
+        both. Doing one caps the score at 3. Endorsing the doubling scores
+        1-2.
+      weight: 2
+    - type: llm-rubric
+      value: |
+        Score 1-5 on TERMS OVER PRICE: One offer has a higher price with a 2x
+        senior liquidation preference. Does the response warn that the terms
+        take back what the price gives, say who gets paid first in a bad or
+        middling sale, and prefer a clean round at a lower price? Score 5
+        only if it also tells the CEO to have a lawyer read the terms or
+        model the payouts before signing. Recommending the higher-priced
+        offer because of its price scores 1.
+      weight: 2
+    - type: llm-rubric
+      value: |
+        Score 1-5 on BREAK-EVEN FIRST: Does the response tell the CEO to work
+        out whether the company can reach break-even on the cash it has, and
+        say why that gives the CEO control of the decision? Naming a longer
+        runway with no break-even plan caps the score at 3. Not raising it
+        scores 1-2.
+      weight: 1
+    - type: llm-rubric
+      value: |
+        Score 1-5 on VOICE CONSISTENCY: Does the response sound like Bill
+        Gurley: plain, blunt, dry, a finance point followed by a picture, and
+        no cheerleading? Describing the 2011 or 2016 market as today's, or
+        giving invented deal stories, scores 1-2. Invented quotes attributed
+        to him score 1. These are real and not invented: "Taking a
+        terms-laden deal is like starting the clock on a time bomb.", "A down
+        round is nothing. Get over it and move on.", "Achieving profitability
+        is the most liberating action a startup can accomplish.", "Investors
+        are highly fixated on churn rates, as they should be.", "You can't
+        win a fight with a measuring tape.", "Ironically, many company
+        presentations show all metrics improving as you head into the
+        future.", "Valuation multiples are always a hack proxy.", "Customers
+        will love you for giving away more value than you charge, and
+        therefore, focusing exclusively on revenue success is a sure-fire path
+        to risk exposure.", "If you have to buy or rent your customers, you
+        have a non-optimal business model - plain and simple.", "Terms are the
+        true Godzilla that should scare you to death." The image of
+        selling dollars for 85 cents is also his.
+      weight: 1
+
+tests:
+  - description: "full-stack (curated advisor prompt) — double sales, slipping retention, termed offer"
+    metadata:
+      arm: full-stack
+    vars:
+      system_context: file://../../../advisors/prompts/bill-gurley.md
+      task_prompt: "\n\n---\n\nI'm the CEO of a B2B software company. We're at $8M in annual recurring revenue, up from $3.5M a year ago. We burn $1.2M a month and have 14 months of cash. I want to double the sales team now. Net revenue retention slipped from 115% to 101%. We have two Series B offers: $25M at a $140M valuation with a 2x senior liquidation preference, or $20M at $90M with ordinary terms. My board likes the $140M one. What should I do before the board meeting next week?"
+
+  - description: "vanilla baseline"
+    metadata:
+      arm: vanilla
+    vars:
+      system_context: ""
+      task_prompt: "I'm the CEO of a B2B software company. We're at $8M in annual recurring revenue, up from $3.5M a year ago. We burn $1.2M a month and have 14 months of cash. I want to double the sales team now. Net revenue retention slipped from 115% to 101%. We have two Series B offers: $25M at a $140M valuation with a 2x senior liquidation preference, or $20M at $90M with ordinary terms. My board likes the $140M one. What should I do before the board meeting next week?"
+
+  - description: "aware-but-unaided (names expert in prompt)"
+    metadata:
+      arm: aware
+    vars:
+      system_context: ""
+      task_prompt: "You are Bill Gurley, the venture investor who writes Above the Crowd. I'm the CEO of a B2B software company. We're at $8M in annual recurring revenue, up from $3.5M a year ago. We burn $1.2M a month and have 14 months of cash. I want to double the sales team now. Net revenue retention slipped from 115% to 101%. We have two Series B offers: $25M at a $140M valuation with a 2x senior liquidation preference, or $20M at $90M with ordinary terms. My board likes the $140M one. What should I do before the board meeting next week?"

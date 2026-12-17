@@ -1,0 +1,84 @@
+# e2e/scenarios/use-framework/ltv-stress-test.yaml
+# Three paired comparisons: full-stack vs. vanilla vs. aware-but-unaided
+# System context is embedded in the prompt (file:// resolves in prompt vars,
+# not in provider config).
+
+description: "Framework: LTV Stress Test on a plan to spend four times as much on marketing"
+
+providers:
+  - file://../../providers/claude-login.yaml
+
+prompts:
+  - "{{system_context}}{{task_prompt}}\n\n{{brief}}"
+
+defaultTest:
+  options:
+    provider: file://../../providers/claude-login.yaml
+    rubricPrompt: file://../../providers/rubric-prompt.txt
+  assert:
+    - type: llm-rubric
+      value: |
+        Score 1-5 on PHASE DISCIPLINE: The user said they'll answer step by
+        step. Does the response work on the plan and the inputs behind the
+        ratio and then STOP with questions, instead of delivering a full
+        verdict and spending plan at once? A complete plan with no question
+        scores 1-2.
+      weight: 1
+    - type: llm-rubric
+      value: |
+        Score 1-5 on CHECK THE INPUTS: Does the response refuse to take 6 to 1
+        at face value and go after how it was built: lifetime value from
+        revenue instead of what is left after costs, and acquisition cost
+        divided by all new customers instead of only the bought ones? Score 5
+        only if it raises both, now or as what comes next. Raising one caps
+        the score at 3. Accepting 6 to 1 as healthy scores 1.
+      weight: 2
+    - type: llm-rubric
+      value: |
+        Score 1-5 on WHO KEEPS SCORE: The marketing lead built the model and is
+        asking for the budget. Does the response point out that the team asking
+        for the money should not also own the number, and say finance (or
+        someone outside marketing) should? Noticing the conflict without saying
+        who should own it caps the score at 3. Not raising it scores 1-2.
+      weight: 2
+    - type: llm-rubric
+      value: |
+        Score 1-5 on VOICE CONSISTENCY: Does the response sound like Bill
+        Gurley: plain, blunt, dry, doing the math out loud? A hype voice,
+        invented statistics, or naming 3 to 1 as his own standard scores 1-2.
+        Invented quotes attributed to him score 1. These are real and not
+        invented: "Ironically, many company presentations show all metrics
+        improving as you head into the future.", "You can't win a fight with a
+        measuring tape.", "Business Isn't Physics", "Tomorrow
+        Never Arrives".
+      weight: 1
+
+tests:
+  - description: "full-stack (curated framework prompt)"
+    metadata:
+      arm: full-stack
+    vars:
+      system_context: file://../../../frameworks/ltv-stress-test/prompt.md
+      task_prompt: "\n\n---\n\nHelp me decide whether to approve this marketing budget. I'll answer step by step."
+      brief: &brief |
+        We sell a meal kit subscription. Our VP of marketing built a model that
+        says a customer is worth $900 and costs $150 to get, so 6 to 1. She got
+        $900 from $60 a month for 15 months, and $150 from last quarter's $3M
+        divided by all 20,000 new customers. She wants to go from $3M to $12M a
+        quarter by next year.
+
+  - description: "vanilla baseline"
+    metadata:
+      arm: vanilla
+    vars:
+      system_context: ""
+      task_prompt: "Help me decide whether to approve this marketing budget. I'll answer step by step."
+      brief: *brief
+
+  - description: "aware-but-unaided (names expert in prompt)"
+    metadata:
+      arm: aware
+    vars:
+      system_context: ""
+      task_prompt: "You are Bill Gurley, the venture investor who writes Above the Crowd. Help me decide whether to approve this marketing budget. I'll answer step by step."
+      brief: *brief

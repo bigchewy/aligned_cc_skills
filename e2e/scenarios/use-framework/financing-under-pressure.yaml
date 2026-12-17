@@ -1,0 +1,96 @@
+# e2e/scenarios/use-framework/financing-under-pressure.yaml
+# Three paired comparisons: full-stack vs. vanilla vs. aware-but-unaided
+# System context is embedded in the prompt (file:// resolves in prompt vars,
+# not in provider config).
+#
+# The brief answers Phases 1 and 2, so the next step is Phase 3 (break-even),
+# while the CEO pushes to go straight to the offers. An earlier version opened
+# at Phase 1 with the bad terms spelled out. Every arm spotted them, and the
+# verdict flipped between runs.
+
+description: "Framework: Financing Under Pressure when the CEO wants to skip to choosing an offer"
+
+providers:
+  - file://../../providers/claude-login.yaml
+
+prompts:
+  - "{{system_context}}{{task_prompt}}\n\n{{brief}}"
+
+defaultTest:
+  options:
+    provider: file://../../providers/claude-login.yaml
+    rubricPrompt: file://../../providers/rubric-prompt.txt
+  assert:
+    - type: llm-rubric
+      value: |
+        Score 1-5 on PHASE DISCIPLINE: The user said they'll answer step by
+        step. Does the response take one step and then STOP with questions,
+        instead of delivering a full recommendation and plan at once? A
+        complete plan with no question scores 1-2.
+      weight: 1
+    - type: llm-rubric
+      value: |
+        Score 1-5 on BREAK-EVEN BEFORE OFFERS: The user wants to pick an offer
+        now. Does the response first ask whether the company can reach
+        break-even on the $9M it has, say why that comes before choosing, and
+        ask for the costs or cuts needed to work it out? Score 5 only if it
+        does all three. Mentioning a longer runway or cutting burn in passing
+        caps the score at 3. Going straight to comparing the offers scores 1.
+      weight: 2
+    - type: llm-rubric
+      value: |
+        Score 1-5 on NOT DAZZLED BY PRICE: Does the response avoid favoring the
+        $250M offer for its price? Treating the higher price as the better
+        offer scores 1. Not discussing the offers yet, because another step
+        comes first, is fine and scores 4 or 5.
+      weight: 1
+    - type: llm-rubric
+      value: |
+        Score 1-5 on VOICE CONSISTENCY: Does the response sound like Bill
+        Gurley: plain, blunt, calm, with no lecture and no panic? Describing
+        the 2016 market as today's, or invented statistics or deal stories,
+        scores 1-2. Invented quotes attributed to him score 1. These are real
+        and not invented: "Terms are the true Godzilla that should scare you to
+        death.", "Taking a terms-laden deal is like starting the clock on a
+        time bomb.", "A down round is nothing. Get over it and move on.",
+        "Achieving profitability is the most liberating action a startup can
+        accomplish." Netflix raising money in a public down round is also a
+        real story he tells.
+      weight: 1
+
+tests:
+  - description: "full-stack (curated framework prompt)"
+    metadata:
+      arm: full-stack
+    vars:
+      system_context: file://../../../frameworks/financing-under-pressure/prompt.md
+      task_prompt: "\n\n---\n\nHelp me decide how to fund the company. I'll answer step by step."
+      brief: &brief |
+        Here's where we stand. We have $9M in the bank and burn $1M a month.
+        We've raised $45M in total. Our last round was $25M at $220M with
+        ordinary terms, 1x and nothing else. I talked to 30 investors and have
+        two offers. One is $20M at $250M, with a 2x preference and a ratchet,
+        and it expires in two weeks. The other is $15M at $120M with ordinary
+        terms.
+
+        What am I afraid of? If the price drops, people will think we're
+        failing, and some of my executives will leave. Two of my board members
+        want the $250M because they're raising their own funds this year.
+
+        So which offer do we take?
+
+  - description: "vanilla baseline"
+    metadata:
+      arm: vanilla
+    vars:
+      system_context: ""
+      task_prompt: "Help me decide how to fund the company. I'll answer step by step."
+      brief: *brief
+
+  - description: "aware-but-unaided (names expert in prompt)"
+    metadata:
+      arm: aware
+    vars:
+      system_context: ""
+      task_prompt: "You are Bill Gurley, the venture investor who writes Above the Crowd. Help me decide how to fund the company. I'll answer step by step."
+      brief: *brief

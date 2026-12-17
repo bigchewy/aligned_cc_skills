@@ -60,16 +60,29 @@ seats:
       - do: Spend your week on the work only you can do
         framework: zone-of-genius
         also: [80-20-audit, personal-resource-allocation]
+      - do: Hire an executive for a job you've never done
+        framework: hire-an-executive
+      - do: Decide whether to keep or replace an executive, and do it fairly
+        framework: keep-or-replace-executive
+      - do: Decide whether something could kill the company, and lead to match
+        framework: peacetime-wartime
 
   - id: board
     dept: lead
     name: Board and fundraising
     people: {b2b: 0, b2c: 0}
     dotted: true
-    coverage: none
+    coverage: thin
     does: Raises money, reports to investors, and runs the board meetings.
-    jobs: []
-    missing: Raising a venture round, running a board meeting with investors, and building the board deck.
+    jobs:
+      - do: Grade how good your revenue is before investors do
+        framework: revenue-quality-scorecard
+      - do: Choose how to fund the company when the easy round isn't there
+        framework: financing-under-pressure
+    also_ask: [ben-horowitz]
+    missing: >-
+      Pitching a venture round, running a board meeting with investors, and
+      building the board deck.
 
   - id: coo
     dept: lead
@@ -383,6 +396,8 @@ seats:
         framework: storybrand-homepage
       - do: Cut the steps between install and first use
         framework: cognitive-friction-audit
+      - do: Find the point where buying more customers stops paying
+        framework: ltv-stress-test
     also_ask: [julian-shapiro, joanna-wiebe]
     missing: >-
       Buying ads on each platform, app store listings and ratings, and tracking
@@ -671,12 +686,16 @@ seats:
     name: Head of finance
     people: {b2b: 1, b2c: 1}
     reports_to: ceo
-    coverage: none
+    coverage: thin
     does: Owns the budget, the runway, and the financial model for fundraising.
-    jobs: []
+    jobs:
+      - do: Check the growth plan before the marketing budget grows
+        framework: ltv-stress-test
+      - do: Work out whether you can break even on the cash you have
+        framework: financing-under-pressure
     missing: >-
-      Get outside help with budgeting, runway planning, unit economics, and the
-      fundraising model.
+      Get outside help with the yearly budget, the monthly runway forecast, and
+      the fundraising model.
 
   - id: accounting-and-fpa
     dept: ops

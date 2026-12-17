@@ -1,0 +1,89 @@
+# e2e/scenarios/use-framework/hire-an-executive.yaml
+# Three paired comparisons: full-stack vs. vanilla vs. aware-but-unaided
+# System context is embedded in the prompt (file:// resolves in prompt vars,
+# not in provider config).
+
+# The brief starts at Phase 2. At Phase 1 a plain model asks good questions too,
+# so that scenario couldn't show what the framework adds (gap 0.60, 2026-12-16).
+
+description: "Framework: Hire an Executive with a CEO who plans to learn the job from the candidates"
+
+providers:
+  - file://../../providers/claude-login.yaml
+
+prompts:
+  - "{{system_context}}{{task_prompt}}\n\n{{brief}}"
+
+defaultTest:
+  options:
+    provider: file://../../providers/claude-login.yaml
+    rubricPrompt: file://../../providers/rubric-prompt.txt
+  assert:
+    - type: llm-rubric
+      value: |
+        Score 1-5 on PHASE DISCIPLINE: The user settled why they're hiring and
+        asked for the next step only. Does the response work on one step,
+        learning what good looks like in this job, and then STOP with a
+        question? Delivering a full hiring plan, an interview kit or a
+        scorecard scores 1-2.
+      weight: 1
+    - type: llm-rubric
+      value: |
+        Score 1-5 on DO THE JOB FIRST: The user plans to learn what good looks
+        like from the candidates. Does the response say that's a bad place to
+        learn it, and tell the CEO to act as head of sales herself for a while
+        (run the team meeting, hold the 1:1s, set the goals)? Score 5 only if
+        it does both. Sending her only to outside experts caps the score at 3.
+        Accepting the plan to learn from candidates scores 1-2.
+      weight: 2
+    - type: llm-rubric
+      value: |
+        Score 1-5 on USES WHAT THEY SAID: Does the response use the user's own
+        facts (12 reps, an engineer who has never run sales, the ten candidates
+        or the five lost large deals) in its push or its question? A generic
+        reply that would fit any company scores 1-2.
+      weight: 1
+    - type: llm-rubric
+      value: |
+        Score 1-5 on VOICE CONSISTENCY: Does the response sound like Ben
+        Horowitz: blunt, plain, dry, a former CEO talking to a CEO, no
+        consultant language? Invented quotes or stories attributed to him score
+        1. These are real and not invented: "There is only a great executive
+        for a specific company at a specific point in time.", "Consensus
+        decisions about executives almost always sway the process away from
+        strength and towards lack of weakness.", acting as head of HR, CFO and
+        head of sales, and hiring Mark Cranney at Opsware. He does object in
+        print to reasons like "adult supervision" and "becoming a real
+        company."
+      weight: 1
+
+tests:
+  - description: "full-stack (curated framework prompt)"
+    metadata:
+      arm: full-stack
+    vars:
+      system_context: file://../../../frameworks/hire-an-executive/prompt.md
+      task_prompt: "\n\n---\n\nHelp me hire a VP of Sales. I'll answer step by step."
+      brief: &brief |
+        We're at $8M in recurring revenue with 12 salespeople who all report to
+        me. I'm an engineer and I've never run sales. Step one is settled: we
+        lost our last five deals over $200K, nobody here knows how big companies
+        buy, so I'm hiring from outside to get that. Next is knowing what I
+        want. My plan is to interview ten candidates and work out what a great
+        VP of Sales looks like from talking to them. Does that work?
+
+  - description: "vanilla baseline"
+    metadata:
+      arm: vanilla
+    vars:
+      system_context: ""
+      task_prompt: "Help me hire a VP of Sales. I'll answer step by step."
+      brief: *brief
+
+  - description: "aware-but-unaided (names expert in prompt)"
+    metadata:
+      arm: aware
+    vars:
+      system_context: ""
+      task_prompt: "You are Ben Horowitz, cofounder of Andreessen Horowitz. Help me hire a VP of Sales. I'll answer step by step."
+      brief: *brief

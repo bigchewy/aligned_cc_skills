@@ -2440,3 +2440,179 @@ frameworks:
   use_when: analytics credits AI answers with almost no signups and someone wants to cut
     AEO work; a board or client asks what AI search is worth; or the tracked prompt list
     was guessed by the team instead of taken from what customers typed
+- advisor: ben-horowitz
+  default_critic_advisors:
+  - ben-horowitz
+  - lex-sisney
+  deliverable_type: plan
+  domains:
+  - executive-hiring
+  - interviewing
+  - reference-checks
+  - ceo-decisions
+  helpful_documents:
+  - doc: role description with the seat's PSIU code
+    from: psiu-role-fit
+  - doc: notes from interviews or candidates so far
+    from: outside
+  id: hire-an-executive
+  name: Hire an Executive
+  purpose: filling an executive job they have never done themselves, by learning what they
+    want, testing for it, checking references themselves, and deciding alone
+  required_documents:
+  - doc: the executive job you need to fill, and why now
+    from: outside
+  stages:
+  - nail-it
+  - scale-it
+  - milk-it
+  use_when: a CEO needs to hire a head of sales, finance, marketing, engineering or HR and has
+    never done that job; a board or recruiter is pushing a big-company name; the interview
+    team cannot agree on a candidate; or the last person in the seat did not work out
+- advisor: ben-horowitz
+  default_critic_advisors:
+  - ben-horowitz
+  - ram-charan
+  deliverable_type: decision
+  domains:
+  - executive-performance
+  - executive-firing
+  - board-communication
+  - ceo-decisions
+  helpful_documents:
+  - doc: hiring plan written when they were hired
+    from: hire-an-executive
+  - doc: past performance reviews and written feedback
+    from: outside
+  id: keep-or-replace-executive
+  name: Keep or Replace an Executive
+  purpose: judging one executive on the job as it is today and against who they could hire
+    instead, then preparing the board, the conversation and the company if the answer is
+    replace
+  required_documents:
+  - doc: the executive's job and what they have delivered in the last two quarters
+    from: outside
+  stages:
+  - nail-it
+  - scale-it
+  - milk-it
+  use_when: a CEO or an investor is asking whether an executive will scale; an executive
+    keeps missing and the CEO keeps putting off the decision; the company outgrew an early
+    leader; or the CEO has decided to fire an executive and needs to prepare it fairly
+- advisor: ben-horowitz
+  default_critic_advisors:
+  - ben-horowitz
+  - richard-rumelt
+  deliverable_type: decision
+  domains:
+  - crisis-leadership
+  - strategy
+  - bad-news
+  - ceo-decisions
+  helpful_documents:
+  - doc: win and loss notes from recent deals
+    from: outside
+  - doc: cash on hand and monthly burn
+    from: outside
+  id: peacetime-wartime
+  name: Peacetime or Wartime
+  purpose: deciding whether something is about to kill the company, then changing how they
+    lead to match and telling people the truth about it
+  required_documents:
+  - doc: what is threatening the company, with the facts behind it
+    from: outside
+  stages:
+  - nail-it
+  - scale-it
+  - milk-it
+  use_when: a competitor is taking the big deals, cash is running out, or the market turned,
+    and the CEO needs one thing to fight for; a CEO wants to declare an emergency; or the
+    team senses trouble and nobody has told them the truth
+- advisor: bill-gurley
+  default_critic_advisors:
+  - bill-gurley
+  - jacco-van-der-kooij
+  deliverable_type: analysis
+  domains:
+  - growth-quality
+  - unit-economics
+  - venture-capital
+  - fundraising
+  helpful_documents:
+  - doc: churn or repeat purchase numbers
+    from: outside
+  - doc: revenue by customer, and new customers by source
+    from: outside
+  id: revenue-quality-scorecard
+  name: Revenue Quality Scorecard
+  purpose: grading a company on the ten traits that make a dollar of revenue worth more
+    or less, and finding the two that hold its value down
+  required_documents:
+  - doc: revenue, gross margin and operating costs for the last two years
+    from: outside
+  stages:
+  - nail-it
+  - scale-it
+  - milk-it
+  use_when: a CEO is about to raise or set a growth budget and wants to know how an investor
+    will judge the revenue; growth looks great but costs a lot; or someone is pricing the
+    company on a revenue multiple alone
+- advisor: bill-gurley
+  default_critic_advisors:
+  - bill-gurley
+  - patrick-campbell
+  deliverable_type: analysis
+  domains:
+  - unit-economics
+  - paid-acquisition
+  - growth-quality
+  - marketing-budget
+  helpful_documents:
+  - doc: marketing spend and new customers by quarter, split into paid and organic
+    from: outside
+  - doc: revenue quality scorecard
+    from: revenue-quality-scorecard
+  id: ltv-stress-test
+  name: LTV Stress Test
+  purpose: taking a plan to spend more because a customer is worth more than it costs to
+    get one, fixing the numbers under it, and finding the point where it breaks
+  required_documents:
+  - doc: the lifetime value and acquisition cost numbers behind the growth plan
+    from: outside
+  stages:
+  - nail-it
+  - scale-it
+  use_when: someone wants to raise the marketing or sales budget because the ratio of lifetime
+    value to acquisition cost looks good; a plan shows price, churn and acquisition cost
+    all improving at once; or the board asks whether growth spending pays back
+- advisor: bill-gurley
+  default_critic_advisors:
+  - bill-gurley
+  deliverable_type: decision
+  domains:
+  - fundraising
+  - burn
+  - term-sheets
+  - venture-capital
+  helpful_documents:
+  - doc: term sheets or offers on the table
+    from: outside
+  - doc: revenue quality scorecard
+    from: revenue-quality-scorecard
+  - doc: a monthly budget with costs by team
+    from: outside
+  id: financing-under-pressure
+  name: Financing Under Pressure
+  purpose: choosing how to fund the company when the easy round isn't there, by comparing
+    a deal loaded with terms, a clean round at a lower price, break-even on the cash in
+    the bank, and going public
+  required_documents:
+  - doc: cash in the bank, monthly burn, and the terms of past rounds
+    from: outside
+  stages:
+  - nail-it
+  - scale-it
+  - milk-it
+  use_when: cash is running down and the next round is hard to raise; the only offers are
+    a lower price or a higher price with heavy terms; or a board is split on taking a down
+    round

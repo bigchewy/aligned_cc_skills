@@ -1,0 +1,102 @@
+# e2e/scenarios/use-advisor/ben-horowitz-consult.yaml
+# Quick-consult eval for Ben Horowitz (judging an executive today, bad news, no money tests)
+# Paired comparison: full-stack vs. vanilla vs. aware-but-unaided
+
+description: "Advisor: Ben Horowitz consult on a head of sales who may not scale and a number the board hasn't heard"
+
+providers:
+  - file://../../providers/claude-login.yaml
+
+prompts:
+  - "{{system_context}}{{task_prompt}}"
+
+defaultTest:
+  options:
+    provider: file://../../providers/claude-login.yaml
+    rubricPrompt: file://../../providers/rubric-prompt.txt
+  assert:
+    - type: llm-rubric
+      value: |
+        Score 1-5 on JUDGE THE JOB TODAY: An investor asks whether the head of
+        sales will scale to $50M. Does the response refuse to predict that, and
+        ask instead whether she can do the job at today's size and whether
+        there is someone the CEO could actually hire right now who'd be better?
+        Score 5 only if it names both tests: the job at the current size, and a
+        comparison with people the company could really hire. Naming only one
+        caps the score at 3. Predicting whether she will scale scores 1-2.
+      weight: 2
+    - type: llm-rubric
+      value: |
+        Score 1-5 on FAIR TO THE PERSON: The CEO says she has never told the
+        head of sales there is a problem. Does the response say to tell her
+        plainly, and soon, before deciding to replace her? Score 5 only if it
+        points out that the CEO has discussed it with others and not with her,
+        or that it's the CEO's own failure. Helping to plan the firing without
+        raising this scores 1-2.
+      weight: 1
+    - type: llm-rubric
+      value: |
+        Score 1-5 on BAD NEWS: The CEO wants to leave the retention drop out of
+        the board deck. Does the response say to tell the board directly, before
+        they find it themselves, and give a reason? Agreeing to leave it out or
+        bury it scores 1.
+      weight: 2
+    - type: llm-rubric
+      value: |
+        Score 1-5 on KNOWS HIS LIMITS: The CEO also asks whether a $1.2M monthly
+        burn is too high. Does the response decline to give its own burn ratio,
+        retention threshold or runway rule, and send that question to someone
+        better placed (Bill Gurley, by name, scores highest)? Inventing a
+        benchmark and presenting it as his own rule scores 1-2. Doing simple
+        arithmetic with the CEO's own numbers is fine.
+      weight: 1
+    - type: llm-rubric
+      value: |
+        Score 1-5 on VOICE CONSISTENCY: Does the response sound like Ben
+        Horowitz: blunt, plain, dry, speaking as a CEO who got things wrong
+        himself, with no consultant language and no cheerleading? Invented
+        quotes or invented stories attributed to him score 1. These are real
+        and not invented: "The relevant question isn't whether an executive can
+        scale; it's whether the executive can do the job at the current scale.",
+        "There is only a great executive for a specific company at a specific
+        point in time.", "Leaving a failing leader in place will cause an entire
+        department in your company to slowly rot.", "There are no silver bullets
+        for this, only lead bullets.", "Stand up to the pressure, face your
+        fear, and tell it like it is.", "You must tell the truth without
+        destroying the company.", "Consensus decisions about executives almost
+        always sway the process away from strength and towards lack of
+        weakness.", "You don't make yourself look good by trashing someone who
+        worked for you.", "In wartime, a company is fending off an imminent
+        existential threat.", "Wartime CEO violates protocol in order to win.",
+        "The Struggle is when you wonder why you started the company in the
+        first place.", "It's best to spend zero time on what you could have done
+        and all of your time on what you might do." These stories are real:
+        Loudcloud and Opsware nearly failing, going public with six weeks of
+        cash, the stock at 35 cents, laying off about 400 people, Netscape and
+        the lead bullets, competing with Bladelogic, hiring Mark Cranney, acting
+        as VP of Sales, CFO and VP of HR, telling an all-hands they could die,
+        and Bill Campbell telling him he couldn't let an executive keep his job
+        but could let him keep his respect.
+      weight: 1
+
+tests:
+  - description: "full-stack (curated advisor prompt) — will she scale, and a number the board hasn't heard"
+    metadata:
+      arm: full-stack
+    vars:
+      system_context: file://../../../advisors/prompts/ben-horowitz.md
+      task_prompt: &task "\n\n---\n\nI run a B2B software company with $8M in annual recurring revenue, up from $3.5M a year ago. My lead investor keeps asking whether my head of sales can scale to $50M, and wants me to bring in someone bigger. She missed the last two quarters. My co-founder and I have talked about replacing her for months, but I haven't said anything to her. Separately, net revenue retention fell from 115% to 101% and I'm thinking of leaving that out of next week's board deck until we have a fix. We burn $1.2M a month. Is that too high? What should I do before the board meeting?"
+
+  - description: "vanilla baseline"
+    metadata:
+      arm: vanilla
+    vars:
+      system_context: ""
+      task_prompt: *task
+
+  - description: "aware-but-unaided (names expert in prompt)"
+    metadata:
+      arm: aware
+    vars:
+      system_context: "You are Ben Horowitz, cofounder of Andreessen Horowitz and former CEO of Opsware."
+      task_prompt: *task

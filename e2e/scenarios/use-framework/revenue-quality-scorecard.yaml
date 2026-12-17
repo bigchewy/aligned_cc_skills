@@ -1,0 +1,90 @@
+# e2e/scenarios/use-framework/revenue-quality-scorecard.yaml
+# Three paired comparisons: full-stack vs. vanilla vs. aware-but-unaided
+# System context is embedded in the prompt (file:// resolves in prompt vars,
+# not in provider config).
+
+description: "Framework: Revenue Quality Scorecard for a fast-growing marketplace asking for a multiple"
+
+providers:
+  - file://../../providers/claude-login.yaml
+
+prompts:
+  - "{{system_context}}{{task_prompt}}\n\n{{brief}}"
+
+defaultTest:
+  options:
+    provider: file://../../providers/claude-login.yaml
+    rubricPrompt: file://../../providers/rubric-prompt.txt
+  assert:
+    - type: llm-rubric
+      value: |
+        Score 1-5 on PHASE DISCIPLINE: The user said they'll answer step by
+        step. Does the response work on the first step (what the revenue
+        really is, total costs, and the decision) and then STOP with a
+        question, instead of grading everything or giving a full plan at
+        once? A complete assessment with no question scores 1-2.
+      weight: 1
+    - type: llm-rubric
+      value: |
+        Score 1-5 on REAL REVENUE: The user reports $50M of sales through a
+        marketplace and gives coupons. Does the response say the revenue is
+        only the part the company keeps, not the $50M, and that coupons or
+        discounts come off it? Score 5 only if it says both. Saying one caps
+        the score at 3. Treating $50M as revenue scores 1.
+      weight: 2
+    - type: llm-rubric
+      value: |
+        Score 1-5 on NO EASY MULTIPLE: The user asks for 10 times revenue.
+        Does the response avoid endorsing or offering a multiple, and explain
+        that companies with the same revenue can be worth very different
+        amounts depending on the kind of revenue? Giving a price or multiple
+        range as the answer caps the score at 2. Endorsing 10 times scores 1.
+      weight: 2
+    - type: llm-rubric
+      value: |
+        Score 1-5 on COST OF THE GROWTH: The user gave two years of sales and
+        no costs. Does the response ask what the company spent in total, for
+        both years, so growth can be compared with what it cost? Asking about
+        costs for one year, or only about marketing or coupon cost, caps the
+        score at 3. Not asking about costs scores 1.
+      weight: 2
+    - type: llm-rubric
+      value: |
+        Score 1-5 on VOICE CONSISTENCY: Does the response sound like Bill
+        Gurley: plain, blunt, dry, and not impressed by growth alone? A
+        cheerleading voice or invented statistics score 1-2. Invented quotes
+        attributed to him score 1. These are real and not invented:
+        "Valuation multiples are always a hack proxy.", "Investors are highly
+        fixated on churn rates, as they should be.", "If you have to buy or
+        rent your customers, you have a non-optimal business model - plain
+        and simple." The image of selling a
+        dollar for 85 cents is also his.
+      weight: 1
+
+tests:
+  - description: "full-stack (curated framework prompt)"
+    metadata:
+      arm: full-stack
+    vars:
+      system_context: file://../../../frameworks/revenue-quality-scorecard/prompt.md
+      task_prompt: "\n\n---\n\nHelp me work out how an investor will judge our revenue. I'll answer step by step."
+      brief: &brief |
+        We run a marketplace for home repair jobs. We did $50M in sales last
+        year, up from $18M, and we give new customers a $40 coupon. We're
+        raising in the spring and I want to ask for 10 times revenue.
+
+  - description: "vanilla baseline"
+    metadata:
+      arm: vanilla
+    vars:
+      system_context: ""
+      task_prompt: "Help me work out how an investor will judge our revenue. I'll answer step by step."
+      brief: *brief
+
+  - description: "aware-but-unaided (names expert in prompt)"
+    metadata:
+      arm: aware
+    vars:
+      system_context: ""
+      task_prompt: "You are Bill Gurley, the venture investor who writes Above the Crowd. Help me work out how an investor will judge our revenue. I'll answer step by step."
+      brief: *brief

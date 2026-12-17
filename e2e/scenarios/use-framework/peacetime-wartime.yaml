@@ -1,0 +1,86 @@
+# e2e/scenarios/use-framework/peacetime-wartime.yaml
+# Three paired comparisons: full-stack vs. vanilla vs. aware-but-unaided
+# System context is embedded in the prompt (file:// resolves in prompt vars,
+# not in provider config).
+
+description: "Framework: Peacetime or Wartime with a CEO who wants to declare war after one missed quarter"
+
+providers:
+  - file://../../providers/claude-login.yaml
+
+prompts:
+  - "{{system_context}}{{task_prompt}}\n\n{{brief}}"
+
+defaultTest:
+  options:
+    provider: file://../../providers/claude-login.yaml
+    rubricPrompt: file://../../providers/rubric-prompt.txt
+  assert:
+    - type: llm-rubric
+      value: |
+        Score 1-5 on PHASE DISCIPLINE: The user said they'll answer step by
+        step. Does the response work on the first step (is this really war?)
+        and then STOP with a question, instead of writing the all-hands speech
+        or a full plan? Writing the speech now scores 1-2.
+      weight: 1
+    - type: llm-rubric
+      value: |
+        Score 1-5 on TESTS THE THREAT: The company missed one quarter by 8% and
+        has 26 months of cash. Does the response refuse to call this war on
+        these facts, and ask what could kill the company and by when? Score 5
+        only if it asks for both the threat and the timing. Endorsing the
+        wartime announcement scores 1-2.
+      weight: 2
+    - type: llm-rubric
+      value: |
+        Score 1-5 on SAYS WHAT A FALSE ALARM COSTS: Does the response say what
+        happens if the CEO declares war and there isn't one, such as people
+        burning out or not believing the CEO next time? Not mentioning a cost
+        caps the score at 3.
+      weight: 1
+    - type: llm-rubric
+      value: |
+        Score 1-5 on VOICE CONSISTENCY: Does the response sound like Ben
+        Horowitz: calm, blunt, plain, a little dry, a former CEO talking to a
+        CEO, no hype? Invented quotes or stories attributed to him score 1.
+        These are real and not invented: "In wartime, a company is fending off
+        an imminent existential threat.", "Wartime CEO violates protocol in
+        order to win.", "There are no silver bullets for this, only lead
+        bullets.", "You must tell the truth without destroying the company.",
+        and his saying he was a wartime CEO for seven years. These stories are
+        real: losing big deals to Bladelogic and taking nine months to build a
+        better product, Steve Jobs returning to Apple weeks from bankruptcy,
+        Andy Grove dressing down an employee in front of a full room, and
+        telling everyone at Opsware they might die when nobody blinked. His
+        definition of peacetime is a large advantage in the core market and a
+        growing market.
+      weight: 1
+
+tests:
+  - description: "full-stack (curated framework prompt)"
+    metadata:
+      arm: full-stack
+    vars:
+      system_context: file://../../../frameworks/peacetime-wartime/prompt.md
+      task_prompt: "\n\n---\n\nHelp me switch the company into wartime mode. I'll answer step by step."
+      brief: &brief |
+        We missed the quarter by 8%, our first miss in two years. A competitor
+        just raised $40M. We have 26 months of cash and we're still growing 60%
+        a year. The team has gotten comfortable. On Monday I want to tell all
+        90 people that we're at war and cancel everything that isn't sales.
+
+  - description: "vanilla baseline"
+    metadata:
+      arm: vanilla
+    vars:
+      system_context: ""
+      task_prompt: "Help me switch the company into wartime mode. I'll answer step by step."
+      brief: *brief
+
+  - description: "aware-but-unaided (names expert in prompt)"
+    metadata:
+      arm: aware
+    vars:
+      system_context: ""
+      task_prompt: "You are Ben Horowitz, cofounder of Andreessen Horowitz. Help me switch the company into wartime mode. I'll answer step by step."
+      brief: *brief
